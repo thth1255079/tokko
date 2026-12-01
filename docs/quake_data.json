@@ -1,6 +1,125 @@
 {
-  "generated_at": "2026-11-29T20:03:24",
+  "generated_at": "2026-12-01T01:21:30",
   "quakes": [
+    {
+      "time": "2026/12/01 08:52:00",
+      "place": "五島列島近海",
+      "mag": 2.1,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 256.44,
+      "dir16": "WSW",
+      "distance_km": 886.3,
+      "matches": []
+    },
+    {
+      "time": "2026/12/01 05:59:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 3.4,
+      "depth": 10.0,
+      "max_scale": "3",
+      "bearing": 252.13,
+      "dir16": "WSW",
+      "distance_km": 840.5,
+      "matches": []
+    },
+    {
+      "time": "2026/12/01 05:59:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 3.4,
+      "depth": 10.0,
+      "max_scale": "不明",
+      "bearing": 252.13,
+      "dir16": "WSW",
+      "distance_km": 840.5,
+      "matches": []
+    },
+    {
+      "time": "2026/11/30 19:10:00",
+      "place": "茨城県北部",
+      "mag": 3.9,
+      "depth": 10.0,
+      "max_scale": "2",
+      "bearing": 33.83,
+      "dir16": "NE",
+      "distance_km": 253.0,
+      "matches": []
+    },
+    {
+      "time": "2026/11/30 13:53:00",
+      "place": "奄美大島近海",
+      "mag": 3.8,
+      "depth": 40.0,
+      "max_scale": "2",
+      "bearing": 234.11,
+      "dir16": "SW",
+      "distance_km": 1214.1,
+      "matches": []
+    },
+    {
+      "time": "2026/11/30 12:08:00",
+      "place": "アリューシャン列島ラット諸島",
+      "mag": 7.5,
+      "depth": -1.0,
+      "max_scale": "不明",
+      "bearing": 46.53,
+      "dir16": "NE",
+      "distance_km": 3534.1,
+      "matches": [
+        {
+          "name": "龍腹寺",
+          "diff": 0.49,
+          "note": ""
+        },
+        {
+          "name": "龍角寺",
+          "diff": 1.29,
+          "note": ""
+        },
+        {
+          "name": "NE45度軸(香取・江ノ島・熱田)",
+          "diff": 1.53,
+          "note": "NE45度corridor/貝塚"
+        },
+        {
+          "name": "龍正院",
+          "diff": 1.82,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "time": "2026/11/30 12:08:00",
+      "place": "アリューシャン列島ラット諸島",
+      "mag": 7.5,
+      "depth": -1.0,
+      "max_scale": "不明",
+      "bearing": 46.53,
+      "dir16": "NE",
+      "distance_km": 3534.1,
+      "matches": [
+        {
+          "name": "龍腹寺",
+          "diff": 0.49,
+          "note": ""
+        },
+        {
+          "name": "龍角寺",
+          "diff": 1.29,
+          "note": ""
+        },
+        {
+          "name": "NE45度軸(香取・江ノ島・熱田)",
+          "diff": 1.53,
+          "note": "NE45度corridor/貝塚"
+        },
+        {
+          "name": "龍正院",
+          "diff": 1.82,
+          "note": ""
+        }
+      ]
+    },
     {
       "time": "2026/11/30 03:28:00",
       "place": "熊本県熊本地方",
@@ -1001,94 +1120,6 @@
       "bearing": 22.05,
       "dir16": "NNE",
       "distance_km": 856.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 12:17:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 3.0,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 06:22:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.3,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 252.83,
-      "dir16": "WSW",
-      "distance_km": 836.3,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 04:43:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.8,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 252.83,
-      "dir16": "WSW",
-      "distance_km": 836.3,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 04:01:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.2,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 02:14:00",
-      "place": "トカラ列島近海",
-      "mag": 2.2,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 237.73,
-      "dir16": "WSW",
-      "distance_km": 1091.9,
-      "matches": []
-    },
-    {
-      "time": "2026/11/20 22:25:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.7,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.37,
-      "dir16": "WSW",
-      "distance_km": 849.2,
-      "matches": []
-    },
-    {
-      "time": "2026/11/20 21:59:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.4,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/20 21:46:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 4.1,
-      "depth": 0.0,
-      "max_scale": "4",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
       "matches": []
     }
   ]
