@@ -1,6 +1,34 @@
 {
-  "generated_at": "2026-12-01T01:21:30",
+  "generated_at": "2026-12-02T10:20:00",
   "quakes": [
+    {
+      "time": "2026/12/02 03:06:00",
+      "place": "青森県東方沖",
+      "mag": 3.5,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 21.19,
+      "dir16": "NNE",
+      "distance_km": 717.7,
+      "matches": [
+        {
+          "name": "NNE19度軸(封印された神々クラスタ)",
+          "diff": 2.19,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "time": "2026/12/01 21:53:00",
+      "place": "北海道東方沖",
+      "mag": 4.3,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 34.32,
+      "dir16": "NE",
+      "distance_km": 1162.6,
+      "matches": []
+    },
     {
       "time": "2026/12/01 08:52:00",
       "place": "五島列島近海",
@@ -1098,28 +1126,6 @@
       "bearing": 252.37,
       "dir16": "WSW",
       "distance_km": 849.2,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 19:09:00",
-      "place": "房総半島南方沖",
-      "mag": 4.9,
-      "depth": 20.0,
-      "max_scale": "2",
-      "bearing": 128.52,
-      "dir16": "SE",
-      "distance_km": 162.8,
-      "matches": []
-    },
-    {
-      "time": "2026/11/21 18:51:00",
-      "place": "浦河沖",
-      "mag": 3.7,
-      "depth": 40.0,
-      "max_scale": "1",
-      "bearing": 22.05,
-      "dir16": "NNE",
-      "distance_km": 856.5,
       "matches": []
     }
   ]
