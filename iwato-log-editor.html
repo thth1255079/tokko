@@ -79,6 +79,13 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
 .ai .axes b{color:var(--purple)}
 #aiAns{min-height:7em;font-size:14px}
 #aiPrompt{display:none;min-height:10em;font-size:13px;margin-top:.5rem}
+.tokenbox{margin-top:.8rem;background:#FFF8EE;border:2px solid #F3D9B5;border-radius:16px;padding:1rem;font-size:.88rem}
+.tokenbox h3{font-size:1rem;font-weight:900;margin-bottom:.4rem}
+.tokenbox ol{padding-left:1.3rem;margin:.5rem 0 .8rem}
+.tokenbox li{margin-bottom:.35rem}
+.tokenbox code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;padding:0 .3rem}
+.tokenbox small{color:var(--dim)}
+#pubMsg a{font-weight:900}
 </style>
 </head>
 <body>
@@ -173,20 +180,37 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
   </section>
 
   <section class="step">
-    <h2><i>5</i>data.js に貼り付ける</h2>
-    <textarea id="out" readonly></textarea>
-    <div class="row">
-      <button class="btn main" id="copyBtn">📋 コピーする</button>
+    <h2><i>5</i>サイトに公開する</h2>
+    <div class="row" style="margin-top:0">
+      <button class="btn main" id="pubBtn">🚀 サイトに公開する</button>
       <button class="btn" id="resetBtn">新しいログを書く</button>
-      <span class="msg" id="copyMsg"></span>
     </div>
-    <details class="help" open><summary>GitHubでの貼り付け方</summary>
+    <p class="msg" id="pubMsg" style="margin-top:.6rem"></p>
+
+    <div id="tokenBox" class="tokenbox" style="display:none">
+      <h3>🔑 はじめに1回だけ：合鍵（アクセストークン）の登録</h3>
+      <p>公開ボタンでGitHubの <code>data.js</code> に書き足すための合鍵です。<b>このスマホのブラウザの中だけ</b>に保存され、ページやGitHubには載りません。</p>
+      <ol>
+        <li>GitHubにログインして <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">新しいトークンを作るページ</a> を開く<br><small>（場所：右上のアイコン → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token）</small></li>
+        <li><b>Token name</b>：<code>iwato-log</code> など何でもOK／<b>Expiration</b>：1年など</li>
+        <li><b>Repository access</b>：「Only select repositories」を選び、<code>tokko</code> だけを選ぶ</li>
+        <li><b>Permissions</b> → Repository permissions → <b>Contents</b> を「Read and write」にする（ほかは触らない）</li>
+        <li>一番下の「Generate token」を押し、出てきた <code>github_pat_…</code> をコピーして下に貼る</li>
+      </ol>
+      <label>トークン<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="row"><button class="btn main" id="tokenSave">保存して公開する</button><button class="btn" id="tokenCancel">やめる</button></div>
+      <p class="hint" style="margin-top:.6rem">⚠️ トークンは人に見せないでください（スクリーンショットにも写さない）。もし漏れたら、GitHubの同じページで削除すれば、すぐ使えなくなります。</p>
+    </div>
+
+    <details class="help"><summary>うまくいかないときは（手作業で貼る方法）</summary>
+      <textarea id="out" readonly style="margin-top:.5rem"></textarea>
+      <div class="row"><button class="btn" id="copyBtn">📋 コピーする</button><span class="msg" id="copyMsg"></span></div>
       <ol>
         <li>GitHub の tokko リポジトリで <code>data.js</code> を開き、鉛筆マーク（Edit）を押す</li>
-        <li><code>const LOGS = [</code> の行を探す（スマホはページ内検索で「LOGS」）</li>
-        <li>その<b>すぐ下の行</b>に、コピーしたものを貼り付ける（新しいログが一番上＝最新になります）</li>
-        <li>「Commit changes」を押す。1〜2分でサイトに反映されます</li>
+        <li><code>const LOGS = [</code> の行を探し、そのすぐ下の行に貼り付ける</li>
+        <li>「Commit changes」を押す</li>
       </ol>
+      <p style="margin-top:.4rem"><button class="btn" id="tokenForget" style="font-size:.8rem;padding:.3rem .9rem">🔑 保存したトークンを消す</button></p>
     </details>
   </section>
 </main>
@@ -332,7 +356,7 @@ $("resetBtn").onclick = () => {
   document.querySelector('input[name=layer][value="L2"]').checked = true;
   try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
   $("date").value = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
-  $("cleanMsg").textContent = $("copyMsg").textContent = ""; update();
+  $("cleanMsg").textContent = $("copyMsg").textContent = ""; pubMsg(""); update();
 };
 
 
@@ -439,6 +463,102 @@ $("aiApply").onclick = () => {
   $("aiApplyMsg").textContent = "反映しました。L1の神社名と祭神は、公開前に必ず確かめてください";
   update();
 };
+
+
+/* =========================================================
+   サイトに公開（GitHub API で data.js に書き足す）
+   トークンはこのブラウザの localStorage にだけ保存する
+   ========================================================= */
+const GH = { owner:"thth1255079", repo:"tokko", branch:"main", path:"data.js" };
+const TOKEN_KEY = "iwatoGhToken_v1";
+const ANCHOR = "const LOGS = [";
+
+function getToken(){ try{ return localStorage.getItem(TOKEN_KEY) || ""; }catch(e){ return ""; } }
+function b64ToUtf8(b64){ const bin = atob(b64.replace(/\s/g,"")); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function utf8ToB64(str){ const bytes = new TextEncoder().encode(str); let bin = ""; for(let i=0;i<bytes.length;i+=0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000)); return btoa(bin); }
+function pubMsg(html){ $("pubMsg").innerHTML = html; }
+
+async function ghGetDataJs(token){
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}?ref=${GH.branch}`;
+  const h = { "Authorization":"Bearer " + token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28" };
+  const r = await fetch(url, { headers:h, cache:"no-store" });
+  if(!r.ok) throw { status:r.status };
+  const j = await r.json();
+  let text = j.content ? b64ToUtf8(j.content) : "";
+  if(!text && j.size > 0){ // 1MBを超えると content が空になるので生データで取り直す
+    const r2 = await fetch(url, { headers:{ ...h, "Accept":"application/vnd.github.raw+json" }, cache:"no-store" });
+    if(!r2.ok) throw { status:r2.status };
+    text = await r2.text();
+  }
+  return { text, sha:j.sha };
+}
+async function ghPutDataJs(token, text, sha, message){
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`, {
+    method:"PUT",
+    headers:{ "Authorization":"Bearer " + token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", "Content-Type":"application/json" },
+    body: JSON.stringify({ message, content: utf8ToB64(text), sha, branch: GH.branch })
+  });
+  if(!r.ok) throw { status:r.status };
+  return r.json();
+}
+
+/* 壊れた data.js を公開しないための確認：実際に読み込んでみる */
+function checkDataJs(text){
+  const n = new Function(text + "\n;return typeof LOGS!=='undefined' ? LOGS.length : -1;")();
+  if(n < 0) throw new Error("LOGS が見つからない");
+  return n;
+}
+
+function errText(e){
+  const st = e && e.status;
+  if(st === 401) return "トークンが正しくないか、期限が切れています。「🔑 保存したトークンを消す」を押して、作り直してください。";
+  if(st === 403 || st === 404) return "このトークンでは tokko に書き込めません。トークンの設定で、Repository access に tokko、Contents に「Read and write」が入っているか確かめてください。";
+  if(st === 409 || st === 422) return "ちょうど同じ時に data.js が書き換えられたようです。もう一度「🚀 サイトに公開する」を押してください。";
+  if(e && e.message) return "data.js の形が想定と違うため、公開を止めました（" + escHTML(e.message) + "）。下の「手作業で貼る方法」を使ってください。";
+  return "通信できませんでした。電波を確かめて、もう一度押してください。";
+}
+
+let publishing = false;
+async function publish(){
+  if(publishing) return;
+  const e = buildEntry();
+  if(!e.date || !e.title){ pubMsg("発生日とタイトルを入れてください。"); return; }
+  const token = getToken();
+  if(!token){ $("tokenBox").style.display = "block"; $("tokenBox").scrollIntoView({block:"start"}); return; }
+  if(!confirm(`「${e.title}」をサイトに公開します。よろしいですか？`)) return;
+
+  publishing = true; $("pubBtn").disabled = true;
+  try{
+    pubMsg("⏳ data.js を読み込み中…");
+    const { text, sha } = await ghGetDataJs(token);
+    if(text.split(ANCHOR).length !== 2) throw new Error("「" + ANCHOR + "」が1つだけ見つかりませんでした");
+    // 同じIDがあれば -2, -3… を付ける
+    let id = e.id, k = 2;
+    while(id && text.includes(`id:${JSON.stringify(id)}`)) id = `${e.id}-${k++}`;
+    const code = toCode({ ...e, id });
+    new Function("return [" + code + "]")();             // 追加する1件の文法チェック
+    const next = text.replace(ANCHOR, ANCHOR + "\n" + code);
+    const before = checkDataJs(text), after = checkDataJs(next);
+    if(after !== before + 1) throw new Error("件数が合いません");
+    pubMsg("⏳ 公開中…");
+    await ghPutDataJs(token, next, sha, `岩戸ログ追加：${e.date} ${e.title}`);
+    pubMsg(`✅ 公開しました！ 1〜2分で <a href="iwato-log.html#log-${escHTML(id)}">地震ログ</a> に出ます。<br>次のログを書くときは「新しいログを書く」を押してください。`);
+  }catch(err){
+    pubMsg("⚠️ " + errText(err));
+  }finally{
+    publishing = false; $("pubBtn").disabled = false;
+  }
+}
+
+$("pubBtn").onclick = publish;
+$("tokenSave").onclick = () => {
+  const t = $("token").value.trim();
+  if(!/^(github_pat_|ghp_)/.test(t)){ alert("「github_pat_」で始まる文字をそのまま貼ってください"); return; }
+  try{ localStorage.setItem(TOKEN_KEY, t); }catch(e){ alert("このブラウザでは保存できませんでした"); return; }
+  $("token").value = ""; $("tokenBox").style.display = "none"; publish();
+};
+$("tokenCancel").onclick = () => { $("tokenBox").style.display = "none"; };
+$("tokenForget").onclick = () => { try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} alert("保存したトークンを消しました"); };
 
 /* 地震ビューアから来たとき（URLに地震データがある） */
 function fromURL(){
