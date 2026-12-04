@@ -67,6 +67,25 @@ const REPORTS = [
    band: 16方位帯 / "■要確認" は朱枠表示 */
 const LOGS = [
   {
+    id:"2026-12-04-ne",
+    date:"2026-12-04",
+    time:"18:32",
+    title:"おためし",
+    band:"NE",
+    deities:["■要確認"],
+    layer:"L2",
+    epicenter:"福島県沖",
+    mag:"M4.0",
+    depth:"約40km",
+    bearing:"NE 41.31°（386km）",
+    lat:37.5, lon:141.9,
+    source:"気象庁（P2P地震情報経由） https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+    memo:"",
+    note:"",
+    photos:[], files:[],
+    body:`タイトル`
+  },
+  {
     date:"2026-06-26",
     title:"ENE 57°帯、六十九日の沈黙が破れる",
     band:"ENE",
