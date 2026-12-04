@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>岩戸ログ｜ログを書く</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3B2A8C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EE;--line:#F0E4D2;--ink:#2A2140;--dim:#6E6682;--purple:#5B3FD0;--orange:#F0703A;--red:#D94457;
+  --grad:linear-gradient(100deg,#5B3FD0 0%,#A44BB8 50%,#F0703A 100%);--night:#171236;
+  --round:'Zen Maru Gothic','M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;--mono:'IBM Plex Mono',monospace;--r:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--ink);font-family:var(--round);font-weight:500;line-height:1.8;font-size:15.5px;padding-bottom:4rem}
+header{background:var(--night);color:#fff;padding:1rem 1.2rem}
+header .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+header b{font-size:1.3rem;font-weight:900}
+header small{display:block;font-size:.75rem;opacity:.8}
+header a{margin-left:auto;color:#FFE08A;font-weight:900;font-size:.85rem;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:1rem}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;margin-top:1rem;box-shadow:0 6px 18px rgba(120,90,50,.07)}
+.step h2{font-size:1.05rem;font-weight:900;margin-bottom:.6rem;display:flex;gap:.5rem;align-items:center}
+.step h2 i{font-style:normal;background:var(--grad);color:#fff;border-radius:999px;width:1.7em;height:1.7em;display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
+.hint{font-size:.8rem;color:var(--dim);margin:-.2rem 0 .6rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;font-weight:900;color:var(--dim)}
+input,select,textarea{width:100%;font-family:var(--round);font-size:16px;border:2px solid #EADBC6;border-radius:14px;padding:.55rem .8rem;background:#FFFDF9;color:var(--ink);margin-top:.15rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple)}
+textarea{line-height:1.8;resize:vertical}
+#body{min-height:16em}
+.full{grid-column:1/-1}
+.calc{margin-top:.7rem;background:#F4F0FF;border-radius:14px;padding:.7rem .9rem;font-size:.88rem}
+.calc b{font-family:var(--mono);color:var(--purple);font-size:1.05rem}
+.calc small{display:block;color:var(--dim);font-size:.74rem}
+.btn{font-family:var(--round);font-weight:900;font-size:.95rem;border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;border:2px solid #E7DCCB;background:#fff;color:var(--ink)}
+.btn.main{background:var(--grad);border:none;color:#fff;box-shadow:0 6px 16px rgba(164,75,184,.3)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.msg{font-size:.82rem;font-weight:700;color:var(--orange)}
+.lvsel{display:flex;gap:.5rem;margin-top:.2rem}
+.lvsel label{flex:1;text-align:center;border:2px solid #EADBC6;border-radius:999px;padding:.4rem;cursor:pointer;color:var(--ink);font-size:.9rem}
+.lvsel input{display:none}
+.lvsel input:checked+span{color:#fff}
+.lvsel label:has(input:checked){border-color:transparent}
+.lvsel label.l1:has(input:checked){background:#2E6BE6}.lvsel label.l2:has(input:checked){background:#E58A12}.lvsel label.l3:has(input:checked){background:#D94457}
+#out{font-family:var(--mono);font-size:12.5px;min-height:14em;background:#1D1840;color:#EDE8FF;border:none;line-height:1.6}
+details.help{margin-top:.6rem;font-size:.85rem}
+details.help summary{cursor:pointer;font-weight:900;color:var(--purple)}
+details.help ol,details.help ul{padding-left:1.3rem;margin-top:.4rem}
+details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;padding:0 .3rem}
+/* プレビュー（iwato-log.html と同じ見た目） */
+.pv{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:.4rem}
+.pv-head{padding:1rem 1.2rem;color:#fff;background:linear-gradient(140deg,#3B2A8C,#7A3A9E 70%,#C2553E)}
+.pv-date{font-family:var(--mono);font-size:.76rem;opacity:.85}
+.pv-title{font-weight:900;font-size:1.15rem;line-height:1.55}
+.tag{font-size:.72rem;font-weight:900;padding:.05rem .7rem;border-radius:999px;display:inline-block;margin:.4rem .3rem 0 0}
+.tag.band{background:#fff;color:var(--purple)}.tag.deity{background:#FFE08A;color:#5A3300}
+.tag.l1{background:#2E6BE6;color:#fff}.tag.l2{background:#E58A12;color:#fff}.tag.l3{background:#D94457;color:#fff}
+.pv-memo{padding:.8rem 1.2rem;font-size:.9rem;border-bottom:3px solid #F1ECFF}
+.article{padding:.6rem 1.3rem 1.2rem;font-size:1rem;line-height:2}
+.article h3{font-size:1.1rem;font-weight:900;margin:1.2rem 0 .4rem;padding-left:.7rem;border-left:5px solid var(--purple)}
+.article p{margin:0 0 1rem}
+.article strong{font-weight:900;background:linear-gradient(transparent 62%,#FFE7A3 62%)}
+.article blockquote{margin:0 0 1rem;padding:.6rem 1rem;background:#F7F4FF;border-radius:14px;font-size:.93rem}
+.article img{width:100%;border-radius:14px}
+.article figure{margin:0 0 1rem}.article figcaption{font-size:.76rem;color:var(--dim)}
+.lvb{font-size:.72rem;font-weight:800;color:#fff;border-radius:999px;padding:.02rem .55rem;margin:0 .15rem;vertical-align:2px}
+.lvb.l1{background:#2E6BE6}.lvb.l2{background:#E58A12}.lvb.l3{background:#D94457}
+.todo{color:var(--red);font-weight:900}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><b>✍️ ログを書く</b><small>入力すると、data.js に貼り付ける形に整えます（このページは公開されても検索に出ません）</small></div>
+  <a href="iwato-log.html">地震ログへ →</a>
+</div></header>
+
+<main>
+  <section class="step">
+    <h2><i>1</i>地震のデータ</h2>
+    <p class="hint">分からない欄は空のままでOK。「■要確認」として赤く表示されます。</p>
+    <div class="grid">
+      <label>発生日<input type="date" id="date"></label>
+      <label>発生時刻（日本時間・任意）<input type="time" id="time"></label>
+      <label class="full">タイトル<input id="title" placeholder="例：ENE 57°帯、六十九日の沈黙が破れる"></label>
+      <label>震源（地名）<input id="epicenter" placeholder="例：茨城県南部"></label>
+      <label>規模<input id="mag" placeholder="例：M5.0"></label>
+      <label>深さ<input id="depth" placeholder="例：約50km"></label>
+      <label>震源の緯度・経度（任意）<input id="latlon" inputmode="decimal" placeholder="例：36.05, 140.08"></label>
+    </div>
+    <div class="calc" id="calc">緯度・経度を入れると、天城からの方位角と距離を計算します。</div>
+    <div class="grid" style="margin-top:.7rem">
+      <label>天城方位（記録する文）<input id="bearing" placeholder="自動で入ります。書き換えてもOK"></label>
+      <label>方位帯（方位盤の絞り込み用）<select id="band"></select></label>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><i>2</i>読み解き</h2>
+    <div class="grid">
+      <label class="full">対応神（「、」で区切る）<input id="deities" placeholder="例：タケミカヅチ、経津主"></label>
+      <div class="full"><label>記述層</label>
+        <div class="lvsel">
+          <label class="l1"><input type="radio" name="layer" value="L1"><span>L1 事実</span></label>
+          <label class="l2"><input type="radio" name="layer" value="L2" checked><span>L2 読み取り</span></label>
+          <label class="l3"><input type="radio" name="layer" value="L3"><span>L3 推測・物語</span></label>
+        </div>
+      </div>
+      <label class="full">MEMO（カードに出る短いまとめ・2〜3行）<textarea id="memo" rows="3"></textarea></label>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><i>3</i>本文（noteの下書きを貼り付け）</h2>
+    <p class="hint">noteの下書きを全部選んでコピーし、ここに貼り付けてください。</p>
+    <textarea id="body" placeholder="ここに本文を貼り付け"></textarea>
+    <div class="row">
+      <button class="btn" id="cleanBtn">🧹 文字を整える</button>
+      <span class="msg" id="cleanMsg"></span>
+    </div>
+    <details class="help"><summary>本文の書き方（記号）</summary>
+      <ul>
+        <li>空行で段落が分かれます</li>
+        <li><code>## 見出し</code> … 小見出し</li>
+        <li><code>**太字**</code> … 太字（マーカー線つき）</li>
+        <li><code>[L1]</code> <code>[L2]</code> <code>[L3]</code> … 色バッジ</li>
+        <li><code>&gt; 文</code> … 引用</li>
+        <li><code>![説明](img/2026-12-03-map.jpg)</code> … 画像（先に img フォルダへアップロード）</li>
+        <li>URLはそのままリンクになります</li>
+      </ul>
+    </details>
+    <div class="grid" style="margin-top:.7rem">
+      <label class="full">noteのURL（任意。残しておきたい場合だけ）<input id="note" placeholder="https://note.com/tokko_geo/n/…"></label>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><i>4</i>見え方を確認</h2>
+    <div class="pv" id="preview"></div>
+  </section>
+
+  <section class="step">
+    <h2><i>5</i>data.js に貼り付ける</h2>
+    <textarea id="out" readonly></textarea>
+    <div class="row">
+      <button class="btn main" id="copyBtn">📋 コピーする</button>
+      <button class="btn" id="resetBtn">新しいログを書く</button>
+      <span class="msg" id="copyMsg"></span>
+    </div>
+    <details class="help" open><summary>GitHubでの貼り付け方</summary>
+      <ol>
+        <li>GitHub の tokko リポジトリで <code>data.js</code> を開き、鉛筆マーク（Edit）を押す</li>
+        <li><code>const LOGS = [</code> の行を探す（スマホはページ内検索で「LOGS」）</li>
+        <li>その<b>すぐ下の行</b>に、コピーしたものを貼り付ける（新しいログが一番上＝最新になります）</li>
+        <li>「Commit changes」を押す。1〜2分でサイトに反映されます</li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<script src="iwato-article.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const FIELDS = ["date","time","title","epicenter","mag","depth","latlon","bearing","band","deities","memo","body","note"];
+const DRAFT_KEY = "iwatoLogDraft_v1";
+let bearingAuto = true;
+
+/* 方位帯の選択肢 */
+$("band").innerHTML = `<option value="■要確認">■要確認</option>` + DIRS16.map(d=>`<option>${d}</option>`).join("");
+
+function layer(){ return document.querySelector('input[name=layer]:checked').value; }
+function val(id){ return $(id).value.trim(); }
+function orTodo(v){ return v ? v : "■要確認"; }
+
+function parseLatLon(){
+  const m = val("latlon").replace(/[，、]/g, ",").match(/(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
+  if(!m) return null;
+  const lat = +m[1], lon = +m[2];
+  if(Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  return { lat, lon };
+}
+
+function updateCalc(){
+  const ll = parseLatLon();
+  if(!ll){ $("calc").innerHTML = "緯度・経度を入れると、天城からの方位角と距離を計算します。"; return; }
+  const r = amagiInverse(ll.lat, ll.lon), band = bandOf(r.az);
+  $("calc").innerHTML = `天城（34.920N, 139.018E）から <b>${r.az.toFixed(2)}°</b>（${band}帯）・<b>${r.km.toFixed(1)} km</b>
+    <small>${r.method}で計算。入力した震源座標の精度に左右されます。</small>`;
+  if(bearingAuto){ $("bearing").value = `${band} ${r.az.toFixed(2)}°（${r.km.toFixed(0)}km）`; }
+  if($("band").dataset.touched !== "1"){ $("band").value = band; }
+}
+
+/* JSの文字列（テンプレート文字列）として安全に書き出す */
+function tpl(s){ return "`" + s.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$\{/g,"\\${") + "`"; }
+function q(s){ return JSON.stringify(s); }
+
+function buildEntry(){
+  const ll = parseLatLon();
+  const deities = val("deities").split(/[、,，・\s]+/).filter(Boolean);
+  const date = val("date");
+  const id = date ? `${date}-${($("band").value.replace("■要確認","x")).toLowerCase()}` : "";
+  return {
+    id, date, time: val("time"), title: val("title"),
+    band: $("band").value, deities: deities.length ? deities : ["■要確認"], layer: layer(),
+    epicenter: orTodo(val("epicenter")), mag: orTodo(val("mag")), depth: orTodo(val("depth")),
+    bearing: orTodo(val("bearing")), lat: ll ? ll.lat : null, lon: ll ? ll.lon : null,
+    memo: val("memo"), body: $("body").value.trim(), note: val("note")
+  };
+}
+
+function toCode(e){
+  const lines = [
+    `  {`,
+    `    id:${q(e.id)},`,
+    `    date:${q(e.date)},`,
+    e.time ? `    time:${q(e.time)},` : null,
+    `    title:${q(e.title)},`,
+    `    band:${q(e.band)},`,
+    `    deities:${JSON.stringify(e.deities)},`,
+    `    layer:${q(e.layer)},`,
+    `    epicenter:${q(e.epicenter)},`,
+    `    mag:${q(e.mag)},`,
+    `    depth:${q(e.depth)},`,
+    `    bearing:${q(e.bearing)},`,
+    e.lat != null ? `    lat:${e.lat}, lon:${e.lon},` : null,
+    `    memo:${q(e.memo)},`,
+    `    note:${q(e.note)},`,
+    `    photos:[], files:[],`,
+    `    body:${tpl(e.body)}`,
+    `  },`
+  ].filter(l => l !== null);
+  return lines.join("\n");
+}
+
+function esc(s){ return escHTML(s); }
+function show(v){ return String(v).includes("■要確認") ? `<span class="todo">要確認</span>` : esc(v); }
+
+function update(){
+  updateCalc();
+  const e = buildEntry();
+  $("preview").innerHTML = `
+    <div class="pv-head">
+      <div class="pv-date">${esc(e.date || "日付未入力")}${e.time ? " " + esc(e.time) : ""}</div>
+      <div class="pv-title">${esc(e.title || "（タイトル未入力）")}</div>
+      <span class="tag band">方位帯 ${show(e.band)}</span>${e.deities.map(d=>`<span class="tag deity">${show(d)}</span>`).join("")}<span class="tag ${e.layer.toLowerCase()}">${e.layer}</span>
+    </div>
+    <div class="pv-memo">震源：${show(e.epicenter)}／規模：${show(e.mag)}／深さ：${show(e.depth)}<br>天城方位：${show(e.bearing)}${e.memo ? "<br><b>MEMO</b> " + esc(e.memo) : ""}</div>
+    <div class="article">${e.body ? iwatoArticleHTML(e.body) : '<p style="color:#6E6682">（本文はまだありません）</p>'}</div>`;
+  $("out").value = toCode(e);
+  saveDraft();
+}
+
+/* 下書きの自動保存（このブラウザの中だけ） */
+function saveDraft(){
+  try{
+    const d = {}; FIELDS.forEach(f => d[f] = $(f).value);
+    d.layer = layer(); d.bearingAuto = bearingAuto; d.bandTouched = $("band").dataset.touched || "";
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+  }catch(e){}
+}
+function loadDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if(!d) return false;
+    FIELDS.forEach(f => { if(d[f] != null) $(f).value = d[f]; });
+    const r = document.querySelector(`input[name=layer][value="${d.layer}"]`); if(r) r.checked = true;
+    bearingAuto = d.bearingAuto !== false; $("band").dataset.touched = d.bandTouched || "";
+    return true;
+  }catch(e){ return false; }
+}
+
+document.querySelectorAll("input,select,textarea").forEach(el => el.addEventListener("input", update));
+$("bearing").addEventListener("input", () => { bearingAuto = val("bearing") === ""; });
+$("band").addEventListener("change", () => { $("band").dataset.touched = "1"; update(); });
+
+$("cleanBtn").onclick = () => {
+  let total = 0;
+  ["body","title","memo"].forEach(id => { const r = cleanPastedText($(id).value); $(id).value = r.text; total += r.fixed; });
+  $("cleanMsg").textContent = total ? `${total} か所の文字を直しました（互換漢字・見えない文字など）` : "直す文字はありませんでした";
+  update();
+};
+/* 貼り付けたときも自動で整える */
+$("body").addEventListener("paste", () => setTimeout(() => {
+  const r = cleanPastedText($("body").value); $("body").value = r.text;
+  $("cleanMsg").textContent = r.fixed ? `貼り付け時に ${r.fixed} か所の文字を直しました` : "";
+  update();
+}, 0));
+
+$("copyBtn").onclick = async () => {
+  const e = buildEntry();
+  if(!e.date || !e.title){ $("copyMsg").textContent = "発生日とタイトルは入れてください"; return; }
+  try{ await navigator.clipboard.writeText($("out").value); $("copyMsg").textContent = "コピーしました！"; }
+  catch(err){ $("out").select(); document.execCommand("copy"); $("copyMsg").textContent = "コピーしました"; }
+};
+$("resetBtn").onclick = () => {
+  if(!confirm("入力中の内容を消して、新しいログを書きますか？")) return;
+  FIELDS.forEach(f => $(f).value = ""); bearingAuto = true; $("band").dataset.touched = "";
+  document.querySelector('input[name=layer][value="L2"]').checked = true;
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  $("date").value = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+  $("cleanMsg").textContent = $("copyMsg").textContent = ""; update();
+};
+
+if(!loadDraft()) $("date").value = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+update();
+</script>
+</body>
+</html>
