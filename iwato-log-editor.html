@@ -70,6 +70,15 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
 .lvb{font-size:.72rem;font-weight:800;color:#fff;border-radius:999px;padding:.02rem .55rem;margin:0 .15rem;vertical-align:2px}
 .lvb.l1{background:#2E6BE6}.lvb.l2{background:#E58A12}.lvb.l3{background:#D94457}
 .todo{color:var(--red);font-weight:900}
+
+.ai{background:linear-gradient(160deg,#F4F0FF,#FFF4EC);border:2px solid #E2D8FF;border-radius:18px;padding:1rem;margin-bottom:1rem}
+.ai-warn{margin-top:.8rem;font-size:.84rem;font-weight:700;line-height:1.7;color:#8A2B3A;background:#FFECEE;border:1.5px solid #F5C2CA;border-radius:12px;padding:.6rem .8rem}
+.ai h3{font-size:1rem;font-weight:900;margin-bottom:.3rem}
+.ai ol{padding-left:1.3rem;font-size:.86rem;margin:.3rem 0 .6rem}
+.ai .axes{font-size:.82rem;background:#fff;border-radius:12px;padding:.5rem .8rem;margin:.4rem 0 .6rem}
+.ai .axes b{color:var(--purple)}
+#aiAns{min-height:7em;font-size:14px}
+#aiPrompt{display:none;min-height:10em;font-size:13px;margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -102,6 +111,25 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
 
   <section class="step">
     <h2><i>2</i>読み解き</h2>
+    <div class="ai">
+      <h3>🤖 AIに読み解いてもらう</h3>
+      <div class="axes" id="axisHit">緯度・経度が入ると、これまで記録した軸との一致をここに表示します。</div>
+      <ol>
+        <li>「依頼文をコピー → Claudeへ」を押す</li>
+        <li>Claudeの入力欄に貼り付けて送る（貼り付いていなければ長押し→ペースト）</li>
+        <li>返ってきた答えを<b>全部</b>コピーして、下の欄に貼り付ける</li>
+      </ol>
+      <div class="row" style="margin-top:0">
+        <button class="btn main" id="aiCopy">📋 依頼文をコピー → Claudeへ</button>
+        <button class="btn" id="aiShow">依頼文を見る</button>
+        <span class="msg" id="aiMsg"></span>
+      </div>
+      <textarea id="aiPrompt" readonly></textarea>
+      <p class="ai-warn">⚠️ AIは土地の伝承や神社の祭神を、もっともらしく作ってしまうことがあります。依頼文で強く禁止してはいますが、L1に出てきた神社名と祭神は公開前に確かめてください。</p>
+      <label style="margin-top:.8rem">AIの答えを貼り付け
+        <textarea id="aiAns" placeholder="Claudeの答えをここに貼り付けると、対応神・記述層・MEMO・本文が自動で入ります"></textarea></label>
+      <div class="row"><button class="btn" id="aiApply">⬇ 下の欄に反映する</button><span class="msg" id="aiApplyMsg"></span></div>
+    </div>
     <div class="grid">
       <label class="full">対応神（「、」で区切る）<input id="deities" placeholder="例：タケミカヅチ、経津主"></label>
       <div class="full"><label>記述層</label>
@@ -243,6 +271,7 @@ function show(v){ return String(v).includes("■要確認") ? `<span class="todo
 
 function update(){
   updateCalc();
+  if(typeof updateAxes==="function") updateAxes();
   const e = buildEntry();
   $("preview").innerHTML = `
     <div class="pv-head">
@@ -304,6 +333,111 @@ $("resetBtn").onclick = () => {
   try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
   $("date").value = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
   $("cleanMsg").textContent = $("copyMsg").textContent = ""; update();
+};
+
+
+/* =========================================================
+   AI読み解き
+   AXES … これまで記録してきた天城からの軸（自由に書き足してOK）
+   ========================================================= */
+const AXES = [
+  {deg:45,    name:"艮（うしとら）45°線", note:"艮の金神の方位。坤225°と同じ大円。先にアリューシャン弧"},
+  {deg:225,   name:"坤（ひつじさる）225°線", note:"艮と同じ大円。ピナツボ山・スンダ海峡（クラカタウ）"},
+  {deg:54.3,  name:"月の北の極限の出（MajN）54°軸", note:"鹿島・香取・検見川・麻賀多・殿塚姫塚・加曽利。先にテオティワカン"},
+  {deg:234.3, name:"月の南の極限の入り（MajS）234°軸", note:"石垣島・波照間島"},
+  {deg:57,    name:"ENE57°帯（鹿島・香取軸）"},
+  {deg:263,   name:"263°海神の線", note:"志賀海神社・宗像・住吉"},
+  {deg:254,   name:"WSW254°軸"},
+  {deg:277,   name:"W277°軸"},
+  {deg:337.5, name:"NNW337〜338°軸", note:"坂東深海盆・戸隠神社（市原）"},
+  {from:14, to:27, name:"NNE14〜27°帯（抑圧された神々の帯）"}
+];
+const AXIS_TOL = 3; // ±3°以内を「一致」とする
+
+function angDiff(a,b){ const d=Math.abs(((a-b)%360+540)%360-180); return d; }
+function axisHits(az){
+  return AXES.map(x=>{
+    if(x.from!=null){ const inBand = az>=x.from && az<=x.to; return inBand ? {...x, diff:0} : null; }
+    const d = angDiff(az,x.deg); return d<=AXIS_TOL ? {...x, diff:d} : null;
+  }).filter(Boolean).sort((a,b)=>a.diff-b.diff);
+}
+
+function buildPrompt(){
+  const ll = parseLatLon(); const r = ll ? amagiInverse(ll.lat, ll.lon) : null;
+  const hits = r ? axisHits(r.az) : [];
+  const axisText = r
+    ? (hits.length ? hits.map(h=>`・${h.name}${h.deg!=null?`（差 ${h.diff.toFixed(2)}°）`:""}${h.note?"：" + h.note:""}`).join("\n") : "・記録済みの軸（±3°）には一致なし")
+    : "・座標未入力のため判定なし";
+  return `あなたは「岩戸ログ」の読み解き補助です。岩戸ログは、伊豆の天城山（北緯34.920°・東経139.018°）から見た方角で地震を記録し、その土地に残る伝承から「いま動き出した神」を読み解く記録です。
+
+# 地震のデータ（L1）
+・発生：${val("date")} ${val("time")}（日本時間）
+・震源：${val("epicenter")||"不明"}${ll?`（${ll.lat}, ${ll.lon}）`:""}
+・規模：${val("mag")||"不明"}／深さ：${val("depth")||"不明"}
+・天城からの方位：${r?`${r.az.toFixed(2)}°（${bandOf(r.az)}帯）・距離 ${r.km.toFixed(0)}km（Vincenty法・WGS84）`:"不明"}
+・出典：${val("source")||"不明"}
+
+# これまで記録してきた天城の軸との一致
+${axisText}
+
+# お願い
+次の3層を混ぜずに書いてください。
+【L1 事実】震源付近の土地：旧国名・郡名、地名の由来、震源に近い主な神社とその祭神。必ず出典の種類（延喜式神名帳、風土記、社伝、県神社庁、市町村史など）を添え、確かめられないものは「■要確認」と書く。神社名・祭神・伝承を推測で作らない。
+【L2 読み取り】その土地や方角に残る伝承を、次の観点から拾う：国譲り神話／天の岩戸開き／艮の金神／記紀に載らない神／まつろわぬ神。どの資料に書かれた話かを明記する。
+【L3 推測・物語】方角・土地・伝承を重ねて「いま動き出した神」を読む。断定はせず、仮説として書く。地震を予言・警告として扱わない。被害が出ている地震なら、最初に被災された方への配慮を一言入れる。
+最後に、別の読み方や反証になりうる点を1〜2行。
+
+# 出力の形（この形を必ず守る）
+===岩戸ログ読み解き===
+タイトル案: （30字以内）
+対応神: 神名、神名（L3で読んだ「動き出した神」。2〜3柱まで）
+記述層: L3
+MEMO: （カードに載せる2〜3行のまとめ）
+本文:
+（本文。空行で段落を分け、小見出しは「## 」、太字は **これ**、層の印は [L1] [L2] [L3] で書く）
+===ここまで===`;
+}
+
+function updateAxes(){
+  const ll = parseLatLon();
+  if(!ll){ $("axisHit").innerHTML = "緯度・経度が入ると、これまで記録した軸との一致をここに表示します。"; return; }
+  const r = amagiInverse(ll.lat, ll.lon), hits = axisHits(r.az);
+  $("axisHit").innerHTML = `天城 <b>${r.az.toFixed(2)}°</b>（${bandOf(r.az)}帯）　` +
+    (hits.length ? "一致する軸：" + hits.map(h=>`<b>${escHTML(h.name)}</b>${h.deg!=null?`（差${h.diff.toFixed(2)}°）`:""}`).join("、") : "記録済みの軸（±3°）とは一致なし");
+}
+
+$("aiShow").onclick = () => { const t=$("aiPrompt"); t.value = buildPrompt(); t.style.display = t.style.display==="block" ? "none" : "block"; };
+$("aiCopy").onclick = async () => {
+  const text = buildPrompt(); $("aiPrompt").value = text;
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }catch(e){}
+  if(!ok){ $("aiPrompt").style.display="block"; $("aiPrompt").select(); try{ ok = document.execCommand("copy"); }catch(e){} }
+  $("aiMsg").textContent = ok ? "コピーしました。Claudeに貼り付けて送ってください" : "コピーできませんでした。依頼文を長押しで全選択してコピーしてください";
+  window.open("https://claude.ai/new", "_blank", "noopener");
+};
+
+/* AIの答えを読み取って各欄へ */
+function parseAnswer(t){
+  t = cleanPastedText(t).text;
+  const m = t.match(/===\s*岩戸ログ読み解き\s*===([\s\S]*?)(===\s*ここまで\s*===|$)/);
+  const b = m ? m[1] : t;
+  const get = k => { const r = b.match(new RegExp("^\\s*[*#\\s]*" + k + "[*\\s]*[:：]\\s*(.+)$", "m")); return r ? r[1].replace(/\*\*/g,"").trim() : ""; };
+  const bodyM = b.match(/^\s*[*#\s]*本文[*\s]*[:：]?\s*\n([\s\S]*)$/m);
+  return { title:get("タイトル案"), deities:get("対応神"), layer:(get("記述層").match(/L[123]/)||[""])[0],
+           memo:get("MEMO"), body: bodyM ? bodyM[1].trim() : "" };
+}
+$("aiApply").onclick = () => {
+  const a = parseAnswer($("aiAns").value);
+  if(!a.deities && !a.memo && !a.body){ $("aiApplyMsg").textContent = "読み取れませんでした。「===岩戸ログ読み解き===」から「===ここまで===」まで全部貼り付けてください"; return; }
+  if(val("body") && a.body && !confirm("本文欄にすでに文章があります。AIの本文で置き換えますか？\n（キャンセルすると、今の本文の後ろに付け足します）")){
+    $("body").value = val("body") + "\n\n## AIの読み解き\n\n" + a.body;
+  }else if(a.body){ $("body").value = a.body; }
+  if(a.deities) $("deities").value = a.deities.replace(/（.*?）|\(.*?\)/g,"").trim();
+  if(a.memo) $("memo").value = a.memo;
+  if(a.title && !val("title")) $("title").value = a.title;
+  if(a.layer){ const r=document.querySelector(`input[name=layer][value="${a.layer}"]`); if(r) r.checked=true; }
+  $("aiApplyMsg").textContent = "反映しました。L1の神社名と祭神は、公開前に必ず確かめてください";
+  update();
 };
 
 /* 地震ビューアから来たとき（URLに地震データがある） */
