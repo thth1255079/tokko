@@ -146,6 +146,27 @@ nav.tabs a.on{color:var(--purple)}
   background:var(--grad);color:#fff;font-size:1.5rem;font-weight:900;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px rgba(140,60,180,.4)}
 @media(min-width:900px){body{padding-bottom:0}nav.tabs,.up{display:none}}
 @media(max-width:560px){table.spec th{width:6.5em;padding:.5rem .9rem}.log-head,.log-body{padding-left:1rem;padding-right:1rem}}
+
+/* 本文（サイト内で読む） */
+article.log{scroll-margin-top:84px}
+article.log.open{grid-column:1/-1}
+.read-btn{display:block;width:100%;font-family:var(--round);font-size:.95rem;font-weight:900;color:#fff;border:none;cursor:pointer;background:var(--grad);border-radius:999px;padding:.7rem;box-shadow:0 6px 16px rgba(164,75,184,.3)}
+.sub-links{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:.55rem;font-size:.78rem;font-weight:700}
+.sub-links a,.sub-links button{color:var(--purple);background:none;border:none;font:inherit;cursor:pointer;text-decoration:none}
+.article{display:none;padding:.4rem 1.4rem 1.4rem;border-top:3px solid #F1ECFF;font-size:1rem;line-height:2;color:#2E2842}
+article.log.open .article{display:block}
+.article h3{font-size:1.12rem;font-weight:900;margin:1.4rem 0 .4rem;padding-left:.7rem;border-left:5px solid var(--purple);line-height:1.6}
+.article p{margin:0 0 1rem}
+.article strong{font-weight:900;background:linear-gradient(transparent 62%,#FFE7A3 62%)}
+.article blockquote{margin:0 0 1rem;padding:.6rem 1rem;background:#F7F4FF;border-radius:14px;color:#4B4560;font-size:.93rem}
+.article figure{margin:0 0 1rem}
+.article img{width:100%;border-radius:16px;cursor:pointer;display:block}
+.article figcaption{font-size:.76rem;color:var(--dim);margin-top:.2rem}
+.article a{word-break:break-all}
+.lvb{font-size:.72rem;font-weight:800;color:#fff;border-radius:999px;padding:.02rem .55rem;margin:0 .15rem;vertical-align:2px;font-family:'M PLUS Rounded 1c',sans-serif}
+.lvb.l1{background:#2E6BE6}.lvb.l2{background:#E58A12}.lvb.l3{background:#D94457}
+.close-btn{display:block;margin:1rem auto 0;font-family:var(--round);font-weight:900;font-size:.88rem;background:#fff;border:2px solid #EADBC6;border-radius:999px;padding:.5rem 1.4rem;cursor:pointer;color:var(--ink)}
+.copied{color:var(--orange)!important}
 </style>
 </head>
 <body>
@@ -211,6 +232,7 @@ nav.tabs a.on{color:var(--purple)}
 </nav>
 
 <script src="data.js"></script>
+<script src="iwato-article.js"></script>
 <script>
 /* ログデータは data.js（共有データファイル）で管理する */
 
@@ -283,13 +305,17 @@ function fmt(v, cls){
   return cls ? `<span class="${cls}">${v}</span>` : v;
 }
 
+/* ── ログID（URLの #log-… に使う） ── */
+function logId(l){ return "log-" + (l.id || (l.date + "-" + LOGS.indexOf(l))); }
+let openId = (location.hash||"").slice(1) || null;
+
 /* ── 描画 ── */
 function render(){
   const list=document.getElementById("list");
   const rows = LOGS.filter(l=>
     (!state.band  || l.band===state.band) &&
     (!state.deity || l.deities.includes(state.deity)) &&
-    (!state.q || (l.title+l.epicenter+l.memo+l.bearing).includes(state.q))
+    (!state.q || (l.title+l.epicenter+l.memo+l.bearing+(l.body||"")).includes(state.q))
   );
   document.getElementById("count").textContent =
     `${rows.length} 件` + (state.band?` ／ 方位帯: ${state.band}`:"") + (state.deity?` ／ 神: ${state.deity}`:"");
@@ -303,7 +329,7 @@ function render(){
     return;
   }
   list.innerHTML = rows.map(l=>`
-    <article class="log">
+    <article class="log${openId===logId(l)?" open":""}" id="${logId(l)}">
       <div class="log-head">
         <div class="log-date">${l.date}</div>
         <div class="log-title">${l.title}</div>
@@ -314,9 +340,10 @@ function render(){
         </div>
       </div>
       <table class="spec">
-        <tr><th>発生日</th><td><span class="v-num">${l.date}</span></td></tr>
+        <tr><th>発生日</th><td><span class="v-num">${l.date}${l.time?" "+l.time:""}</span></td></tr>
         <tr><th>震源</th><td>${fmt(l.epicenter)}</td></tr>
         <tr><th>規模</th><td>${fmt(l.mag,"v-num")}</td></tr>
+        ${l.lat!=null&&l.lon!=null?`<tr><th>震源座標</th><td><span class="v-num">${l.lat}, ${l.lon}</span></td></tr>`:""}
         <tr><th>深さ</th><td>${fmt(l.depth,"v-num")}</td></tr>
         <tr><th>天城方位</th><td>${fmt(l.bearing,"v-bearing")}</td></tr>
         <tr><th>対応神</th><td>${l.deities.map(d=>`<span class="v-deity">${d}</span>`).join("・")}</td></tr>
@@ -331,17 +358,45 @@ function render(){
       ${l.files && l.files.length ? `<div class="r-files">${l.files.map(f=>`
         <a class="r-file" href="${f.href}" target="_blank" rel="noopener">${f.label||"添付資料"}</a>`).join("")}</div>` : ""}
       <div class="log-foot">
-        <a class="note-link" href="${l.note}" target="_blank" rel="noopener">本文をnoteで読む →</a>
+        ${l.body
+          ? `<button class="read-btn" data-id="${logId(l)}">${openId===logId(l)?"本文をとじる":"📖 本文を読む"}</button>`
+          : (l.note ? `<a class="note-link" href="${l.note}" target="_blank" rel="noopener">本文をnoteで読む →</a>` : "")}
+        <div class="sub-links">
+          <button class="link-btn" data-id="${logId(l)}">🔗 このログのリンクをコピー</button>
+          ${l.body && l.note && !/note\.com\/[^/]+\/?$/.test(l.note) ? `<a href="${l.note}" target="_blank" rel="noopener">noteでも読む</a>` : ""}
+        </div>
       </div>
+      ${l.body ? `<div class="article">${iwatoArticleHTML(l.body)}<button class="close-btn" data-id="${logId(l)}">本文をとじる ↑</button></div>` : ""}
     </article>
   `).join("");
 }
 render();
+if(openId){ const el=document.getElementById(openId); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); else openId=null; }
+
+/* ── 本文の開閉・リンクコピー ── */
+document.getElementById("list").addEventListener("click",e=>{
+  const rb=e.target.closest(".read-btn,.close-btn");
+  if(rb){
+    const id=rb.dataset.id;
+    openId = (openId===id) ? null : id;
+    history.replaceState(null,"",openId?"#"+openId:location.pathname+location.search);
+    render();
+    const el=document.getElementById(id); if(el) el.scrollIntoView({block:"start"});
+    return;
+  }
+  const lk=e.target.closest(".link-btn");
+  if(lk){
+    const url=location.origin+location.pathname+"#"+lk.dataset.id;
+    const done=()=>{ lk.textContent="✓ コピーしました"; lk.classList.add("copied"); setTimeout(()=>{lk.textContent="🔗 このログのリンクをコピー";lk.classList.remove("copied")},2000); };
+    if(navigator.clipboard) navigator.clipboard.writeText(url).then(done,()=>prompt("このURLをコピーしてください",url));
+    else prompt("このURLをコピーしてください",url);
+  }
+});
 
 /* ── 写真ライトボックス ── */
 const lb=document.getElementById("lightbox");
 document.getElementById("list").addEventListener("click",e=>{
-  const img=e.target.closest(".r-photos img"); if(!img) return;
+  const img=e.target.closest(".r-photos img, .article img"); if(!img) return;
   document.getElementById("lbImg").src=img.src;
   document.getElementById("lbCap").textContent=img.dataset.cap||"";
   lb.classList.add("on");
