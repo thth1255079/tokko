@@ -81,7 +81,8 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
 <main>
   <section class="step">
     <h2><i>1</i>地震のデータ</h2>
-    <p class="hint">分からない欄は空のままでOK。「■要確認」として赤く表示されます。</p>
+    <p class="hint" id="fromViewer" style="display:none;color:#2E6BE6;font-weight:900">📡 地震ビューアから自動で入力しました。確認して、読み解きと本文を書いてください。</p>
+    <p class="hint">分からない欄は空のままでOK。「■要確認」として赤く表示されます。地震ログページの「📡 いまの地震」から「✍️ ログを書く」を押すと、ここは自動で埋まります。</p>
     <div class="grid">
       <label>発生日<input type="date" id="date"></label>
       <label>発生時刻（日本時間・任意）<input type="time" id="time"></label>
@@ -90,6 +91,7 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
       <label>規模<input id="mag" placeholder="例：M5.0"></label>
       <label>深さ<input id="depth" placeholder="例：約50km"></label>
       <label>震源の緯度・経度（任意）<input id="latlon" inputmode="decimal" placeholder="例：36.05, 140.08"></label>
+      <label class="full">出典（自動で入ります）<input id="source" placeholder="例：気象庁（P2P地震情報経由）"></label>
     </div>
     <div class="calc" id="calc">緯度・経度を入れると、天城からの方位角と距離を計算します。</div>
     <div class="grid" style="margin-top:.7rem">
@@ -164,7 +166,7 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
 <script src="iwato-article.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const FIELDS = ["date","time","title","epicenter","mag","depth","latlon","bearing","band","deities","memo","body","note"];
+const FIELDS = ["date","time","title","epicenter","mag","depth","latlon","source","bearing","band","deities","memo","body","note"];
 const DRAFT_KEY = "iwatoLogDraft_v1";
 let bearingAuto = true;
 
@@ -207,7 +209,7 @@ function buildEntry(){
     band: $("band").value, deities: deities.length ? deities : ["■要確認"], layer: layer(),
     epicenter: orTodo(val("epicenter")), mag: orTodo(val("mag")), depth: orTodo(val("depth")),
     bearing: orTodo(val("bearing")), lat: ll ? ll.lat : null, lon: ll ? ll.lon : null,
-    memo: val("memo"), body: $("body").value.trim(), note: val("note")
+    memo: val("memo"), body: $("body").value.trim(), note: val("note"), source: val("source")
   };
 }
 
@@ -226,6 +228,7 @@ function toCode(e){
     `    depth:${q(e.depth)},`,
     `    bearing:${q(e.bearing)},`,
     e.lat != null ? `    lat:${e.lat}, lon:${e.lon},` : null,
+    e.source ? `    source:${q(e.source)},` : null,
     `    memo:${q(e.memo)},`,
     `    note:${q(e.note)},`,
     `    photos:[], files:[],`,
@@ -303,7 +306,25 @@ $("resetBtn").onclick = () => {
   $("cleanMsg").textContent = $("copyMsg").textContent = ""; update();
 };
 
-if(!loadDraft()) $("date").value = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+/* 地震ビューアから来たとき（URLに地震データがある） */
+function fromURL(){
+  const P = new URLSearchParams(location.search);
+  if(!P.get("date")) return false;
+  const hasDraft = val("body") || val("memo") || val("title");
+  if(hasDraft && !confirm("書きかけのログがあります。消して、この地震のログを書き始めますか？\n（キャンセルすると書きかけを続けます）")){
+    history.replaceState(null,"",location.pathname); return false;
+  }
+  FIELDS.forEach(f => $(f).value = "");
+  document.querySelector('input[name=layer][value="L2"]').checked = true;
+  bearingAuto = true; $("band").dataset.touched = "";
+  ["date","time","epicenter","mag","depth","source"].forEach(k => { if(P.get(k)) $(k).value = P.get(k); });
+  if(P.get("lat") && P.get("lon")) $("latlon").value = P.get("lat") + ", " + P.get("lon");
+  $("fromViewer").style.display = "";
+  history.replaceState(null,"",location.pathname);   // 再読み込みで上書きしないようにURLを戻す
+  return true;
+}
+const hadDraft = loadDraft();
+if(!fromURL() && !hadDraft) $("date").value = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
 update();
 </script>
 </body>
