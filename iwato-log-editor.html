@@ -86,6 +86,11 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
 .tokenbox code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;padding:0 .3rem}
 .tokenbox small{color:var(--dim)}
 #pubMsg a{font-weight:900}
+.mglist{list-style:none;margin-top:.6rem}
+.mglist li{display:flex;gap:.6rem;align-items:center;padding:.55rem 0;border-top:1.5px dashed #F1E6D6;font-size:.88rem}
+.mglist .d{font-family:var(--mono);font-size:.74rem;color:var(--dim);display:block}
+.mglist .t{flex:1;line-height:1.5}
+.mglist button{flex-shrink:0;font-family:var(--round);font-weight:900;font-size:.8rem;border:2px solid #F5C2CA;background:#FFECEE;color:#8A2B3A;border-radius:999px;padding:.25rem .8rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -212,6 +217,14 @@ details.help code{font-family:var(--mono);background:#F1ECFF;border-radius:6px;p
       </ol>
       <p style="margin-top:.4rem"><button class="btn" id="tokenForget" style="font-size:.8rem;padding:.3rem .9rem">🔑 保存したトークンを消す</button></p>
     </details>
+  </section>
+
+
+  <section class="step">
+    <h2><i>6</i>公開したログを消す</h2>
+    <p class="hint">間違えて公開したログや、テスト用のログを消せます。消したログは元に戻せません（GitHubの履歴には残ります）。</p>
+    <div class="row" style="margin-top:0"><button class="btn" id="mgLoad">📂 公開済みのログを読み込む</button><span class="msg" id="mgMsg"></span></div>
+    <ul class="mglist" id="mgList"></ul>
   </section>
 </main>
 
@@ -559,6 +572,80 @@ $("tokenSave").onclick = () => {
 };
 $("tokenCancel").onclick = () => { $("tokenBox").style.display = "none"; };
 $("tokenForget").onclick = () => { try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} alert("保存したトークンを消しました"); };
+
+
+/* =========================================================
+   公開したログを消す
+   data.js の LOGS 配列を文字単位で読み、n番目の { … } を取り除く
+   ========================================================= */
+function logSpans(text){
+  const a = text.indexOf(ANCHOR); if(a < 0) throw new Error("LOGS が見つからない");
+  let i = a + ANCHOR.length, depth = 0, start = -1; const spans = [];
+  while(i < text.length){
+    const c = text[i], n = text[i+1];
+    if(c === "/" && n === "/"){ i = text.indexOf("\n", i); if(i < 0) break; continue; }
+    if(c === "/" && n === "*"){ i = text.indexOf("*/", i) + 2; continue; }
+    if(c === '"' || c === "'" || c === "`"){              // 文字列は中身を飛ばす
+      i++; while(i < text.length && text[i] !== c){ if(text[i] === "\\") i++; i++; } i++; continue;
+    }
+    if(c === "{" || c === "["){ if(depth === 0 && c === "{") start = i; depth++; }
+    else if(c === "}" || c === "]"){
+      if(depth === 0 && c === "]") break;                 // LOGS の終わり
+      depth--;
+      if(depth === 0 && c === "}") spans.push({ start, end: i + 1 });
+    }
+    i++;
+  }
+  return spans;
+}
+function removeLog(text, idx){
+  const sp = logSpans(text)[idx]; if(!sp) throw new Error("消す位置が見つからない");
+  let s0 = sp.start, e = sp.end;
+  while(s0 > 0 && (text[s0-1] === " " || text[s0-1] === "\t")) s0--;      // 行頭の空白
+  let k = e; while(k < text.length && /[ \t]/.test(text[k])) k++;
+  if(text[k] === ","){ e = k + 1; }                                       // 後ろのカンマ
+  while(e < text.length && /[ \t]/.test(text[e])) e++;
+  if(text[e] === "\r") e++; if(text[e] === "\n") e++;                      // 行末の改行
+  return text.slice(0, s0) + text.slice(e);
+}
+function readLogs(text){ return new Function(text + "\n;return LOGS;")(); }
+const brief = l => JSON.stringify([l.date, l.time||"", l.title, l.id||""]);
+
+let mgCache = null;
+async function mgLoad(note){
+  const token = getToken();
+  if(!token){ $("tokenBox").style.display = "block"; $("tokenBox").scrollIntoView({block:"start"}); return; }
+  $("mgMsg").textContent = "⏳ 読み込み中…";
+  try{
+    const { text, sha } = await ghGetDataJs(token);
+    const logs = readLogs(text);
+    if(logSpans(text).length !== logs.length) throw new Error("ログの区切りを正しく読めませんでした");
+    mgCache = { text, sha, logs };
+    $("mgList").innerHTML = logs.map((l,i)=>`<li><span class="t"><span class="d">${escHTML(l.date)} ${escHTML(l.time||"")}</span>${escHTML(l.title)}</span><button data-i="${i}">🗑 削除</button></li>`).join("");
+    $("mgMsg").textContent = (typeof note==="string" ? note + "／残り " : "") + `${logs.length} 件`;
+  }catch(err){ $("mgMsg").textContent = "⚠️ " + errText(err).replace(/<[^>]+>/g,""); }
+}
+async function mgDelete(i){
+  if(!mgCache) return;
+  const l = mgCache.logs[i];
+  if(!confirm(`このログを消します。元に戻せません。\n\n${l.date} ${l.time||""}\n${l.title}`)) return;
+  const token = getToken();
+  $("mgMsg").textContent = "⏳ 削除中…";
+  try{
+    const { text, sha } = await ghGetDataJs(token);           // 最新を取り直す
+    const logs = readLogs(text);
+    const idx = (logs[i] && brief(logs[i]) === brief(l)) ? i : logs.findIndex(x => brief(x) === brief(l));
+    if(idx < 0) throw new Error("そのログがもう見つかりません（すでに消えているかもしれません）");
+    const next = removeLog(text, idx);
+    const after = readLogs(next);
+    const expect = logs.filter((_,k)=>k!==idx).map(brief), got = after.map(brief);
+    if(JSON.stringify(expect) !== JSON.stringify(got)) throw new Error("削除後の確認が合いません");
+    await ghPutDataJs(token, next, sha, `岩戸ログ削除：${l.date} ${l.title}`);
+    mgCache = null; setTimeout(()=>mgLoad("✅ 削除しました（サイトには1〜2分で反映）"), 800);
+  }catch(err){ $("mgMsg").textContent = "⚠️ " + errText(err).replace(/<[^>]+>/g,""); }
+}
+$("mgLoad").onclick = mgLoad;
+$("mgList").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if(b) mgDelete(+b.dataset.i); });
 
 /* 地震ビューアから来たとき（URLに地震データがある） */
 function fromURL(){
