@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 :root{
   --cream:#FFF8EE; --card:#fff; --line:#F0E4D2;
@@ -167,6 +169,37 @@ article.log.open .article{display:block}
 .lvb.l1{background:#2E6BE6}.lvb.l2{background:#E58A12}.lvb.l3{background:#D94457}
 .close-btn{display:block;margin:1rem auto 0;font-family:var(--round);font-weight:900;font-size:.88rem;background:#fff;border:2px solid #EADBC6;border-radius:999px;padding:.5rem 1.4rem;cursor:pointer;color:var(--ink)}
 .copied{color:var(--orange)!important}
+
+/* ── いまの地震（自動取得） ── */
+.live{max-width:960px;margin:1.4rem auto 0;padding:0 1rem}
+.live-box{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);box-shadow:0 8px 22px rgba(120,90,50,.1);overflow:hidden}
+.live-h{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:1rem 1.2rem .6rem}
+.live-h h2{font-size:1.2rem;font-weight:900}
+.live-h .upd{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.live-tabs{display:flex;gap:.4rem;padding:0 1.2rem .7rem;flex-wrap:wrap;align-items:center}
+.ltab{border:2px solid #EADBC6;background:#fff;border-radius:999px;padding:.25rem .95rem;font-family:var(--round);font-weight:900;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.ltab.on{background:var(--grad);color:#fff;border-color:transparent}
+.ltab.ref{margin-left:auto;font-size:.8rem;color:var(--purple)}
+.minm{font-size:.78rem;font-weight:900;color:var(--dim);display:flex;align-items:center;gap:.3rem}
+.minm select{font-family:var(--round);font-size:.85rem;border:2px solid #EADBC6;border-radius:999px;padding:.1rem .4rem;background:#fff}
+#qmap{height:260px;background:#1d1640}
+.qlist{list-style:none;max-height:460px;overflow-y:auto}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .8rem;align-items:center;padding:.7rem 1.2rem;border-top:1.5px dashed #F1E6D6;cursor:pointer}
+.q:hover,.q.sel{background:#F7F4FF}
+.qm{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:800;font-size:1.05rem;width:3.4em;text-align:center;border-radius:12px;padding:.2rem 0;color:#fff;grid-row:span 2}
+.qp{font-weight:900;font-size:.92rem;line-height:1.5}
+.qt{font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.qb{text-align:right;grid-row:span 2}
+.qb b{display:block;font-family:var(--mono);color:var(--purple);font-size:.92rem}
+.qb .band{font-size:.7rem;font-weight:900;background:#F1ECFF;color:var(--purple);border-radius:999px;padding:0 .55rem}
+.qd{font-size:.76rem;color:var(--dim)}
+.qd .sc{font-weight:900;color:var(--red)}
+.qw{grid-column:2/4;display:flex;gap:.8rem;margin-top:.15rem}
+.qw a{font-size:.78rem;font-weight:900;color:var(--purple);text-decoration:none}
+.qw a.write{color:#fff;background:var(--grad);border-radius:999px;padding:.05rem .8rem}
+.live-note{font-size:.72rem;color:var(--dim);padding:.6rem 1.2rem 1rem;line-height:1.7;border-top:1.5px dashed #F1E6D6}
+.live-msg{padding:1.4rem 1.2rem;text-align:center;color:var(--dim);font-size:.88rem}
+.amagi-pin{background:#FFE08A;border:3px solid #F0703A;border-radius:50%;box-shadow:0 0 10px #FFE08A}
 </style>
 </head>
 <body>
@@ -205,6 +238,24 @@ article.log.open .article{display:block}
   <input class="search" id="q" type="search" placeholder="🔍 検索（震源・語句）" aria-label="ログを検索">
   <button class="clear-btn" id="clearBtn">× 絞り込み解除</button>
 </div>
+
+
+<!-- ── いまの地震（自動取得） ── -->
+<section class="live" id="live">
+  <div class="live-box">
+    <div class="live-h"><h2>📡 いまの地震（自動）</h2><span class="upd" id="qUpd"></span></div>
+    <div class="live-tabs">
+      <button class="ltab on" data-src="jp">🗾 日本（気象庁）</button>
+      <button class="ltab" data-src="world">🌏 世界 M4.5+</button>
+      <label class="minm">M<select id="qMin"><option value="0">すべて</option><option value="3">3以上</option><option value="4">4以上</option><option value="5">5以上</option><option value="6">6以上</option></select></label>
+      <button class="ltab ref" id="qRef">↻ 更新</button>
+    </div>
+    <div id="qmap" aria-label="震源の地図"></div>
+    <ul class="qlist" id="qList"><li class="live-msg">読み込み中…</li></ul>
+    <p class="live-note">方位盤で方位帯を選ぶと、ここも絞り込まれます。「✍️ ログを書く」を押すと、日時・震源・規模・深さ・天城方位が入った状態で入力ページが開きます。<br>
+    データ：日本＝<a href="https://www.p2pquake.net/" target="_blank" rel="noopener">P2P地震情報</a>（気象庁発表の地震情報・過去約1週間）／世界＝<a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS</a>（過去7日間）。天城方位はこのページで計算した値です。</p>
+  </div>
+</section>
 
 <main id="logs">
   <div class="count" id="count"></div>
@@ -347,6 +398,7 @@ function render(){
         <tr><th>深さ</th><td>${fmt(l.depth,"v-num")}</td></tr>
         <tr><th>天城方位</th><td>${fmt(l.bearing,"v-bearing")}</td></tr>
         <tr><th>対応神</th><td>${l.deities.map(d=>`<span class="v-deity">${d}</span>`).join("・")}</td></tr>
+        ${l.source?`<tr><th>出典</th><td style="font-size:.8rem;word-break:break-all">${String(l.source).replace(/(https?:\/\/\S+)/,'<a href="$1" target="_blank" rel="noopener">元データ</a>')}</td></tr>`:""}
         <tr><th>記述層</th><td><span class="tag layer ${l.layer.toLowerCase()}">${l.layer}</span></td></tr>
       </table>
       <div class="log-body">
@@ -392,6 +444,157 @@ document.getElementById("list").addEventListener("click",e=>{
     else prompt("このURLをコピーしてください",url);
   }
 });
+
+
+/* =========================================================
+   いまの地震（自動取得）
+   ========================================================= */
+const QSRC = {
+  jp:    "https://api.p2pquake.net/v2/history?codes=551&limit=100",
+  world: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson"
+};
+const SCALE = {10:"1",20:"2",30:"3",40:"4",45:"5弱",50:"5強",55:"6弱",60:"6強",70:"7"};
+const qstate = { src:"jp", data:{}, sel:null, min:0 };
+let qmap, qLayer, qLine;
+
+function jstParts(d){ const j=new Date(d.getTime()+9*3600e3).toISOString(); return { date:j.slice(0,10), time:j.slice(11,16) }; }
+function magColor(m){ return m>=7?"#B3122E":m>=6?"#D94457":m>=5?"#F0703A":m>=4?"#E58A12":m>=3?"#A44BB8":"#5B3FD0"; }
+
+function normJP(arr){
+  const seen = new Map();
+  arr.forEach(it=>{
+    const e = it.earthquake, h = e && e.hypocenter;
+    if(!h || h.latitude==null || h.latitude<-90 || h.longitude<-180 || !h.name) return; // 震度速報など震源未確定は除く
+    const key = e.time + "|" + h.name;
+    if(seen.has(key)) return;                                      // 新しい順なので最初のものを採用
+    const t = new Date(e.time.replace(/\//g,"-").replace(" ","T")+"+09:00");
+    seen.set(key, {
+      id:"jp-"+(it.id||key), t, place:h.name, lat:h.latitude, lon:h.longitude,
+      depth: h.depth>=0 ? h.depth : null, mag: h.magnitude>=0 ? h.magnitude : null,
+      scale: SCALE[e.maxScale]||null, tsunami: e.domesticTsunami && !/None|Unknown|Checking/.test(e.domesticTsunami),
+      src:"気象庁（P2P地震情報経由）", url:"https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+    });
+  });
+  return [...seen.values()];
+}
+function normWorld(js){
+  return (js.features||[]).map(f=>{
+    const [lon,lat,dep] = f.geometry.coordinates, p = f.properties;
+    return { id:"us-"+f.id, t:new Date(p.time), place:p.place||"", lat, lon,
+      depth: dep!=null ? Math.round(dep) : null, mag: p.mag, scale:null, tsunami: !!p.tsunami,
+      src:"USGS", url:p.url };
+  });
+}
+function enrich(list){
+  list.forEach(q=>{ const r = amagiInverse(q.lat, q.lon); q.az=r.az; q.km=r.km; q.band=bandOf(r.az); });
+  return list.sort((a,b)=>b.t-a.t);
+}
+
+async function loadQuakes(src, force){
+  if(qstate.data[src] && !force){ drawQuakes(); return; }
+  document.getElementById("qList").innerHTML = `<li class="live-msg">読み込み中…</li>`;
+  try{
+    const r = await fetch(QSRC[src], {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    const js = await r.json();
+    qstate.data[src] = enrich(src==="jp" ? normJP(js) : normWorld(js));
+    qstate.data[src].fetched = new Date();
+  }catch(err){
+    document.getElementById("qList").innerHTML = `<li class="live-msg">地震データを取得できませんでした（${err.message}）。<br>少し待ってから「↻ 更新」を押してください。</li>`;
+    return;
+  }
+  drawQuakes();
+}
+
+function editorURL(q){
+  const {date,time} = jstParts(q.t);
+  const ps = new URLSearchParams({ date, time, epicenter:q.place,
+    mag: q.mag!=null ? "M"+q.mag.toFixed(1) : "", depth: q.depth!=null ? (q.depth===0?"ごく浅い":"約"+q.depth+"km") : "",
+    lat:q.lat.toFixed(3), lon:q.lon.toFixed(3), source:q.src + (q.url?" "+q.url:"") });
+  return "iwato-log-editor.html?" + ps.toString();
+}
+
+function initMap(){
+  if(qmap || !window.L) return;
+  qmap = L.map("qmap",{worldCopyJump:true,zoomControl:true,attributionControl:true}).setView([36,138],4);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',subdomains:"abcd",maxZoom:12}).addTo(qmap);
+  L.marker([AMAGI.lat,AMAGI.lon],{icon:L.divIcon({className:"amagi-pin",iconSize:[14,14]}),title:"天城山"}).addTo(qmap);
+  qLayer = L.layerGroup().addTo(qmap);
+}
+/* 天城→震源の大円（球面補間） */
+function greatCircle(lat1,lon1,lat2,lon2,n=64){
+  const r=Math.PI/180, toV=(la,lo)=>[Math.cos(la*r)*Math.cos(lo*r),Math.cos(la*r)*Math.sin(lo*r),Math.sin(la*r)];
+  const a=toV(lat1,lon1), b=toV(lat2,lon2), d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));
+  if(d<1e-9) return [[lat1,lon1],[lat2,lon2]];
+  const pts=[]; let prev=null;
+  for(let i=0;i<=n;i++){
+    const f=i/n, A=Math.sin((1-f)*d)/Math.sin(d), B=Math.sin(f*d)/Math.sin(d);
+    const x=A*a[0]+B*b[0], y=A*a[1]+B*b[1], z=A*a[2]+B*b[2];
+    let lo=Math.atan2(y,x)/r; const la=Math.atan2(z,Math.hypot(x,y))/r;
+    if(prev!=null){ while(lo-prev>180) lo-=360; while(lo-prev<-180) lo+=360; }  // 日付変更線をまたいでも線を切らない
+    prev=lo; pts.push([la,lo]);
+  }
+  return pts;
+}
+function selectQuake(id, fly){
+  qstate.sel = id;
+  const q = (qstate.data[qstate.src]||[]).find(x=>x.id===id); if(!q) return;
+  document.querySelectorAll(".q").forEach(li=>li.classList.toggle("sel", li.dataset.id===id));
+  if(qmap){
+    if(qLine) qmap.removeLayer(qLine);
+    qLine = L.polyline(greatCircle(AMAGI.lat,AMAGI.lon,q.lat,q.lon),{color:"#FFE08A",weight:2,dashArray:"6 6"}).addTo(qmap);
+    if(fly) qmap.fitBounds(qLine.getBounds(),{padding:[30,30],maxZoom:7});
+  }
+}
+
+function drawQuakes(){
+  initMap();
+  const all = qstate.data[qstate.src]||[];
+  const rows = all.filter(q=>(!state.band || q.band===state.band) && (q.mag==null ? qstate.min==0 : q.mag>=qstate.min));
+  const f = all.fetched; document.getElementById("qUpd").textContent = f ? `取得 ${jstParts(f).time}（${rows.length}/${all.length}件）` : "";
+  const list = document.getElementById("qList");
+  if(!rows.length){ list.innerHTML = `<li class="live-msg">条件に合う地震はありません${state.band?`（方位帯 ${state.band}）`:""}。</li>`; }
+  else list.innerHTML = rows.map(q=>{
+    const {date,time} = jstParts(q.t);
+    return `<li class="q${q.id===qstate.sel?" sel":""}" data-id="${q.id}">
+      <span class="qm" style="background:${magColor(q.mag||0)}">${q.mag!=null?"M"+q.mag.toFixed(1):"M?"}</span>
+      <span><span class="qt">${date} ${time}</span><br><span class="qp">${escHTML(q.place)}</span></span>
+      <span class="qb"><b>${q.az.toFixed(1)}°</b><span class="band">${q.band}</span></span>
+      <span class="qd" style="grid-column:2">${q.depth!=null?"深さ "+(q.depth===0?"ごく浅い":q.depth+"km"):""}${q.scale?` ／ 最大震度 <span class="sc">${q.scale}</span>`:""}${q.tsunami?' ／ <span class="sc">津波情報あり</span>':""} ／ ${Math.round(q.km).toLocaleString()}km</span>
+      <span class="qw"><a class="write" href="${editorURL(q)}">✍️ ログを書く</a>${q.url?`<a href="${q.url}" target="_blank" rel="noopener">元データ</a>`:""}</span>
+    </li>`;
+  }).join("");
+  if(qLayer){
+    qLayer.clearLayers();
+    rows.forEach(q=>{
+      const m = q.mag||1;
+      L.circleMarker([q.lat,q.lon],{radius:Math.max(3,m*1.8),color:"#fff",weight:1,fillColor:magColor(m),fillOpacity:.8})
+        .bindTooltip(`${q.mag!=null?"M"+q.mag.toFixed(1):""} ${escHTML(q.place)}<br>天城 ${q.az.toFixed(1)}°（${q.band}）`)
+        .on("click",()=>{ selectQuake(q.id,false); const li=document.querySelector(`.q[data-id="${CSS.escape(q.id)}"]`); if(li) li.scrollIntoView({block:"nearest"}); })
+        .addTo(qLayer);
+    });
+    if(qstate.sel && rows.some(q=>q.id===qstate.sel)) selectQuake(qstate.sel,false); else if(qLine){ qmap.removeLayer(qLine); qLine=null; }
+  }
+}
+
+document.getElementById("qList").addEventListener("click",e=>{
+  if(e.target.closest("a")) return;
+  const li=e.target.closest(".q"); if(li) selectQuake(li.dataset.id,true);
+});
+document.querySelectorAll(".ltab[data-src]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".ltab[data-src]").forEach(x=>x.classList.toggle("on",x===b));
+  qstate.src=b.dataset.src; qstate.sel=null;
+  if(qmap) qmap.setView(qstate.src==="jp"?[36,138]:[20,150], qstate.src==="jp"?4:1);
+  loadQuakes(qstate.src);
+}));
+document.getElementById("qMin").addEventListener("change",e=>{ qstate.min=+e.target.value; drawQuakes(); });
+document.getElementById("qRef").addEventListener("click",()=>loadQuakes(qstate.src,true));
+/* 方位盤の絞り込みと連動 */
+const _render = render;
+render = function(){ _render(); if(qstate.data[qstate.src]) drawQuakes(); };
+loadQuakes("jp");
+setInterval(()=>{ if(!document.hidden) loadQuakes(qstate.src,true); }, 5*60*1000);
 
 /* ── 写真ライトボックス ── */
 const lb=document.getElementById("lightbox");
