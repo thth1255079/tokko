@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千葉という場所｜岩戸ログ</title>
+<meta name="description" content="要石、国譲り神話、椿海、上総の麻、玉依姫、印旛沼、ヤマトタケル。千葉に眠る神話と伝説の記事のまとめ。">
+<link rel="stylesheet" href="iwato-style.css">
+</head>
+<body>
+<!--
+  画像の置き場所：img フォルダ（置くまでは色のグラデーションが表示されます）
+    img/chiba-hero.webp   … このページの表紙（横長）
+    img/chiba-○○.webp    … 各テーマの画像（横長。○○は下の id と同じ名前）
+  記事は articles.js に登録すると、tags に合わせて各テーマに自動で並びます。
+  テーマを増やすときは <div class="topic" …> から </div> までをコピーし、data-tags を新しいタグ名にして、
+  上の目次（topic-nav）にも1つ足し、iwato-site.js の THEMES にも1行足してください。
+-->
+
+<header id="site-head"></header>
+
+<div class="page-hero chiba" style="--hero-img:url('img/chiba-hero.webp')">
+  <div class="hero-inner">
+    <p class="crumb"><a href="./">岩戸ログ</a> › <a href="tana-tochi.html">揺れる土地から</a></p>
+    <h1>千葉という場所</h1>
+    <p class="en">Chiba ― Where the Myths Sleep</p>
+    <p class="hero-lead">国譲りの神々がまつられ、地震を押さえる石が埋まり、消えた湖と麻の国の記憶が残る。千葉に眠る神話と伝説を、テーマごとに集めていきます。</p>
+    <div class="chips"><span>テーマ 7</span><span>香取・鹿島</span><span>上総・下総・安房</span></div>
+  </div>
+</div>
+
+<main>
+
+  <section>
+    <p class="sec-label">LATEST</p>
+    <h2 class="sec-title">千葉の新しい記事</h2>
+    <p class="sec-lead">千葉のテーマの記事が、新しい順に並びます。</p>
+    <ul class="art-list" data-tags="千葉,要石,椿海,上総の麻,玉依姫,印旛沼,ヤマトタケル" data-limit="8"></ul>
+  </section>
+
+  <section>
+    <p class="sec-label">TOPICS</p>
+    <h2 class="sec-title">テーマから探す</h2>
+    <p class="sec-lead">気になるテーマを押すと、その記事一覧に飛びます。</p>
+    <nav class="topic-nav">
+      <a href="#kanameishi" style="--c:#7d5bd0">要石</a>
+      <a href="#kuniyuzuri" style="--c:#3a7bd5">国譲り神話</a>
+      <a href="#tsubakinoumi" style="--c:#d9554a">椿海</a>
+      <a href="#asa" style="--c:#2f9a7e">上総の麻栽培</a>
+      <a href="#tamayorihime" style="--c:#e08a2a">玉依姫</a>
+      <a href="#inbanuma" style="--c:#2f4d6b">印旛沼</a>
+      <a href="#yamatotakeru" style="--c:#c5607a">ヤマトタケル</a>
+    </nav>
+
+    <div class="topic" id="kanameishi">
+      <div class="card-img ph-world" style="--img:url('img/chiba-kanameishi.webp')"><span class="card-tag" style="--tag:#7d5bd0">要石</span></div>
+      <div class="topic-body">
+        <h3>要石</h3>
+        <p class="topic-desc">香取神宮と鹿島神宮には、地中で暴れて地震を起こす大鯰を押さえるという要石が伝わる。地震ログとつながる入口。</p>
+        <ul class="art-list" data-tags="要石"></ul>
+      </div>
+    </div>
+    <div class="topic" id="kuniyuzuri">
+      <div class="card-img ph-sea" style="--img:url('img/chiba-kuniyuzuri.webp')"><span class="card-tag" style="--tag:#3a7bd5">国譲り神話</span></div>
+      <div class="topic-body">
+        <h3>国譲り神話</h3>
+        <p class="topic-desc">国譲りの使者とされる経津主神は香取に、武甕槌神は鹿島にまつられる。出雲の物語の主役が、なぜ東国にいるのか。</p>
+        <ul class="art-list" data-tags="国譲り"></ul>
+      </div>
+    </div>
+    <div class="topic" id="tsubakinoumi">
+      <div class="card-img ph-peach" style="--img:url('img/chiba-tsubakinoumi.webp')"><span class="card-tag" style="--tag:#d9554a">椿海</span></div>
+      <div class="topic-body">
+        <h3>椿海</h3>
+        <p class="topic-desc">江戸時代に干拓されて消えた湖・椿海。消えた33本の椿と、海へ逃げた魔王の伝説を、旭市の矢指神社から追う。</p>
+        <ul class="art-list" data-tags="椿海"></ul>
+      </div>
+    </div>
+    <div class="topic" id="asa">
+      <div class="card-img ph-forest" style="--img:url('img/chiba-asa.webp')"><span class="card-tag" style="--tag:#2f9a7e">上総の麻栽培</span></div>
+      <div class="topic-body">
+        <h3>上総の麻栽培</h3>
+        <p class="topic-desc">『古語拾遺』は、天富命が忌部氏を率いて東国に渡り、麻のよく育つ地を「総国（ふさのくに）」と名づけたと伝える。上総・下総の名のはじまりであり、天の岩戸で榊を捧げた布刀玉命の一族の物語でもある。</p>
+        <ul class="art-list" data-tags="上総の麻"></ul>
+      </div>
+    </div>
+    <div class="topic" id="tamayorihime">
+      <div class="card-img ph-gold" style="--img:url('img/chiba-tamayorihime.webp')"><span class="card-tag" style="--tag:#e08a2a">玉依姫</span></div>
+      <div class="topic-body">
+        <h3>玉依姫</h3>
+        <p class="topic-desc">上総国一宮・玉前神社の祭神。九十九里の海辺にまつられた女神は、何を見守ってきたのか。</p>
+        <ul class="art-list" data-tags="玉依姫"></ul>
+      </div>
+    </div>
+    <div class="topic" id="inbanuma">
+      <div class="card-img ph-quake" style="--img:url('img/chiba-inbanuma.webp')"><span class="card-tag" style="--tag:#2f4d6b">印旛沼</span></div>
+      <div class="topic-body">
+        <h3>印旛沼</h3>
+        <p class="topic-desc">沼のまわりに点在する麻賀多神社。日月神示が降ろされたと伝わる地も、この沼の北にある。</p>
+        <ul class="art-list" data-tags="印旛沼"></ul>
+      </div>
+    </div>
+    <div class="topic" id="yamatotakeru">
+      <div class="card-img ph-peach" style="--img:url('img/chiba-yamatotakeru.webp')"><span class="card-tag" style="--tag:#c5607a">ヤマトタケル</span></div>
+      <div class="topic-body">
+        <h3>ヤマトタケル</h3>
+        <p class="topic-desc">東征の道。走水の海に身を投じた弟橘媛、「君去らず」から生まれたという木更津の地名など、房総には物語の跡が残る。</p>
+        <ul class="art-list" data-tags="ヤマトタケル"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="origin one quake">
+      <div>
+        <p class="sec-label">RELATED</p>
+        <h2 class="sec-title">揺れる千葉と、要石</h2>
+        <p>香取・鹿島の要石は、地震を押さえる石として伝わってきました。千葉で揺れた土地の記録は、地震ログに集めています。</p>
+        <a class="btn btn-main" href="jishin-log.html" style="margin-top:6px">地震ログへ</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-foot"></footer>
+<script src="articles.js"></script>
+<script src="iwato-site.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地震ログ｜岩戸ログ</title>
+<meta name="description" content="地が揺れると、ふるべが起動する。揺れた土地から、その地の神話と神様を探る記録。">
+<link rel="stylesheet" href="iwato-style.css">
+</head>
+<body>
+<!--
+  画像の置き場所：img フォルダ（置くまでは色のグラデーションが表示されます）
+    img/jishin-log-hero.webp … このページの表紙（横長）
+    img/log-○○.webp         … 各ログの写真や地図（横長）
+-->
+
+<header id="site-head"></header>
+
+<div class="page-hero quake" style="--hero-img:url('img/jishin-log-hero.webp')">
+  <div class="hero-inner">
+    <p class="crumb"><a href="./">岩戸ログ</a> › <a href="tana-tochi.html">揺れる土地から</a></p>
+    <h1>地震ログ</h1>
+    <p class="en">Earthquake Log ― Reading Myths from Shaken Lands</p>
+    <p class="hero-lead">揺れた土地から、その地の神話と神様を探る記録。規模の大小は問いません。</p>
+    <div class="chips"><span>揺れを記録</span><span>土地の神話を調べる</span><span>天城モデルで検証</span></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ========== 冒頭の言葉 ========== -->
+  <section>
+    <div class="manifesto">
+      <p class="sec-label">PROLOGUE</p>
+      <p>地が揺れると、<span class="key">ふるべ</span>が起動する。</p>
+      <p>大地は液状化し、<br>この世とあの世の境目が、なくなるのではないか。</p>
+      <p>もしそうなら、頻繁に揺れる土地には、<br>そこに眠る神々の記憶があるはずだ。</p>
+      <p>揺れた地から、神話の神様を探っていきます。</p>
+      <p class="note">※ふるべ：「布瑠部由良由良止布瑠部（ふるべ ゆらゆらと ふるべ）」。十種神宝（とくさのかんだから）を振り動かすときの言葉として『先代旧事本紀』に伝わり、石上神宮の鎮魂の作法にも受け継がれています。</p>
+    </div>
+  </section>
+
+  <!-- ========== 探り方 ========== -->
+  <section id="how">
+    <p class="sec-label">HOW WE READ</p>
+    <h2 class="sec-title">探り方</h2>
+    <p class="sec-lead">ひとつのログは、この4つの順で書いていきます。</p>
+    <div class="steps">
+      <div><b>STEP 1</b><strong>揺れを記録する</strong><p>日時・震源・規模・深さを残す。小さな揺れも記録する。</p></div>
+      <div><b>STEP 2</b><strong>土地を調べる</strong><p>震源の近くの神社、伝承、地名、遺跡を拾い出す。</p></div>
+      <div><b>STEP 3</b><strong>神話のレイヤーを読む</strong><p>国譲り、岩戸隠れ、上書きされた神。その土地に重なる物語を探す。</p></div>
+      <div><b>STEP 4</b><strong>天城モデルで検証する</strong><p>天城からの方位と軸の上で、震源と神社の位置を確かめる。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== ログ一覧 ========== -->
+  <section id="logs">
+    <div class="sec-head">
+      <div>
+        <p class="sec-label">LOGS</p>
+        <h2 class="sec-title">ログ一覧</h2>
+        <p class="sec-lead">新しいものから順に並べます。</p>
+      </div>
+    </div>
+
+    <div class="log-list">
+      <!-- ▼ 1件分：<article class="log"> から </article> まで。
+           新しいログは、これをコピーして一番上に貼り、中身を書きかえてください。 -->
+      <article class="log" id="log-sample">
+        <div class="card-img ph-quake" style="--img:url('img/log-sample.webp')"></div>
+        <div class="log-body">
+          <div class="log-date">2026年00月00日 00:00</div>
+          <h3 class="log-title">（震源地）― （この土地で見つけた神話のひとこと）</h3>
+          <div class="log-data">
+            <span class="mag">M0.0</span><span>深さ 00km</span><span>最大震度 0</span>
+          </div>
+          <p>揺れた土地と、そこで見つけた神話・神様についての短い紹介文をここに書きます。</p>
+          <dl>
+            <dt>近くの神社</dt><dd>（神社名・祭神）</dd>
+            <dt>神話のレイヤー</dt><dd>（国譲り・岩戸・上書きされた神 など）</dd>
+            <dt>天城からの方位</dt><dd>（000°）</dd>
+          </dl>
+          <!-- note の記事などがあればリンクを入れる -->
+          <a class="card-meta" href="#">くわしく読む →</a>
+        </div>
+      </article>
+      <!-- ▲ 1件分ここまで -->
+    </div>
+  </section>
+
+  <section id="articles">
+    <p class="sec-label">ARTICLES</p>
+    <h2 class="sec-title">地震ログの記事</h2>
+    <p class="sec-lead">articles.js で「地震ログ」のタグをつけた記事が、新しい順に並びます。</p>
+    <ul class="art-list" data-tags="地震ログ"></ul>
+  </section>
+
+</main>
+
+<footer id="site-foot"></footer>
+<script src="articles.js"></script>
+<script src="iwato-site.js"></script>
+</body>
+</html>

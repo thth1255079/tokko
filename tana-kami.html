@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隠された神｜岩戸ログ</title>
+<meta name="description" content="岩戸の奥に閉じ込められたのは、神々の本当の名前だったのかもしれない。名前を消され、姿を変えられ、記紀に載らなかった神々を探します。">
+<link rel="stylesheet" href="iwato-style.css">
+</head>
+<body>
+<!-- 表紙の画像：img/tana-kami-hero.webp を置くと表示されます（置くまでは色のグラデーション） -->
+<header id="site-head"></header>
+
+<div class="page-hero shelf" style="--c:#3a8fb5;--hero-img:url('img/tana-kami-hero.webp')">
+  <div class="hero-inner">
+    <p class="crumb"><a href="./">岩戸ログ</a> › 棚</p>
+    <div class="shelf-mark" style="--c:#3a8fb5">二</div>
+    <h1>隠された神</h1>
+    <p class="en">HIDDEN GODS</p>
+    <p class="hero-lead">岩戸の奥に閉じ込められたのは、神々の本当の名前だったのかもしれない。名前を消され、姿を変えられ、記紀に載らなかった神々を探します。</p>
+  </div>
+</div>
+
+<main>
+  <section>
+    <p class="sec-label">THEMES</p>
+    <h2 class="sec-title">この棚のテーマ</h2>
+    <p class="sec-lead">テーマを選ぶと、くわしいページに進みます。</p>
+    <div class="cards big" data-themes="kami"></div>
+  </section>
+
+  <section>
+    <p class="sec-label">ARTICLES</p>
+    <h2 class="sec-title">この棚の記事</h2>
+    <p class="sec-lead">この棚のテーマの記事が、新しい順に並びます。</p>
+    <ul class="art-list" data-shelf="kami"></ul>
+  </section>
+
+  <section>
+    <p class="sec-label">OTHER SHELVES</p>
+    <h2 class="sec-title">ほかの棚</h2>
+    <div data-shelves></div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="articles.js"></script>
+<script src="iwato-site.js"></script>
+</body>
+</html>

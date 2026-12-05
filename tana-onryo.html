@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>封じられた魂｜岩戸ログ</title>
+<meta name="description" content="恐れられた魂は、封じられ、やがて神としてまつられた。それもまた、ひとつの岩戸。祟りは雷や地震として語られてきました。">
+<link rel="stylesheet" href="iwato-style.css">
+</head>
+<body>
+<!-- 表紙の画像：img/tana-onryo-hero.webp を置くと表示されます（置くまでは色のグラデーション） -->
+<header id="site-head"></header>
+
+<div class="page-hero shelf" style="--c:#7d5bd0;--hero-img:url('img/tana-onryo-hero.webp')">
+  <div class="hero-inner">
+    <p class="crumb"><a href="./">岩戸ログ</a> › 棚</p>
+    <div class="shelf-mark" style="--c:#7d5bd0">五</div>
+    <h1>封じられた魂</h1>
+    <p class="en">SEALED SPIRITS</p>
+    <p class="hero-lead">恐れられた魂は、封じられ、やがて神としてまつられた。それもまた、ひとつの岩戸。祟りは雷や地震として語られてきました。</p>
+  </div>
+</div>
+
+<main>
+  <section>
+    <p class="sec-label">THEMES</p>
+    <h2 class="sec-title">この棚のテーマ</h2>
+    <p class="sec-lead">テーマを選ぶと、くわしいページに進みます。</p>
+    <div class="cards big" data-themes="onryo"></div>
+  </section>
+
+  <section>
+    <p class="sec-label">ARTICLES</p>
+    <h2 class="sec-title">この棚の記事</h2>
+    <p class="sec-lead">この棚のテーマの記事が、新しい順に並びます。</p>
+    <ul class="art-list" data-shelf="onryo"></ul>
+  </section>
+
+  <section>
+    <p class="sec-label">OTHER SHELVES</p>
+    <h2 class="sec-title">ほかの棚</h2>
+    <div data-shelves></div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="articles.js"></script>
+<script src="iwato-site.js"></script>
+</body>
+</html>

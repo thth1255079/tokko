@@ -1,0 +1,431 @@
+/* =========================================================
+   岩戸ログ 共通デザイン（すべてのページで読み込む）
+   ========================================================= */
+:root{
+  --bg:#fff8ee;
+  --card:#ffffff;
+  --ink:#2b2340;
+  --sub:#6b6280;
+  --line:#f0e4d2;
+  --gold:#f2a93b;
+  --red:#d9554a;
+  --indigo:#4b3aa8;
+  --jade:#2f9a7e;
+  --radius:18px;
+  --shadow:0 6px 20px rgba(80,50,20,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.8;
+}
+a{color:inherit;text-decoration:none}
+
+/* ---------- ヘッダー ---------- */
+.site-head{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 20px;background:rgba(255,248,238,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:radial-gradient(circle at 60% 55%,#fff3c4 0 22%,#f2a93b 23% 45%,#4b3aa8 46%);
+}
+.logo small{display:block;font-size:11px;color:var(--sub);font-weight:600;line-height:1.2}
+.logo span{font-size:22px;line-height:1.2;
+  background:linear-gradient(90deg,var(--indigo),var(--red));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.head-nav{display:flex;gap:8px;flex-wrap:wrap}
+.head-nav a{
+  padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700;
+  border:1.5px solid var(--line);background:#fff;
+}
+.head-nav a.primary{border-color:#bfe3b4;background:#effaea;color:#2f7a2a}
+
+/* ---------- トップの表紙 ---------- */
+.hero{
+  position:relative;min-height:min(78vh,640px);
+  display:flex;align-items:center;
+  color:#fff;overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(18,24,20,.78) 0%,rgba(18,24,20,.45) 40%,rgba(18,24,20,0) 62%),
+    url("img/iwato-hero-animals.webp") 70% center/cover no-repeat,
+    radial-gradient(ellipse at 75% 60%,#fff1b0 0%,#f6b25a 18%,#c0607a 42%,#3b2f78 70%,#151234 100%);
+}
+.hero-inner{position:relative;max-width:1200px;width:100%;margin:0 auto;padding:60px 24px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 16px 6px 6px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+  font-size:14px;font-weight:700;
+}
+.hero-badge b{background:var(--gold);color:#3a2300;border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:.1em;white-space:nowrap;flex-shrink:0}
+.hero-kicker{margin:28px 0 6px;font-weight:800;letter-spacing:.15em;font-size:15px;opacity:.9}
+.hero h1{margin:0;font-size:clamp(38px,7vw,84px);line-height:1.15;font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.glow{
+  background:linear-gradient(90deg,#ffd36b,#f29a5a 50%,#f07aa0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{max-width:640px;margin:22px 0 30px;font-size:clamp(15px,1.8vw,18px);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:14px 30px;border-radius:999px;font-weight:800;font-size:16px;
+  transition:transform .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(90deg,var(--indigo),var(--red));color:#fff;box-shadow:0 6px 18px rgba(75,58,168,.45)}
+.btn-sub{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-stats div{
+  padding:10px 20px;border-radius:14px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  font-size:13px;
+}
+.hero-stats strong{display:block;font-size:22px;line-height:1.3}
+
+/* ---------- 下層ページの表紙（小さめ） ---------- */
+.page-hero{
+  color:#fff;
+  background:
+    linear-gradient(90deg,rgba(30,22,70,.92) 0%,rgba(30,22,70,.6) 55%,rgba(30,22,70,.25) 100%),
+    var(--hero-img,none) center/cover no-repeat,
+    linear-gradient(135deg,#3b2f78,#7a4e6e 60%,#c0607a);
+}
+.page-hero.quake{
+  background:
+    linear-gradient(90deg,rgba(14,22,34,.92) 0%,rgba(14,22,34,.6) 55%,rgba(14,22,34,.25) 100%),
+    var(--hero-img,none) center/cover no-repeat,
+    linear-gradient(135deg,#14243a,#2f4d6b 55%,#a0603a);
+}
+.page-hero .hero-inner{padding:44px 24px 48px}
+.crumb{font-size:14px;opacity:.85;margin:0 0 10px}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.page-hero h1{margin:0;font-size:clamp(32px,5.5vw,58px);line-height:1.2;font-weight:900}
+.page-hero .en{font-size:clamp(16px,2vw,22px);font-weight:700;margin:6px 0 0;opacity:.95}
+.page-hero .hero-lead{margin:16px 0 22px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{
+  padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+}
+
+/* ---------- セクション共通 ---------- */
+main{max-width:1200px;margin:0 auto;padding:0 24px 60px}
+section{margin-top:64px;scroll-margin-top:80px}
+.sec-label{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--gold);margin:0}
+.sec-title{font-size:clamp(24px,3.4vw,34px);margin:2px 0 6px;font-weight:900}
+.sec-lead{color:var(--sub);margin:0 0 24px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.more{font-weight:700;color:var(--indigo);font-size:14px;white-space:nowrap}
+
+/* ---------- カード ---------- */
+.cards{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(80,50,20,.16)}
+.card-img{
+  position:relative;aspect-ratio:4/3;
+  background-size:cover;background-position:center;
+  background-image:var(--img),var(--ph);
+}
+/* 画像がないあいだに見えるグラデーション */
+.ph-gold  {--ph:linear-gradient(135deg,#ffe08a,#f29a5a 55%,#b5476a)}
+.ph-sea   {--ph:linear-gradient(135deg,#9fe0f0,#3a7bd5 55%,#2b2f78)}
+.ph-world {--ph:linear-gradient(135deg,#d6c3ff,#7d5bd0 55%,#2b2340)}
+.ph-forest{--ph:linear-gradient(135deg,#c8f0b0,#3f9a6a 55%,#1f4a3e)}
+.ph-peach {--ph:linear-gradient(135deg,#ffe3ec,#f7a0b8 55%,#c5607a)}
+.ph-quake {--ph:linear-gradient(135deg,#c9d6e8,#4f6f96 55%,#1d2a3c)}
+.card-tag{
+  position:absolute;left:12px;top:12px;
+  padding:2px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;
+  background:var(--tag,var(--indigo));box-shadow:0 2px 6px rgba(0,0,0,.2);
+}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-title{font-size:19px;font-weight:900;line-height:1.4;margin:0}
+.card-sub{font-size:14px;color:var(--sub);font-weight:700;margin:0}
+.card-text{font-size:14px;color:var(--sub);margin:0;flex:1}
+.card-meta{font-size:13px;color:var(--indigo);font-weight:700;margin-top:8px}
+.soon{color:#b08a5a}
+.cards.big .card-title{font-size:21px}
+
+/* ---------- 登場人物 ---------- */
+.chara-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.chara .card-img{aspect-ratio:1/1}
+.chara .role{
+  display:inline-block;align-self:flex-start;
+  padding:1px 10px;border-radius:999px;font-size:12px;font-weight:800;
+  background:#fff3dc;color:#a0661a;margin-bottom:4px;
+}
+.chara .card-title{font-size:18px}
+.chara .yomi{font-size:12px;color:var(--sub);margin:0}
+.chara .card-text{margin-top:6px}
+
+/* 登場人物の小さい並び（トップ用） */
+.chara-strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.chara-strip a{
+  flex:0 0 150px;scroll-snap-align:start;text-align:center;
+  background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:12px 10px 14px;
+}
+.chara-strip .face{
+  width:96px;height:96px;margin:0 auto 8px;border-radius:50%;
+  background-size:cover;background-position:center;
+  background-image:var(--img),var(--ph);
+  border:3px solid #fff;box-shadow:0 0 0 2px var(--line);
+}
+.chara-strip b{display:block;font-size:14px;line-height:1.4}
+.chara-strip small{display:block;font-size:12px;color:var(--sub)}
+
+/* ---------- 物語の流れ ---------- */
+.story{display:grid;gap:14px;counter-reset:st}
+.story li{
+  list-style:none;position:relative;background:#fff;border-radius:14px;box-shadow:var(--shadow);
+  padding:14px 18px 14px 62px;
+}
+.story li::before{
+  counter-increment:st;content:counter(st);
+  position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,var(--gold),var(--red));
+}
+.story{padding:0;margin:0}
+
+/* ---------- 紺色の囲み ---------- */
+.origin{
+  display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;
+  background:linear-gradient(135deg,#2b2160,#4b3aa8);color:#fff;
+  border-radius:24px;padding:36px;box-shadow:var(--shadow);
+}
+.origin.one{grid-template-columns:1fr}
+.origin p{margin:0 0 12px}
+.origin .sec-label{color:#ffd36b}
+.origin .sec-title{color:#fff}
+.origin.quake{background:linear-gradient(135deg,#14243a,#2f4d6b)}
+.treasures{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.treasures span{
+  padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+}
+.origin svg{width:100%;height:auto}
+
+/* ---------- 地震ログ ---------- */
+.manifesto{
+  background:linear-gradient(135deg,#14243a,#2f4d6b);color:#fff;
+  border-radius:24px;padding:40px 36px;box-shadow:var(--shadow);
+  font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+}
+.manifesto .sec-label{color:#ffd36b;font-family:inherit}
+.manifesto p{font-size:clamp(16px,2vw,19px);line-height:2.1;margin:0 0 1em}
+.manifesto .key{color:#ffd36b;font-weight:800}
+.manifesto .note{font-size:13px;opacity:.75;margin-top:18px;line-height:1.8;font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps div{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.steps b{display:block;color:var(--indigo);font-size:13px;letter-spacing:.15em}
+.steps strong{display:block;font-size:18px;margin:2px 0 4px}
+.steps p{margin:0;font-size:14px;color:var(--sub)}
+
+.log-list{display:grid;gap:20px}
+.log{
+  display:grid;grid-template-columns:240px 1fr;background:#fff;border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.log .card-img{aspect-ratio:auto;min-height:180px}
+.log-body{padding:18px 22px}
+.log-date{font-size:13px;font-weight:800;color:var(--sub)}
+.log-title{font-size:20px;font-weight:900;margin:2px 0 8px;line-height:1.4}
+.log-data{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.log-data span{padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#eef3fa;color:#2f4d6b}
+.log-data span.mag{background:#fdecea;color:var(--red)}
+.log-body p{margin:0 0 6px;font-size:15px}
+.log-body dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.log-body dt{font-weight:800;color:var(--indigo)}
+.log-body dd{margin:0;color:var(--sub)}
+
+/* ---------- フッター ---------- */
+footer{
+  margin-top:60px;padding:36px 24px;text-align:center;
+  background:#2b2340;color:#e8e2f5;font-size:14px;
+}
+footer a{color:#ffd36b}
+
+@media (max-width:760px){
+  .hero{background-position:0 0, 62% center, 0 0}
+  .origin{grid-template-columns:1fr;padding:26px}
+  .manifesto{padding:28px 22px}
+  .log{grid-template-columns:1fr}
+  .log .card-img{aspect-ratio:16/9;min-height:0}
+  .head-nav a:not(.primary){display:none}
+}
+
+/* ---------- 特集ページ（記事を貼っていくページ） ---------- */
+.page-hero.kiki{
+  background:
+    linear-gradient(90deg,rgba(40,20,20,.92) 0%,rgba(40,20,20,.6) 55%,rgba(40,20,20,.25) 100%),
+    var(--hero-img,none) center/cover no-repeat,
+    linear-gradient(135deg,#3a1f24,#7a3a3a 55%,#c08a4a);
+}
+.page-hero.ise{
+  background:
+    linear-gradient(90deg,rgba(50,34,10,.9) 0%,rgba(50,34,10,.55) 55%,rgba(50,34,10,.2) 100%),
+    var(--hero-img,none) center/cover no-repeat,
+    linear-gradient(135deg,#5a3c10,#c08a2a 55%,#ffd36b);
+}
+.page-hero.chiba{
+  background:
+    linear-gradient(90deg,rgba(10,40,44,.9) 0%,rgba(10,40,44,.55) 55%,rgba(10,40,44,.2) 100%),
+    var(--hero-img,none) center/cover no-repeat,
+    linear-gradient(135deg,#0f3a40,#2f9a7e 55%,#9fe0c0);
+}
+
+/* 検証の論点 */
+.points{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:0;margin:0}
+.points li{
+  list-style:none;background:#fff;border-radius:16px;box-shadow:var(--shadow);
+  padding:16px 18px 16px 20px;border-left:5px solid var(--accent,var(--gold));
+}
+.points b{display:block;font-size:17px;line-height:1.5;margin-bottom:4px}
+.points span{font-size:14px;color:var(--sub)}
+
+/* 話題の目次（チップ） */
+.topic-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.topic-nav a{
+  padding:6px 16px;border-radius:999px;font-size:14px;font-weight:800;background:#fff;
+  border:1.5px solid var(--c,var(--line));color:var(--c,var(--ink));
+}
+
+/* 話題ごとのブロック */
+.topic{
+  display:grid;grid-template-columns:300px 1fr;gap:0;background:#fff;border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;margin-top:22px;scroll-margin-top:80px;
+}
+.topic .card-img{aspect-ratio:auto;min-height:200px}
+.topic-body{padding:20px 24px}
+.topic-body h3{margin:0;font-size:22px;font-weight:900;line-height:1.4}
+.topic-body .topic-desc{margin:4px 0 12px;font-size:14px;color:var(--sub)}
+
+/* 記事リスト（1行＝1記事） */
+.art-list{display:grid;gap:10px;padding:0;margin:0}
+.art-list li{list-style:none}
+.art-list a,.art-list .art{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-radius:12px;background:#fbf6ee;border:1px solid var(--line);
+  transition:background .15s;
+}
+.art-list a:hover{background:#fff1dc}
+.art-date{font-size:12px;font-weight:800;color:var(--sub);white-space:nowrap}
+.art-title{font-weight:800;flex:1;min-width:200px;line-height:1.5}
+.art-src{
+  font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap;
+  background:#e9f7ef;color:#2f7a4a;
+}
+.art-src.soon{background:#f3ece2;color:#b08a5a}
+
+/* 記事カード大（特集ページの上の方で目立たせたい記事） */
+.cards.feature{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+@media (max-width:760px){
+  .topic{grid-template-columns:1fr}
+  .topic .card-img{aspect-ratio:16/9;min-height:0}
+}
+
+/* ---------- 対（火と水）の比較 ---------- */
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.pair-side{padding:28px 26px;color:#fff}
+.pair-side.fire{background:linear-gradient(135deg,#b5402a,#e08a2a)}
+.pair-side.water{background:linear-gradient(135deg,#1f4a7a,#3a8fb5)}
+.pair-side .who{font-size:13px;font-weight:800;letter-spacing:.15em;opacity:.85;margin:0}
+.pair-side h3{font-size:clamp(20px,2.6vw,26px);margin:4px 0 14px;font-weight:900;line-height:1.4}
+.pair-side ul{margin:0;padding:0;display:grid;gap:8px}
+.pair-side li{list-style:none;display:flex;gap:10px;align-items:center;font-weight:700}
+.pair-side li b{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);font-size:16px;
+}
+.pair-mid{display:grid;place-items:center;background:#fff;padding:0 14px;font-weight:900;color:var(--ink);writing-mode:vertical-rl;letter-spacing:.3em;font-size:15px}
+.hypo-note{font-size:13px;color:var(--sub);margin:12px 0 0}
+
+@media (max-width:760px){
+  .pair{grid-template-columns:1fr}
+  .pair-mid{writing-mode:horizontal-tb;padding:10px;letter-spacing:.2em}
+}
+
+/* =========================================================
+   棚の仕組み（ヘッダーのメニュー・棚カード・記事タグ）
+   ========================================================= */
+.site-head{position:sticky}
+.head-nav{align-items:center}
+.head-nav .quake-link{border-color:#c9d6e8;background:#eef3fa;color:#2f4d6b}
+.menu-btn{
+  padding:7px 18px;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer;
+  border:none;color:#fff;background:linear-gradient(90deg,var(--indigo),var(--red));
+  font-family:inherit;
+}
+.menu-panel{
+  position:absolute;left:0;right:0;top:100%;
+  background:rgba(255,250,242,.98);border-bottom:1px solid var(--line);
+  box-shadow:0 18px 30px rgba(40,30,20,.15);max-height:80vh;overflow:auto;
+}
+.menu-inner{max-width:1200px;margin:0 auto;padding:22px 24px;display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.menu-col{display:flex;flex-direction:column;gap:4px}
+.menu-col a{font-size:14px;color:var(--sub);padding:2px 0}
+.menu-col a:hover{color:var(--ink)}
+.menu-shelf{font-weight:900;color:var(--c)!important;font-size:16px!important;border-bottom:2px solid var(--c);padding-bottom:4px!important;margin-bottom:4px}
+.menu-shelf span{margin-right:6px}
+@media (max-width:760px){
+  .head-nav a:not(.primary){display:inline-block}
+  .head-nav .quake-link{padding:5px 10px;font-size:13px}
+  .menu-btn{padding:6px 12px;font-size:13px}
+  .logo span{font-size:19px}
+  .logo small{font-size:10px}
+}
+
+/* 棚のカード */
+.shelf-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.shelf-card{
+  display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;border-top:5px solid var(--c);
+}
+.shelf-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(80,50,20,.16)}
+.shelf-top{position:relative;aspect-ratio:16/7;background-size:cover;background-position:center;background-image:var(--img),var(--ph)}
+.shelf-num{
+  position:absolute;left:16px;bottom:-22px;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;background:var(--c);color:#fff;font-weight:900;font-size:22px;
+  border:4px solid #fff;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+}
+.shelf-body{padding:30px 20px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.shelf-en{margin:0;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--c)}
+.shelf-body h3{margin:0;font-size:23px;font-weight:900}
+.shelf-desc{margin:2px 0 8px;font-size:14px;color:var(--sub);flex:1}
+.shelf-themes{display:flex;gap:6px;flex-wrap:wrap}
+.shelf-themes span{font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:#f6f1ea;color:var(--ink)}
+.shelf-meta{margin:10px 0 0;font-size:13px;font-weight:800;color:var(--c)}
+
+/* 記事のタグ */
+.art-tags{display:flex;gap:6px;flex-wrap:wrap}
+.art-tag{font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px;color:var(--c);border:1px solid var(--c);background:#fff;white-space:nowrap}
+.art-title.empty{color:var(--sub);font-weight:700}
+
+/* 棚ページの表紙の色 */
+.page-hero.shelf{
+  background:
+    linear-gradient(90deg,rgba(20,16,40,.9) 0%,rgba(20,16,40,.55) 55%,rgba(20,16,40,.15) 100%),
+    var(--hero-img,none) center/cover no-repeat,
+    linear-gradient(135deg,#1e1a3a,var(--c,#4b3aa8) 70%);
+}
+.shelf-mark{
+  display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:var(--c);color:#fff;font-weight:900;font-size:26px;margin-bottom:10px;
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;border:3px solid rgba(255,255,255,.7);
+}
+
+/* フッターの棚リンク */
+.foot-shelves{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;margin:0 auto 18px;max-width:900px}
+.foot-shelves a{color:#e8e2f5;font-weight:700}
