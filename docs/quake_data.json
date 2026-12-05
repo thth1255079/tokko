@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-04T20:27:01",
+  "generated_at": "2026-12-05T19:59:47",
   "quakes": [
+    {
+      "time": "2026/12/05 22:11:00",
+      "place": "青森県東方沖",
+      "mag": 3.4,
+      "depth": 60.0,
+      "max_scale": "1",
+      "bearing": 21.19,
+      "dir16": "NNE",
+      "distance_km": 717.7,
+      "matches": [
+        {
+          "name": "NNE19度軸(封印された神々クラスタ)",
+          "diff": 2.19,
+          "note": ""
+        }
+      ]
+    },
     {
       "time": "2026/12/05 01:25:00",
       "place": "茨城県北部",
@@ -1138,17 +1155,6 @@
       "bearing": 307.08,
       "dir16": "NW",
       "distance_km": 182.7,
-      "matches": []
-    },
-    {
-      "time": "2026/11/23 03:03:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.7,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.83,
-      "dir16": "WSW",
-      "distance_km": 836.3,
       "matches": []
     }
   ]
