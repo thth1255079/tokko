@@ -158,7 +158,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(80,50,20,.16
 
 /* ---------- 登場人物 ---------- */
 .chara-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.chara .card-img{aspect-ratio:1/1}
+.chara .card-img{aspect-ratio:3/4;background-position:center 12%}
 .chara .role{
   display:inline-block;align-self:flex-start;
   padding:1px 10px;border-radius:999px;font-size:12px;font-weight:800;
