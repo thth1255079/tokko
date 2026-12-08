@@ -185,3 +185,9 @@ const THEMES = [
     }).join("");
   });
 })();
+
+/* ---- ひなた（道案内）を読み込む ---- */
+(function(){
+  if (document.querySelector('script[src$="hinata.js"]')) return;
+  var s = document.createElement("script"); s.src = "hinata.js"; document.body.appendChild(s);
+})();
