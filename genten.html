@@ -106,6 +106,34 @@
       <ul class="book-notes"><li><b>延喜式祝詞諺解 下巻</b>：明治17年。伊勢太神宮の祝詞から始まる巻。インターネット公開</li><li><b>延喜式祝詞諺解 上中下</b>：3冊そろいの目録。大祓詞のある巻はこちらから</li></ul>
     </div>
 
+    <div class="src-group">
+      <h3>大日本史 <small>1657年着手〜1906年完成 ／ 水戸藩 徳川光圀</small></h3>
+      <p class="src-about">水戸の光圀が始め、250年かけて完成した歴史書。神武天皇から南北朝の終わりまでを本紀・列伝・志・表で書きます。水戸学が記紀をどう読み直したかを知る手がかりです。</p>
+      <div class="bookcase"><div class="books"><a class="book" style="--b:#1e3a5a" href="https://ndlsearch.ndl.go.jp/books/R100000039-I769922" target="_blank" rel="noopener" title="明治40年の徳川家刊本。全100冊の入口。インターネット公開"><span class="book-mark">画像で読む</span><span class="book-title">大日本史 目録</span><span class="book-from">国会図書館</span></a><a class="book" style="--b:#5a3a1e" href="https://ndlsearch.ndl.go.jp/books/R100000039-I1911822" target="_blank" rel="noopener" title="国分寺・定額寺・神宮寺など。神社と寺の関係を調べるときに"><span class="book-mark">画像で読む</span><span class="book-title">大日本史 佛事志</span><span class="book-from">国会図書館</span></a></div></div>
+      <ul class="book-notes"><li><b>大日本史 目録</b>：明治40年の徳川家刊本。全100冊の入口。インターネット公開</li><li><b>大日本史 佛事志</b>：国分寺・定額寺・神宮寺など。神社と寺の関係を調べるときに</li></ul>
+    </div>
+
+  </section>
+
+  <section>
+    <p class="sec-label">ANOTHER SHELF</p>
+    <h2 class="sec-title">もうひとつの本棚</h2>
+
+    <div class="src-group">
+      <h3>古史古伝・神示 <small>成立に議論のある本</small></h3>
+      <p class="src-about">国が編んだ書とは別の流れで伝わった本です。成立の時期や真偽に議論があるので、記紀と読み比べる「別の声」として置いています。</p>
+      <p class="src-about" style="font-size:.82rem;color:#9a6a3a">※ここにある本は、公的なアーカイブでの無料公開は見つかっていません（目録へのリンクです）。</p>
+      <div class="bookcase"><div class="books"><a class="book" style="--b:#7a4a8a" href="https://ndlsearch.ndl.go.jp/books/R100000002-I000001366850" target="_blank" rel="noopener" title="1971年。小笠原長弘筆写本の複製。国会図書館の登録で読める可能性あり"><span class="book-mark">目録</span><span class="book-title">ホツマツタヘ 覆刻版</span><span class="book-from">国会図書館</span></a><a class="book" style="--b:#2a5a6a" href="https://ndlsearch.ndl.go.jp/books/R100000002-I033366343" target="_blank" rel="noopener" title="2024年・武田崇元 編。原典と訳文を並べた市販本"><span class="book-mark">目録</span><span class="book-title">日月神示 原典対訳</span><span class="book-from">国会図書館</span></a></div></div>
+      <ul class="book-notes"><li><b>ホツマツタヘ 覆刻版</b>：1971年。小笠原長弘筆写本の複製。国会図書館の登録で読める可能性あり</li><li><b>日月神示 原典対訳</b>：2024年・武田崇元 編。原典と訳文を並べた市販本</li></ul>
+    </div>
+
+  </section>
+
+  <section>
+    <p class="sec-label">REFERENCE</p>
+    <h2 class="sec-title">参考の本棚</h2>
+    <p class="sec-lead">原典ではないけれど、検証の参考になった本やサイトを置いていきます。</p>
+    <div id="sankou"></div>
   </section>
 
   <section>
@@ -118,5 +146,24 @@
 <footer id="site-foot"></footer>
 <script src="articles.js"></script>
 <script src="iwato-site.js"></script>
+<script src="sankou.js"></script>
+<script>
+(function(){
+  var box=document.getElementById("sankou"); if(!box||typeof SANKOU==="undefined")return;
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var COL=["#8e2f2a","#2f5e4e","#1f3d6b","#5a2e5e","#7a5a1e","#2e5a3a","#9a4a1e","#3b3b3b","#2d4f7c","#6b4a2a"];
+  var MARK={site:"サイト",book:"本",video:"動画"};
+  var tanas=[]; SANKOU.forEach(function(x){ if(tanas.indexOf(x.tana)<0) tanas.push(x.tana); });
+  var n=0, desc=(typeof SANKOU_TANA!=="undefined")?SANKOU_TANA:{};
+  box.innerHTML=tanas.map(function(t){
+    var items=SANKOU.filter(function(x){return x.tana===t;});
+    var books=items.map(function(x){ var c=COL[(n++)%COL.length];
+      return '<a class="book" style="--b:'+c+'" href="'+esc(x.url)+'" target="_blank" rel="noopener" title="'+esc(x.note)+'"><span class="book-mark">'+(MARK[x.kind]||"参考")+'</span><span class="book-title">'+esc(x.title)+'</span><span class="book-from">'+esc(x.from)+'</span></a>';}).join("");
+    var notes=items.map(function(x){return '<li><b>'+esc(x.title)+'</b>：'+esc(x.note)+'</li>';}).join("");
+    return '<div class="src-group"><h3>'+esc(t)+'</h3>'+(desc[t]?'<p class="src-about">'+esc(desc[t])+'</p>':'')+'<div class="bookcase"><div class="books">'+books+'</div></div><ul class="book-notes">'+notes+'</ul></div>';
+  }).join("");
+})();
+</script>
+
 </body>
 </html>
