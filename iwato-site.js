@@ -36,6 +36,9 @@ const THEMES = [
   { tag:"ツクヨミ",       shelf:"kami",    page:"tsukuyomi.html",           img:"card-tsukuyomi",  title:"最大の謎、ツクヨミ", desc:"三貴子の一柱なのに、なぜほとんど語られないのか。", feature:true },
   { tag:"伊勢の天照",     shelf:"kami",    page:"ise-amaterasu.html",       img:"card-ise",        title:"伊勢の天照大神は、本当は誰なのか", desc:"本当の天照は男神で、妻の瀬織津姫がなりかわったのではないか。", feature:true },
   { tag:"記紀に載らない神", shelf:"kami",  page:"kiki-ni-noranai-kami.html", img:"card-kakurekami", title:"記紀に載らない神様一覧", desc:"古事記にも日本書紀にも出てこない神々の名前を集める。" },
+  { tag:"神示の岩戸",     shelf:"kami",    page:"shinji-iwato.html",        img:"card-shinji",     title:"神示の岩戸 ― 艮の金神と日月神示", desc:"押し込められた国常立尊と、五度の岩戸閉め。" },
+  { tag:"艮の金神",       shelf:"kami",    page:"shinji-iwato.html#ushitora", sub:true },
+  { tag:"日月神示",       shelf:"kami",    page:"shinji-iwato.html#hitsuki",  sub:true },
   { tag:"上書きされた神々", shelf:"kami",  page:"uwagaki-kamigami.html",    img:"card-uwagaki",    title:"世界中の上書きされた神々", desc:"新しい信仰の下に隠された、世界の女神たち。" },
 
   { tag:"記紀の編纂",     shelf:"rekishi", page:"kiki-hensan.html",         img:"card-kiki",       title:"記紀は誰が書き、何を消したのか", desc:"誰が書き、どの神々を、どのように消したのか。", feature:true },
