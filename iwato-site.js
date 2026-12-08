@@ -95,7 +95,7 @@ const THEMES = [
         <a href="jishin-log.html" class="quake-link">地震ログ</a>
         <button type="button" class="menu-btn" aria-expanded="false">棚をひらく</button>
       </nav>
-      <div class="menu-panel" hidden><div class="menu-inner">${menu}<div class="menu-col"><a class="menu-shelf" href="genten.html" style="--c:#b07a2a"><span>典</span>原典を読む</a><a href="genten.html">古事記・日本書紀・古語拾遺・風土記</a></div></div></div>`;
+      <div class="menu-panel" hidden><div class="menu-inner">${menu}<div class="menu-col"><a class="menu-shelf" href="genten.html" style="--c:#b07a2a"><span>典</span>原典を読む</a><a href="genten.html">古事記・日本書紀・古語拾遺・旧事本紀・風土記・祝詞</a></div></div></div>`;
     const btn = head.querySelector(".menu-btn"), panel = head.querySelector(".menu-panel");
     btn.addEventListener("click", () => {
       const open = panel.hasAttribute("hidden");
