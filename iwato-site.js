@@ -95,7 +95,7 @@ const THEMES = [
         <a href="jishin-log.html" class="quake-link">地震ログ</a>
         <button type="button" class="menu-btn" aria-expanded="false">棚をひらく</button>
       </nav>
-      <div class="menu-panel" hidden><div class="menu-inner">${menu}</div></div>`;
+      <div class="menu-panel" hidden><div class="menu-inner">${menu}<div class="menu-col"><a class="menu-shelf" href="genten.html" style="--c:#b07a2a"><span>典</span>原典を読む</a><a href="genten.html">古事記・日本書紀・古語拾遺・風土記</a></div></div></div>`;
     const btn = head.querySelector(".menu-btn"), panel = head.querySelector(".menu-panel");
     btn.addEventListener("click", () => {
       const open = panel.hasAttribute("hidden");
@@ -111,6 +111,7 @@ const THEMES = [
   if (foot){
     foot.innerHTML = `
       <div class="foot-shelves">${SHELVES.map(s => `<a href="${s.page}"><span style="color:${s.color}">${s.num}</span> ${esc(s.name)}</a>`).join("")}</div>
+      <p><a href="genten.html">📜 原典を読む（古事記・日本書紀・古語拾遺・風土記）</a></p>
       <p><a href="./">岩戸ログ</a> ― 天城を中心に、伝説を読み直す</p>
       <p>運営：十湖（陽光文明研究会 習志野有志の会）</p>`;
   }
