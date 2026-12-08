@@ -7,20 +7,25 @@
 <meta name="description" content="古事記、日本書紀、古語拾遺、風土記。岩戸ログの検証のもとになる原典を、国立国会図書館などのデジタルアーカイブで無料で読むための入口です。">
 <link rel="stylesheet" href="iwato-style.css">
 <style>
-.src-group{margin:0 0 2.4rem}
+.src-group{margin:0 0 2.6rem}
 .src-group h3{font-size:1.25rem;margin:0 0 .3rem;display:flex;gap:.6rem;align-items:baseline}
 .src-group h3 small{font-size:.8rem;color:#8a7f6e;font-weight:normal}
-.src-about{font-size:.95rem;line-height:1.8;margin:0 0 1rem;color:#4a4238}
-.src-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
-.src-list a{display:block;padding:.9rem 1rem;border-radius:12px;background:#fffaf0;border:1px solid #eadfca;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-.src-list a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(120,90,40,.12)}
-.src-name{display:block;font-weight:bold;line-height:1.5}
-.src-note{display:block;font-size:.85rem;color:#6b6152;margin-top:.25rem;line-height:1.6}
-.src-badge{display:inline-block;font-size:.72rem;padding:.1rem .5rem;border-radius:99px;margin-right:.4rem;vertical-align:.1em;color:#fff;background:#4f8a5b}
-.src-badge.text{background:#3f6fa8}
-.src-badge.search{background:#9a8a6a}
+.src-about{font-size:.95rem;line-height:1.8;margin:0 0 .9rem;color:#4a4238}
+.bookcase{position:relative;background:linear-gradient(#5a3a22,#6e4a2c 12%,#5a3a22);border-radius:10px 10px 4px 4px;padding:14px 12px 0;box-shadow:inset 0 6px 14px rgba(0,0,0,.45),0 6px 14px rgba(60,35,15,.25)}
+.bookcase::after{content:"";display:block;height:16px;margin:0 -12px;border-radius:0 0 4px 4px;background:linear-gradient(#c08a52,#8a5a30);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.books{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding:4px 2px 0;scrollbar-width:thin}
+.book{flex:0 0 auto;width:84px;height:200px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px 10px;border-radius:3px 6px 6px 3px;text-decoration:none;color:#fdf6e3;background:var(--b);box-shadow:inset 7px 0 0 rgba(0,0,0,.22),inset 9px 0 0 rgba(255,255,255,.12),2px 0 4px rgba(0,0,0,.35);transition:transform .2s}
+.book:nth-child(2n){height:186px}.book:nth-child(3n){height:208px}
+.book:hover,.book:focus{transform:translateY(-10px)}
+.book-mark{font-size:.66rem;padding:.08rem .45rem;border-radius:99px;background:rgba(255,255,255,.2);white-space:nowrap}
+.book-title{writing-mode:vertical-rl;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:bold;font-size:1.02rem;letter-spacing:.12em;line-height:1.35;max-height:130px;border:1px solid rgba(255,240,200,.5);padding:.45rem .2rem;background:rgba(0,0,0,.12)}
+.book-from{font-size:.68rem;opacity:.9;text-align:center;line-height:1.3}
+.book-notes{list-style:none;margin:.8rem 0 0;padding:0;font-size:.82rem;line-height:1.7;color:#6b6152}
+.book-notes b{color:#4a4238}
 .howto{background:#fff6e2;border-radius:14px;padding:1rem 1.2rem;font-size:.92rem;line-height:1.85}
 .howto p{margin:.3rem 0}
+.src-badge{display:inline-block;font-size:.72rem;padding:.1rem .5rem;border-radius:99px;margin-right:.4rem;color:#fff;background:#4f8a5b}
+.src-badge.text{background:#3f6fa8}.src-badge.search{background:#9a8a6a}
 </style>
 </head>
 <body>
@@ -43,74 +48,43 @@
       <p><span class="src-badge">画像で読む</span>写本・版本・活字本をそのまま画像で見られます。ネット公開なので登録不要です。</p>
       <p><span class="src-badge text">文字で読む</span>テキストになっていて、スマホでも読みやすいものです。</p>
       <p><span class="src-badge search">目録</span>図書館の資料ページです。「インターネット公開」と出ていればそのまま読めます。</p>
+      <p>本の背をタップすると、図書館のページがひらきます。本が多い棚は横にスクロールできます。</p>
       <p>はじめての人は、まず「文字で読む」で物語をつかみ、気になったところを写本の画像で確かめるのがおすすめです。古い写本は、記紀が書き換えられてきた跡を自分の目で見る手がかりにもなります。</p>
     </div>
   </section>
 
   <section>
     <p class="sec-label">SOURCES</p>
-    <h2 class="sec-title">原典の入口</h2>
+    <h2 class="sec-title">原典の本棚</h2>
 
     <div class="src-group">
       <h3>古事記 <small>712年 ／ 太安万侶 撰録</small></h3>
       <p class="src-about">天武天皇の命で稗田阿礼が誦み習ったものを、太安万侶がまとめたとされる日本最古の歴史書。天の岩戸、国譲り、ヤマトタケルの物語がここにあります。</p>
-      <ul class="src-list">
-        <li><a href="https://ndlsearch.ndl.go.jp/books/R100000039-I1184132" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>古事記 国宝真福寺本（複製）</span>
-          <span class="src-note">国立国会図書館デジタルコレクション。現存最古の古事記写本（南北朝時代）の複製です。</span></a></li>
-        <li><a href="https://ndlsearch.ndl.go.jp/books/R000000050-I000022492" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge search">目録</span>古事記 寛永二十一年刊本</span>
-          <span class="src-note">国立国会図書館。江戸時代はじめに出版された、最初の版本です。</span></a></li>
-        <li><a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000729348" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>古事記（日本全書）</span>
-          <span class="src-note">国立国会図書館デジタルコレクション。活字本なので、写本より読みやすいです。</span></a></li>
-        <li><a href="https://ja.wikibooks.org/wiki/古事記/上巻" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge text">文字で読む</span>古事記 上巻（ウィキブックス）</span>
-          <span class="src-note">神代の巻を本文テキストで。岩戸開きは上巻にあります。</span></a></li>
-      </ul>
+      <div class="bookcase"><div class="books"><a class="book" style="--b:#8e2f2a" href="https://ndlsearch.ndl.go.jp/books/R100000039-I1184132" target="_blank" rel="noopener" title="現存最古の写本（南北朝時代）の複製"><span class="book-mark">画像で読む</span><span class="book-title">古事記 真福寺本</span><span class="book-from">国会図書館</span></a><a class="book" style="--b:#6b4a2a" href="https://ndlsearch.ndl.go.jp/books/R000000050-I000022492" target="_blank" rel="noopener" title="江戸はじめの最初の版本"><span class="book-mark">目録</span><span class="book-title">古事記 寛永版</span><span class="book-from">国会図書館</span></a><a class="book" style="--b:#2f5e4e" href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000729348" target="_blank" rel="noopener" title="活字本で読みやすい"><span class="book-mark">画像で読む</span><span class="book-title">古事記 日本全書</span><span class="book-from">国会図書館</span></a><a class="book" style="--b:#2d4f7c" href="https://ja.wikibooks.org/wiki/古事記/上巻" target="_blank" rel="noopener" title="本文テキスト。岩戸開きは上巻"><span class="book-mark">文字で読む</span><span class="book-title">古事記 上巻</span><span class="book-from">ウィキブックス</span></a></div></div>
+      <ul class="book-notes"><li><b>古事記 真福寺本</b>：現存最古の写本（南北朝時代）の複製</li><li><b>古事記 寛永版</b>：江戸はじめの最初の版本</li><li><b>古事記 日本全書</b>：活字本で読みやすい</li><li><b>古事記 上巻</b>：本文テキスト。岩戸開きは上巻</li></ul>
     </div>
 
     <div class="src-group">
       <h3>日本書紀 <small>720年 ／ 舎人親王ら 撰</small></h3>
       <p class="src-about">国が正式にまとめた歴史書。本文のほかに「一書に曰く」として別の伝えをいくつも並べているのが特徴で、消された話の痕跡を探す手がかりになります。</p>
-      <ul class="src-list">
-        <li><a href="https://rmda.kulib.kyoto-u.ac.jp/item/rb00013275" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>日本書紀 神代巻 慶長勅版</span>
-          <span class="src-note">京都大学貴重資料デジタルアーカイブ。後陽成天皇の命で出された活字版（1599年）です。</span></a></li>
-        <li><a href="https://rmda.kulib.kyoto-u.ac.jp/item/rb00011155" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>日本書紀 巻一・巻二（延宝四年刊）</span>
-          <span class="src-note">京都大学貴重資料デジタルアーカイブ。神代の上下巻。画像の利用条件がゆるく使いやすい資料です。</span></a></li>
-        <li><a href="https://www.digital.archives.go.jp/item/4173086" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>日本書紀（国立公文書館）</span>
-          <span class="src-note">国立公文書館デジタルアーカイブ。写本の画像を巻ごとに見られます。</span></a></li>
-        <li><a href="https://ndlsearch.ndl.go.jp/books/R100000039-I991091" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>国史大系 第一巻 日本書紀（明治30年）</span>
-          <span class="src-note">国立国会図書館デジタルコレクション。全30巻を一冊にまとめた活字本です。</span></a></li>
-      </ul>
+      <div class="bookcase"><div class="books"><a class="book" style="--b:#1f3d6b" href="https://rmda.kulib.kyoto-u.ac.jp/item/rb00013275" target="_blank" rel="noopener" title="後陽成天皇の命による活字版（1599年）"><span class="book-mark">画像で読む</span><span class="book-title">書紀 神代巻 慶長勅版</span><span class="book-from">京都大学</span></a><a class="book" style="--b:#5a2e5e" href="https://rmda.kulib.kyoto-u.ac.jp/item/rb00011155" target="_blank" rel="noopener" title="延宝四年刊。神代の上下巻"><span class="book-mark">画像で読む</span><span class="book-title">書紀 巻一・巻二</span><span class="book-from">京都大学</span></a><a class="book" style="--b:#7a5a1e" href="https://www.digital.archives.go.jp/item/4173086" target="_blank" rel="noopener" title="写本の画像を巻ごとに"><span class="book-mark">画像で読む</span><span class="book-title">日本書紀</span><span class="book-from">国立公文書館</span></a><a class="book" style="--b:#3b3b3b" href="https://ndlsearch.ndl.go.jp/books/R100000039-I991091" target="_blank" rel="noopener" title="明治30年。全30巻を一冊に"><span class="book-mark">画像で読む</span><span class="book-title">国史大系 日本書紀</span><span class="book-from">国会図書館</span></a></div></div>
+      <ul class="book-notes"><li><b>書紀 神代巻 慶長勅版</b>：後陽成天皇の命による活字版（1599年）</li><li><b>書紀 巻一・巻二</b>：延宝四年刊。神代の上下巻</li><li><b>日本書紀</b>：写本の画像を巻ごとに</li><li><b>国史大系 日本書紀</b>：明治30年。全30巻を一冊に</li></ul>
     </div>
 
     <div class="src-group">
       <h3>古語拾遺 <small>807年 ／ 斎部広成 撰</small></h3>
       <p class="src-about">祭祀の家・斎部（忌部）氏が、記紀から漏れた伝えを朝廷に訴えた書。天の岩戸で活躍したフトダマの子孫の言い分であり、記紀の「書かなかったこと」を読む重要な一冊です。</p>
-      <ul class="src-list">
-        <li><a href="https://dl.ndl.go.jp/pid/772066" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>古語拾遺（明治38年・村上忠順 注）</span>
-          <span class="src-note">国立国会図書館デジタルコレクション。注釈つきの活字本。インターネット公開。</span></a></li>
-      </ul>
+      <div class="bookcase"><div class="books"><a class="book" style="--b:#9a4a1e" href="https://dl.ndl.go.jp/pid/772066" target="_blank" rel="noopener" title="明治38年・村上忠順 注"><span class="book-mark">画像で読む</span><span class="book-title">古語拾遺</span><span class="book-from">国会図書館</span></a></div></div>
+      <ul class="book-notes"><li><b>古語拾遺</b>：明治38年・村上忠順 注</li></ul>
     </div>
 
     <div class="src-group">
-      <h3>出雲国風土記 <small>733年 ／ 出雲国造 出雲臣広嶋ら</small></h3>
+      <h3>出雲国風土記 <small>733年 ／ 出雲臣広嶋ら</small></h3>
       <p class="src-about">ほぼ完全な形で残る唯一の風土記。国引き神話など、記紀にはない出雲の神々の姿が描かれ、大国主は「天の下造らしし大神」と呼ばれています。</p>
-      <ul class="src-list">
-        <li><a href="https://ndlsearch.ndl.go.jp/books/R100000039-I2568257" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge">画像で読む</span>出雲国風土記（和古書）</span>
-          <span class="src-note">国立国会図書館デジタルコレクション。江戸時代の写本・版本です。</span></a></li>
-        <li><a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000773760" target="_blank" rel="noopener">
-          <span class="src-name"><span class="src-badge search">目録</span>標註古風土記 出雲（昭和6年・栗田寛）</span>
-          <span class="src-note">国立国会図書館。郡ごとの注釈つき。公開範囲はリンク先で確認してください。</span></a></li>
-      </ul>
+      <div class="bookcase"><div class="books"><a class="book" style="--b:#2e5a3a" href="https://ndlsearch.ndl.go.jp/books/R100000039-I2568257" target="_blank" rel="noopener" title="江戸時代の和古書"><span class="book-mark">画像で読む</span><span class="book-title">出雲国風土記</span><span class="book-from">国会図書館</span></a><a class="book" style="--b:#5e4a3a" href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000773760" target="_blank" rel="noopener" title="昭和6年・栗田寛。公開範囲はリンク先で確認"><span class="book-mark">目録</span><span class="book-title">標註古風土記 出雲</span><span class="book-from">国会図書館</span></a></div></div>
+      <ul class="book-notes"><li><b>出雲国風土記</b>：江戸時代の和古書</li><li><b>標註古風土記 出雲</b>：昭和6年・栗田寛。公開範囲はリンク先で確認</li></ul>
     </div>
+
   </section>
 
   <section>
