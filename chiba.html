@@ -6,11 +6,17 @@
 <title>千葉という場所｜岩戸ログ</title>
 <meta name="description" content="要石、国譲り神話、椿海、上総の麻、玉依姫、印旛沼、ヤマトタケル。千葉に眠る神話と伝説の記事のまとめ。">
 <link rel="stylesheet" href="iwato-style.css">
+<style>
+.tp-figs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.6rem 0 .8rem}
+.tp-figs figure{margin:0}.tp-figs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.tp-figs figcaption{font-size:.74rem;color:#8a7a66;margin-top:.2rem;line-height:1.4}
+.tp-wide{margin:0 0 1rem;border-radius:16px;overflow:hidden}.tp-wide img{width:100%;display:block}
+</style>
 </head>
 <body>
 <!--
   画像の置き場所：img フォルダ（置くまでは色のグラデーションが表示されます）
-    img/chiba-hero.webp   … このページの表紙（横長）
+    img/chiba-01-main.webp   … このページの表紙（横長）
     img/chiba-○○.webp    … 各テーマの画像（横長。○○は下の id と同じ名前）
   記事は articles.js に登録すると、tags に合わせて各テーマに自動で並びます。
   テーマを増やすときは <div class="topic" …> から </div> までをコピーし、data-tags を新しいタグ名にして、
@@ -19,7 +25,7 @@
 
 <header id="site-head"></header>
 
-<div class="page-hero chiba" style="--hero-img:url('img/chiba-hero.webp')">
+<div class="page-hero chiba" style="--hero-img:url('img/chiba-01-main.webp')">
   <div class="hero-inner">
     <p class="crumb"><a href="./">岩戸ログ</a> › <a href="tana-tochi.html">揺れる土地から</a></p>
     <h1>千葉という場所</h1>
@@ -53,7 +59,7 @@
     </nav>
 
     <div class="topic" id="kanameishi">
-      <div class="card-img ph-world" style="--img:url('img/chiba-kanameishi.webp')"><span class="card-tag" style="--tag:#7d5bd0">要石</span></div>
+      <div class="card-img ph-world" style="--img:url('img/chiba-02-kanameishi.webp')"><span class="card-tag" style="--tag:#7d5bd0">要石</span></div>
       <div class="topic-body">
         <h3>要石</h3>
         <p class="topic-desc">香取神宮と鹿島神宮には、地中で暴れて地震を起こす大鯰を押さえるという要石が伝わる。地震ログとつながる入口。</p>
@@ -61,7 +67,7 @@
       </div>
     </div>
     <div class="topic" id="kuniyuzuri">
-      <div class="card-img ph-sea" style="--img:url('img/chiba-kuniyuzuri.webp')"><span class="card-tag" style="--tag:#3a7bd5">国譲り神話</span></div>
+      <div class="card-img ph-sea" style="--img:url('img/chiba-03-kuniyuzuri.webp')"><span class="card-tag" style="--tag:#3a7bd5">国譲り神話</span></div>
       <div class="topic-body">
         <h3>国譲り神話</h3>
         <p class="topic-desc">国譲りの使者とされる経津主神は香取に、武甕槌神は鹿島にまつられる。出雲の物語の主役が、なぜ東国にいるのか。</p>
@@ -69,15 +75,16 @@
       </div>
     </div>
     <div class="topic" id="tsubakinoumi">
-      <div class="card-img ph-peach" style="--img:url('img/chiba-tsubakinoumi.webp')"><span class="card-tag" style="--tag:#d9554a">椿海</span></div>
+      <div class="card-img ph-peach" style="--img:url('img/chiba-04-tsubaki-lake.webp')"><span class="card-tag" style="--tag:#d9554a">椿海</span></div>
       <div class="topic-body">
         <h3>椿海</h3>
         <p class="topic-desc">江戸時代に干拓されて消えた湖・椿海。消えた33本の椿と、海へ逃げた魔王の伝説を、旭市の矢指神社から追う。</p>
+        <div class="tp-figs"><figure><img src="img/chiba-tsubakinoumi.webp" alt="椿を植えた猿田彦" loading="lazy"><figcaption>国の境に椿を植えた猿田彦</figcaption></figure><figure><img src="img/chiba-05-maou.webp" alt="天の羽々矢と海へ逃れる魔王" loading="lazy"><figcaption>天の羽々矢と、海へ逃れる魔王</figcaption></figure></div>
         <ul class="art-list" data-tags="椿海"></ul>
       </div>
     </div>
     <div class="topic" id="asa">
-      <div class="card-img ph-forest" style="--img:url('img/chiba-asa.webp')"><span class="card-tag" style="--tag:#2f9a7e">上総の麻栽培</span></div>
+      <div class="card-img ph-forest" style="--img:url('img/chiba-06-asa.webp')"><span class="card-tag" style="--tag:#2f9a7e">上総の麻栽培</span></div>
       <div class="topic-body">
         <h3>上総の麻栽培</h3>
         <p class="topic-desc">『古語拾遺』は、天富命が忌部氏を率いて東国に渡り、麻のよく育つ地を「総国（ふさのくに）」と名づけたと伝える。上総・下総の名のはじまりであり、天の岩戸で榊を捧げた布刀玉命の一族の物語でもある。</p>
@@ -85,7 +92,7 @@
       </div>
     </div>
     <div class="topic" id="tamayorihime">
-      <div class="card-img ph-gold" style="--img:url('img/chiba-tamayorihime.webp')"><span class="card-tag" style="--tag:#e08a2a">玉依姫</span></div>
+      <div class="card-img ph-gold" style="--img:url('img/chiba-07-tamayori.webp')"><span class="card-tag" style="--tag:#e08a2a">玉依姫</span></div>
       <div class="topic-body">
         <h3>玉依姫</h3>
         <p class="topic-desc">上総国一宮・玉前神社の祭神。九十九里の海辺にまつられた女神は、何を見守ってきたのか。</p>
@@ -93,7 +100,7 @@
       </div>
     </div>
     <div class="topic" id="inbanuma">
-      <div class="card-img ph-quake" style="--img:url('img/chiba-inbanuma.webp')"><span class="card-tag" style="--tag:#2f4d6b">印旛沼</span></div>
+      <div class="card-img ph-quake" style="--img:url('img/chiba-08-inbanuma.webp')"><span class="card-tag" style="--tag:#2f4d6b">印旛沼</span></div>
       <div class="topic-body">
         <h3>印旛沼</h3>
         <p class="topic-desc">沼のまわりに点在する麻賀多神社。日月神示が降ろされたと伝わる地も、この沼の北にある。</p>
@@ -101,7 +108,7 @@
       </div>
     </div>
     <div class="topic" id="yamatotakeru">
-      <div class="card-img ph-peach" style="--img:url('img/chiba-yamatotakeru.webp')"><span class="card-tag" style="--tag:#c5607a">ヤマトタケル</span></div>
+      <div class="card-img ph-peach" style="--img:url('img/chiba-09-takeru.webp')"><span class="card-tag" style="--tag:#c5607a">ヤマトタケル</span></div>
       <div class="topic-body">
         <h3>ヤマトタケル</h3>
         <p class="topic-desc">東征の道。走水の海に身を投じた弟橘媛、「君去らず」から生まれたという木更津の地名など、房総には物語の跡が残る。</p>
@@ -111,6 +118,7 @@
   </section>
 
   <section>
+    <figure class="tp-wide"><img src="img/chiba-10-kaname-mamori.webp" alt="房総の大地を守る要石" loading="lazy"></figure>
     <div class="origin one quake">
       <div>
         <p class="sec-label">RELATED</p>
