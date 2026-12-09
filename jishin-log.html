@@ -7,6 +7,10 @@
 <meta name="description" content="地が揺れると、ふるべが起動する。揺れた土地から、その地の神話と神様を探る記録。">
 <link rel="stylesheet" href="iwato-style.css">
 <style>
+.steps div{overflow:hidden}
+.step-img{display:block;width:calc(100% + 40px);margin:-18px -20px 14px;aspect-ratio:16/9;object-fit:cover}
+.furube-fig{margin:18px 0 6px;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.furube-fig img{width:100%;display:block}
 .jq-wrap{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:center;
   background:radial-gradient(circle at 30% 40%,#2c3a6e,#1b2045 70%);border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow)}
 .jq{width:100%;height:auto;display:block;overflow:visible}
@@ -48,7 +52,7 @@
 
 <header id="site-head"></header>
 
-<div class="page-hero quake" style="--hero-img:url('img/card-jishin.webp')">
+<div class="page-hero quake" style="--hero-img:url('img/jishin-01-hero.webp')">
   <div class="hero-inner">
     <p class="crumb"><a href="./">岩戸ログ</a> › <a href="tana-tochi.html">揺れる土地から</a></p>
     <h1>地震ログ</h1>
@@ -68,6 +72,7 @@
       <p>大地は液状化し、<br>この世とあの世の境目が、なくなるのではないか。</p>
       <p>もしそうなら、頻繁に揺れる土地には、<br>そこに眠る神々の記憶があるはずだ。</p>
       <p>揺れた地から、神話の神様を探っていきます。</p>
+      <figure class="furube-fig"><img src="img/jishin-02-furube.webp" alt="ふるべ ゆらゆらと揺れて光る十種神宝" loading="lazy"></figure>
       <p class="note">※ふるべ：「布瑠部由良由良止布瑠部（ふるべ ゆらゆらと ふるべ）」。十種神宝（とくさのかんだから）を振り動かすときの言葉として『先代旧事本紀』に伝わり、石上神宮の鎮魂の作法にも受け継がれています。</p>
     </div>
   </section>
@@ -94,10 +99,10 @@
     <h2 class="sec-title">探り方</h2>
     <p class="sec-lead">ひとつのログは、この4つの順で書いていきます。</p>
     <div class="steps">
-      <div><b>STEP 1</b><strong>揺れを記録する</strong><p>日時・震源・規模・深さを残す。小さな揺れも記録する。</p></div>
-      <div><b>STEP 2</b><strong>土地を調べる</strong><p>震源の近くの神社、伝承、地名、遺跡を拾い出す。</p></div>
-      <div><b>STEP 3</b><strong>神話のレイヤーを読む</strong><p>国譲り、岩戸隠れ、上書きされた神。その土地に重なる物語を探す。</p></div>
-      <div><b>STEP 4</b><strong>天城モデルで検証する</strong><p>天城からの方位と軸の上で、震源と神社の位置を確かめる。</p></div>
+      <div><img class="step-img" src="img/jishin-03-step1.webp" alt="" loading="lazy"><b>STEP 1</b><strong>揺れを記録する</strong><p>日時・震源・規模・深さを残す。小さな揺れも記録する。</p></div>
+      <div><img class="step-img" src="img/jishin-04-step2.webp" alt="" loading="lazy"><b>STEP 2</b><strong>土地を調べる</strong><p>震源の近くの神社、伝承、地名、遺跡を拾い出す。</p></div>
+      <div><img class="step-img" src="img/jishin-05-step3.webp" alt="" loading="lazy"><b>STEP 3</b><strong>神話のレイヤーを読む</strong><p>国譲り、岩戸隠れ、上書きされた神。その土地に重なる物語を探す。</p></div>
+      <div><img class="step-img" src="img/jishin-06-step4.webp" alt="" loading="lazy"><b>STEP 4</b><strong>天城モデルで検証する</strong><p>天城からの方位と軸の上で、震源と神社の位置を確かめる。</p></div>
     </div>
   </section>
 
