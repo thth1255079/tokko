@@ -6,17 +6,49 @@
 <title>地震ログ｜岩戸ログ</title>
 <meta name="description" content="地が揺れると、ふるべが起動する。揺れた土地から、その地の神話と神様を探る記録。">
 <link rel="stylesheet" href="iwato-style.css">
+<style>
+.jq-wrap{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:center;
+  background:radial-gradient(circle at 30% 40%,#2c3a6e,#1b2045 70%);border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow)}
+.jq{width:100%;height:auto;display:block;overflow:visible}
+.jq .ring{fill:none;stroke:rgba(255,255,255,.14)}
+.jq .tick{stroke:rgba(255,255,255,.22)}
+.jq .lab{fill:rgba(255,255,255,.75);font-size:11px;font-weight:800;text-anchor:middle;dominant-baseline:middle}
+.jq .lab.main{fill:#ffd36b;font-size:14px}
+.jq .ray{stroke-linecap:round;fill:none;stroke-width:3;filter:drop-shadow(0 0 4px currentColor)}
+.jq .hit{transform-box:fill-box;transform-origin:center}
+.jq .core{fill:#6fd1a8}
+.jq .core-ring{fill:none;stroke:#6fd1a8;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:jqPulse 2.6s ease-out infinite}
+.jq.armed .ray{stroke-dasharray:100;stroke-dashoffset:100}
+.jq.play .ray{animation:jqDraw 1.2s var(--d) cubic-bezier(.4,0,.2,1) forwards}
+.jq.armed .hit{opacity:0}
+.jq.play .hit{animation:jqHit .5s calc(var(--d) + 1.1s) cubic-bezier(.3,1.6,.5,1) forwards,jqTw 3s calc(var(--d) + 1.6s) ease-in-out infinite}
+@keyframes jqDraw{to{stroke-dashoffset:0}}
+@keyframes jqHit{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes jqTw{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes jqPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3);opacity:0}}
+.jq-count b{font-size:46px;color:#ffd36b;line-height:1;margin-right:6px}
+.jq-count span{font-weight:800;opacity:.85}
+.jq-legend{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px;font-size:13px}
+.jq-legend li{display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.jq-legend i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:4px;box-shadow:0 0 8px currentColor}
+.jq-legend small{display:block;opacity:.7}
+.log .tag-l{display:inline-block;font-size:11px;font-weight:900;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.log .tag-l.L1{background:#2E6BE6}.log .tag-l.L2{background:#E58A12}.log .tag-l.L3{background:#D94457}
+.log .compass-mini{width:100%;height:100%;min-height:150px;display:block;background:radial-gradient(circle,#2c3a6e,#1b2045)}
+@media (max-width:760px){.jq-wrap{grid-template-columns:1fr;padding:16px}}
+@media (prefers-reduced-motion:reduce){.jq.armed .ray{stroke-dashoffset:0}.jq.armed .hit{opacity:1}.jq *{animation:none!important}}
+</style>
 </head>
 <body>
 <!--
   画像の置き場所：img フォルダ（置くまでは色のグラデーションが表示されます）
-    img/jishin-log-hero.webp … このページの表紙（横長）
-    img/log-○○.webp         … 各ログの写真や地図（横長）
+    img/card-jishin.webp … このページの表紙（横長）
+    ログは data.js の LOGS から自動で並びます（写真があれば photos の1枚目を表示）
 -->
 
 <header id="site-head"></header>
 
-<div class="page-hero quake" style="--hero-img:url('img/jishin-log-hero.webp')">
+<div class="page-hero quake" style="--hero-img:url('img/card-jishin.webp')">
   <div class="hero-inner">
     <p class="crumb"><a href="./">岩戸ログ</a> › <a href="tana-tochi.html">揺れる土地から</a></p>
     <h1>地震ログ</h1>
@@ -37,6 +69,22 @@
       <p>もしそうなら、頻繁に揺れる土地には、<br>そこに眠る神々の記憶があるはずだ。</p>
       <p>揺れた地から、神話の神様を探っていきます。</p>
       <p class="note">※ふるべ：「布瑠部由良由良止布瑠部（ふるべ ゆらゆらと ふるべ）」。十種神宝（とくさのかんだから）を振り動かすときの言葉として『先代旧事本紀』に伝わり、石上神宮の鎮魂の作法にも受け継がれています。</p>
+    </div>
+  </section>
+
+
+  <!-- ========== 天城から見た揺れ（data.js の LOGS から自動で描きます） ========== -->
+  <section id="compass">
+    <p class="sec-label">FROM AMAGI</p>
+    <h2 class="sec-title">天城から見た揺れ</h2>
+    <p class="sec-lead">記録した揺れを、天城からの方角に光の線で描いています。線が重なる方角ほど、よく揺れている方角です。</p>
+    <div class="jq-wrap">
+      <svg class="jq" id="jq" viewBox="-170 -170 340 340" role="img" aria-label="天城を中心にした16方位と、記録した地震の方角"></svg>
+      <div class="jq-side">
+        <div class="jq-count"><b id="jqN">0</b><span>件の揺れを記録</span></div>
+        <ul class="jq-legend" id="jqLegend"></ul>
+        <a class="btn btn-main" href="iwato-log.html">📡 いまの地震を見る（方位つき）</a>
+      </div>
     </div>
   </section>
 
@@ -63,29 +111,10 @@
       </div>
     </div>
 
-    <div class="log-list">
-      <!-- ▼ 1件分：<article class="log"> から </article> まで。
-           新しいログは、これをコピーして一番上に貼り、中身を書きかえてください。 -->
-      <article class="log" id="log-sample">
-        <div class="card-img ph-quake" style="--img:url('img/log-sample.webp')"></div>
-        <div class="log-body">
-          <div class="log-date">2026年00月00日 00:00</div>
-          <h3 class="log-title">（震源地）― （この土地で見つけた神話のひとこと）</h3>
-          <div class="log-data">
-            <span class="mag">M0.0</span><span>深さ 00km</span><span>最大震度 0</span>
-          </div>
-          <p>揺れた土地と、そこで見つけた神話・神様についての短い紹介文をここに書きます。</p>
-          <dl>
-            <dt>近くの神社</dt><dd>（神社名・祭神）</dd>
-            <dt>神話のレイヤー</dt><dd>（国譲り・岩戸・上書きされた神 など）</dd>
-            <dt>天城からの方位</dt><dd>（000°）</dd>
-          </dl>
-          <!-- note の記事などがあればリンクを入れる -->
-          <a class="card-meta" href="#">くわしく読む →</a>
-        </div>
-      </article>
-      <!-- ▲ 1件分ここまで -->
+    <div class="log-list" id="logList">
+      <p class="sec-lead">読み込み中…</p>
     </div>
+    <p class="sec-lead" style="margin-top:14px;font-size:13px">ログは「ログを書く」画面から追加すると、ここと上の方位図に自動で並びます。</p>
   </section>
 
   <section id="articles">
@@ -98,6 +127,54 @@
 </main>
 
 <footer id="site-foot"></footer>
+<script src="data.js"></script>
+<script>
+(function(){
+  var L=(typeof LOGS!=="undefined"?LOGS:[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  var DIRS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  var JA={N:"北",E:"東",S:"南",W:"西"};
+  var COL=["#ffd36b","#9fe0f0","#f07aa0","#a8e07a","#c9a6ff","#ffa46b"];
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+  var ok=function(v){return v&&String(v).indexOf("要確認")<0;};
+  function angle(l){ var m=String(l.bearing||"").match(/(\d+(?:\.\d+)?)\s*°/); if(m) return +m[1]; var i=DIRS.indexOf(l.band); return i<0?null:i*22.5; }
+  var xy=function(a,r){var t=(a-90)*Math.PI/180;return [ (Math.cos(t)*r).toFixed(1),(Math.sin(t)*r).toFixed(1) ];};
+
+  /* ---- 方位図 ---- */
+  var sv=document.getElementById("jq"); if(sv){
+    var h="";
+    [50,100,145].forEach(function(r){h+='<circle class="ring" r="'+r+'"/>';});
+    DIRS.forEach(function(d,i){var a=i*22.5,p1=xy(a,140),p2=xy(a,148),p=xy(a,160);
+      h+='<line class="tick" x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'"/>';
+      h+='<text class="lab'+(d.length===1?' main':'')+'" x="'+p[0]+'" y="'+p[1]+'">'+(d.length===1?JA[d]:d)+'</text>';});
+    var legend="";
+    L.forEach(function(l,i){var a=angle(l); if(a==null) return; var c=COL[i%COL.length], e=xy(a,138), d=(i*.35)+"s";
+      h+='<g style="color:'+c+';--d:'+d+'"><path class="ray" pathLength="100" stroke="'+c+'" d="M0,0 L'+e[0]+','+e[1]+'"/><circle class="hit" cx="'+e[0]+'" cy="'+e[1]+'" r="6" fill="'+c+'"/></g>';
+      legend+='<li style="color:'+c+'"><i style="background:'+c+'"></i><span style="color:#fff">'+esc(l.date.replace(/-/g,"."))+'　'+esc(l.band||"")+(/\d\s*°/.test(l.bearing||"")?' '+(Math.round(a*10)/10)+'°':'帯（方位は確認中）')+'<small>'+esc(l.title)+'</small></span></li>';});
+    h+='<circle class="core-ring" r="8"/><circle class="core" r="8"/><text class="lab main" y="26">天城</text>';
+    sv.innerHTML=h;
+    document.getElementById("jqN").textContent=L.length;
+    document.getElementById("jqLegend").innerHTML=legend||"<li>まだ記録がありません</li>";
+    if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      sv.classList.add("armed");
+      new IntersectionObserver(function(es,o){if(es[0].isIntersecting){sv.classList.add("play");o.disconnect();}},{threshold:.3}).observe(sv);
+    }
+  }
+
+  /* ---- ログ一覧 ---- */
+  var box=document.getElementById("logList"); if(!box) return;
+  if(!L.length){ box.innerHTML='<p class="sec-lead">まだログがありません。</p>'; return; }
+  box.innerHTML=L.map(function(l,i){
+    var a=angle(l), c=COL[i%COL.length], mini="";
+    if(a!=null){ var e=xy(a,40); mini='<svg class="compass-mini" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="44" fill="none" stroke="rgba(255,255,255,.18)"/><circle r="22" fill="none" stroke="rgba(255,255,255,.12)"/><text x="0" y="-50" fill="#ffd36b" font-size="9" font-weight="800" text-anchor="middle">北</text><path d="M0,0 L'+e[0]+','+e[1]+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="4" fill="'+c+'"/><circle r="4" fill="#6fd1a8"/></svg>'; }
+    var data=[ok(l.mag)?'<span class="mag">'+esc(l.mag)+'</span>':'', ok(l.depth)?'<span>深さ '+esc(l.depth)+'</span>':'', ok(l.epicenter)?'<span>'+esc(l.epicenter)+'</span>':''].join("");
+    var img=(l.photos&&l.photos[0])?'<div class="card-img" style="--img:url(\''+esc(l.photos[0])+'\')"></div>':'<div class="card-img">'+mini+'</div>';
+    return '<article class="log">'+img+'<div class="log-body"><div class="log-date">'+esc(l.date.replace(/-/g,"年").replace(/年(\d+)$/,"月$1日"))+(l.layer?'<span class="tag-l '+esc(l.layer)+'">'+esc(l.layer)+'</span>':'')+'</div>'+
+      '<h3 class="log-title">'+esc(l.title)+'</h3>'+(data?'<div class="log-data">'+data+'</div>':'')+
+      '<p>'+esc(l.memo||"")+'</p><dl>'+(l.deities&&l.deities.length?'<dt>関わる神</dt><dd>'+esc(l.deities.join("・"))+'</dd>':'')+(ok(l.bearing)?'<dt>天城からの方位</dt><dd>'+esc(l.bearing)+'</dd>':'')+'</dl>'+
+      '<a class="card-meta" href="iwato-log.html#'+esc("log-"+(l.id||(l.date+"-"+LOGS.indexOf(l))))+'">くわしく読む →</a></div></article>';
+  }).join("");
+})();
+</script>
 <script src="articles.js"></script>
 <script src="iwato-site.js"></script>
 </body>
