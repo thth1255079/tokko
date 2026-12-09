@@ -515,12 +515,34 @@ function editorURL(q){
 }
 
 function initMap(){
-  if(qmap || !window.L) return;
+  if(qmap) return;
+  const box=document.getElementById("qmap");
+  if(!window.L){ box.innerHTML='<p style="color:#cfc6ff;padding:1.2rem;font-size:.85rem">地図の部品を読み込んでいます…</p>'; return; }
+  box.innerHTML="";
   qmap = L.map("qmap",{worldCopyJump:true,zoomControl:true,attributionControl:true}).setView([36,138],4);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',subdomains:"abcd",maxZoom:12}).addTo(qmap);
+  /* 地図タイル：CARTO（暗い地図）→ 読めなければ OpenStreetMap に自動で切り替え */
+  const TILES=[
+    ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',subdomains:"abcd",maxZoom:12}],
+    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:12}]
+  ];
+  let ti=0, errs=0, tl=null;
+  const useTile=i=>{ if(tl) qmap.removeLayer(tl); errs=0; tl=L.tileLayer(TILES[i][0],TILES[i][1]).addTo(qmap);
+    tl.on("tileerror",()=>{ if(++errs>=3 && ti<TILES.length-1){ ti++; useTile(ti); } }); };
+  useTile(0);
   L.marker([AMAGI.lat,AMAGI.lon],{icon:L.divIcon({className:"amagi-pin",iconSize:[14,14]}),title:"天城山"}).addTo(qmap);
   qLayer = L.layerGroup().addTo(qmap);
+  setTimeout(()=>qmap.invalidateSize(),300);
+  window.addEventListener("resize",()=>qmap.invalidateSize());
+}
+/* Leaflet が読めなかったときは、別の配信元から読み直す */
+function ensureLeaflet(){
+  if(window.L){ initMap(); if(qstate.data[qstate.src]) drawQuakes(); return; }
+  const alt=["https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js","https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"];
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(css);
+  (function next(i){ if(i>=alt.length){ document.getElementById("qmap").innerHTML='<p style="color:#cfc6ff;padding:1.2rem;font-size:.85rem">地図を読み込めませんでした。通信のよい場所で、ページを開き直してください。</p>'; return; }
+    const sc=document.createElement("script"); sc.src=alt[i];
+    sc.onload=()=>{ initMap(); if(qstate.data[qstate.src]) drawQuakes(); };
+    sc.onerror=()=>next(i+1); document.head.appendChild(sc); })(0);
 }
 /* 天城→震源の大円（球面補間） */
 function greatCircle(lat1,lon1,lat2,lon2,n=64){
@@ -593,6 +615,7 @@ document.getElementById("qRef").addEventListener("click",()=>loadQuakes(qstate.s
 /* 方位盤の絞り込みと連動 */
 const _render = render;
 render = function(){ _render(); if(qstate.data[qstate.src]) drawQuakes(); };
+ensureLeaflet();
 loadQuakes("jp");
 setInterval(()=>{ if(!document.hidden) loadQuakes(qstate.src,true); }, 5*60*1000);
 
