@@ -28,7 +28,7 @@ const DENSHO = [
     img:"", mark:"⭐", lat:36.5136, lon:140.6342, place:"大甕神社（茨城県日立市）",
     desc:"日本書紀の一書で、経津主・武甕槌が「天に悪神あり」と名をあげた星の神。最後まで従わず、宿魂石に封じられたと伝わる。", page:"matsurowanu-tami.html" },
   { name:"平将門", aliases:["平将門","将門","まさかど"],
-    img:"img/card-masakado.webp", mark:"🏯", lat:35.6873, lon:139.7629, place:"将門塚（東京都千代田区大手町）",
+    img:"img/masakado-icon.webp", mark:"🏯", lat:35.6873, lon:139.7629, place:"将門塚（東京都千代田区大手町）",
     desc:"新皇を名乗り、首が都から東へ飛んだと伝わる武者。日本三大怨霊のひとり。胴塚は坂東（茨城県坂東市）に伝わる。", page:"onryo.html#masakado" },
   { name:"熱田大神", aliases:["熱田大神","熱田","草薙"],
     img:"", mark:"🗡️", lat:35.1278, lon:136.9087, place:"熱田神宮（名古屋市）",
