@@ -520,9 +520,11 @@ function initMap(){
   if(!window.L){ box.innerHTML='<p style="color:#cfc6ff;padding:1.2rem;font-size:.85rem">地図の部品を読み込んでいます…</p>'; return; }
   box.innerHTML="";
   qmap = L.map("qmap",{worldCopyJump:true,zoomControl:true,attributionControl:true}).setView([36,138],4);
-  /* 地図タイル：CARTO（暗い地図）→ 読めなければ OpenStreetMap に自動で切り替え */
+  /* 地図タイル：Esri（暗い地図）→ 国土地理院 → OpenStreetMap の順に、読めなければ自動で切り替え */
   const TILES=[
-    ["https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',subdomains:"abcd",maxZoom:12}],
+    /* Esri の暗いグレー地図（登録不要）。CARTO は鍵が必要になったため使わない */
+    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{attribution:'Tiles &copy; Esri',maxZoom:12}],
+    ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',maxZoom:12}],
     ["https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:12}]
   ];
   let ti=0, errs=0, tl=null;
