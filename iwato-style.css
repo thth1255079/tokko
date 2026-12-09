@@ -308,7 +308,7 @@ footer a{color:#ffd36b}
   box-shadow:var(--shadow);overflow:hidden;margin-top:22px;scroll-margin-top:80px;
 }
 .topic .card-img{aspect-ratio:auto;min-height:200px}
-.topic .card-tag{top:auto;bottom:12px}  /* 顔にかぶらないよう、ラベルは下に */
+.topic .card-tag{display:none}  /* 下に見出しがあるのでラベルは出さない */
 .topic-body{padding:20px 24px}
 .topic-body h3{margin:0;font-size:22px;font-weight:900;line-height:1.4}
 .topic-body .topic-desc{margin:4px 0 12px;font-size:14px;color:var(--sub)}
