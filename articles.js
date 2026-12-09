@@ -31,6 +31,8 @@ const ARTICLES = [
 
   { date:"2026.11.14", title:"消えた33本の椿と海へ逃げた魔王（前編）", url:"https://note.com/tokko_geo/n/n05c71d892461", tags:["椿海","千葉","国譲り"] },
 
+  { date:"2026.08.23", title:"岩戸ログ 8/23 2:00:43 将門と弁財天", url:"https://note.com/tokko_geo/n/nb4ab7eeda9b2", tags:["地震ログ","平将門"] },
+
   // ▼ここに記事を足していきます（下の行は書き方の見本。先頭の // を消すと表示されます）
   // { date:"2026.12.05", title:"見本：崇徳院と讃岐の揺れ", url:"https://note.com/", tags:["崇徳天皇","地震ログ"] },
 
