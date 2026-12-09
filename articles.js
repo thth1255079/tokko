@@ -33,6 +33,26 @@ const ARTICLES = [
 
   { date:"2026.08.23", title:"岩戸ログ 8/23 2:00:43 将門と弁財天", url:"https://note.com/tokko_geo/n/nb4ab7eeda9b2", tags:["地震ログ","平将門"] },
 
+  { date:"2026.08.25", title:"世界岩戸ログ 第6話　回路図としての地球", url:"https://note.com/tokko_geo/n/n21570b1b6ba7", tags:["世界の岩戸","地震ログ"] },
+
+  { date:"2026.08.25", title:"世界岩戸ログ 第5話　点灯・噴出・封印解除——大西洋の向こう側で", url:"https://note.com/tokko_geo/n/nd6a301a892e9", tags:["世界の岩戸","地震ログ"] },
+
+  { date:"2026.08.25", title:"世界岩戸ログ 第4話　偶像根絶運動——「まつろわぬ神」が制度になった土地", url:"https://note.com/tokko_geo/n/n2928972249e7", tags:["世界の岩戸","地震ログ"] },
+
+  { date:"2026.08.25", title:"世界岩戸ログ 第3話　黙らされたことのない神——アプリマク", url:"https://note.com/tokko_geo/n/nf2cdb60a1951", tags:["世界の岩戸","地震ログ"] },
+
+  { date:"2026.08.25", title:"世界岩戸ログ 第2話　上書きされた女神——マリア・リオンサ", url:"https://note.com/tokko_geo/n/n197d29691324", tags:["世界の岩戸","上書きされた神々","地震ログ"] },
+
+  { date:"2026.08.25", title:"世界岩戸ログ 第1話　南米三連発は、南へ向かっていた", url:"https://note.com/tokko_geo/n/n8d2271614a5e", tags:["世界の岩戸","地震ログ"] },
+
+  { date:"2026.08.10", title:"岩戸ログ　伊吹山『忌火』をめぐる一族――息長氏という岩戸", url:"https://note.com/tokko_geo/n/nc4604bd8b808", tags:["地震ログ"] },
+
+  { date:"2026.07.29", title:"岩戸ログ　「太陽暦が廻り出した？」――7月28日、阿蘇の御田祭と熊本地震", url:"https://note.com/tokko_geo/n/nd32d1a9cf957", tags:["地震ログ"] },
+
+  { date:"2026.05.14", title:"イザナミの贈り物が、地から動き出した日——2026年5月12日、13日の地震ログより", url:"https://note.com/tokko_geo/n/n5266c3f611f3", tags:["地震ログ"] },
+
+  { date:"2026.02.07", title:"「八」が交差する地点としての秩父——地形と神話の観測ログ（追記）", url:"https://note.com/tokko_geo/n/n4fcc0aea04ff", tags:["地震ログ"] },
+
   // ▼ここに記事を足していきます（下の行は書き方の見本。先頭の // を消すと表示されます）
   // { date:"2026.12.05", title:"見本：崇徳院と讃岐の揺れ", url:"https://note.com/", tags:["崇徳天皇","地震ログ"] },
 

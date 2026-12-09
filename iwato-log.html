@@ -101,6 +101,8 @@ article.log{background:#fff;border:1.5px solid var(--line);border-radius:var(--r
 .log-title{font-weight:900;font-size:1.18rem;margin-top:.15rem;line-height:1.55}
 .log-tags{margin-top:.55rem;display:flex;gap:.35rem;flex-wrap:wrap}
 .tag{font-size:.72rem;font-weight:900;padding:.05rem .7rem;border-radius:999px}
+.tag.kind{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.more-btn{display:block;margin:1.2rem auto 0;padding:.75rem 1.6rem;border:2px solid #4a2a5a;background:#fff;color:#4a2a5a;font-weight:900;border-radius:999px;font-family:inherit;font-size:.95rem;cursor:pointer;grid-column:1/-1}
 .tag.band{background:rgba(255,255,255,.92);color:var(--purple)}
 .tag.deity{background:#FFE08A;color:#5A3300}
 .tag.layer{color:#fff;font-family:'M PLUS Rounded 1c',sans-serif}
@@ -285,6 +287,7 @@ article.log.open .article{display:block}
 </nav>
 
 <script src="data.js"></script>
+<script src="logs-archive.js?v=1"></script>
 <script src="iwato-article.js"></script>
 <script>
 /* ログデータは data.js（共有データファイル）で管理する */
@@ -301,7 +304,8 @@ article.log.open .article{display:block}
 
 /* ── 16方位 ── */
 const DIRS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
-const state = { band:null, deity:null, q:"" };
+const state = { band:(new URLSearchParams(location.search).get("band"))||null, deity:null, q:"", limit:20 };
+const KIND = { world:"🌏 世界", summary:"🗂 まとめ", event:"⚡ 地震以外の出来事" };
 
 /* ── 方位盤SVG生成 ── */
 (function buildDial(){
@@ -326,7 +330,7 @@ const state = { band:null, deity:null, q:"" };
   out += `<text class="dial-center-sub" x="${cx}" y="${cy+20}">34.920N 139.018E</text>`;
   svg.innerHTML = out;
   svg.querySelectorAll(".sector").forEach(s=>{
-    const act = ()=>{ state.band = (state.band===s.dataset.band) ? null : s.dataset.band; render(); };
+    const act = ()=>{ state.limit=20; state.band = (state.band===s.dataset.band) ? null : s.dataset.band; render(); };
     s.addEventListener("click",act);
     s.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();act();} });
   });
@@ -340,14 +344,14 @@ const state = { band:null, deity:null, q:"" };
   deities.forEach(d=>{
     const b=document.createElement("button");
     b.className="chip"; b.textContent=d; b.dataset.deity=d;
-    b.addEventListener("click",()=>{ state.deity = (state.deity===d)?null:d; render(); });
+    b.addEventListener("click",()=>{ state.limit=20; state.deity = (state.deity===d)?null:d; render(); });
     box.insertBefore(b,search);
   });
 })();
 
-document.getElementById("q").addEventListener("input",e=>{ state.q=e.target.value.trim(); render(); });
+document.getElementById("q").addEventListener("input",e=>{ state.limit=20; state.q=e.target.value.trim(); render(); });
 document.getElementById("clearBtn").addEventListener("click",()=>{
-  state.band=null; state.deity=null; state.q="";
+  state.band=null; state.deity=null; state.q=""; state.limit=20;
   document.getElementById("q").value=""; render();
 });
 
@@ -377,11 +381,14 @@ function render(){
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c.dataset.deity===state.deity));
   document.getElementById("clearBtn").classList.toggle("show", !!(state.band||state.deity||state.q));
 
+  if(openId){ const oi=rows.findIndex(l=>logId(l)===openId); if(oi>=state.limit) state.limit=oi+1; }
+  const more = rows.length - state.limit;
+  const shown = rows.slice(0, state.limit);
   if(!rows.length){
     list.innerHTML = `<div class="empty"><b>該当するログはありません。</b><br>方位盤か絞り込みを解除してください。</div>`;
     return;
   }
-  list.innerHTML = rows.map(l=>`
+  list.innerHTML = shown.map(l=>`
     <article class="log${openId===logId(l)?" open":""}" id="${logId(l)}">
       <div class="log-head">
         <div class="log-date">${l.date}</div>
@@ -389,7 +396,9 @@ function render(){
         <div class="log-tags">
           <span class="tag band">方位帯 ${l.band}</span>
           ${l.deities.map(d=>`<span class="tag deity">${d}</span>`).join("")}
-          <span class="tag layer ${l.layer.toLowerCase()}">${l.layer}</span>
+          ${l.layer?`<span class="tag layer ${l.layer.toLowerCase()}">${l.layer}</span>`:""}
+          ${KIND[l.kind]?`<span class="tag kind">${KIND[l.kind]}</span>`:""}
+          ${l.archive?`<span class="tag kind">過去ログ</span>`:""}
         </div>
       </div>
       <table class="spec">
@@ -399,13 +408,13 @@ function render(){
         ${l.lat!=null&&l.lon!=null?`<tr><th>震源座標</th><td><span class="v-num">${l.lat}, ${l.lon}</span></td></tr>`:""}
         <tr><th>深さ</th><td>${fmt(l.depth,"v-num")}</td></tr>
         <tr><th>天城方位</th><td>${fmt(l.bearing,"v-bearing")}</td></tr>
-        <tr><th>対応神</th><td>${l.deities.map(d=>`<span class="v-deity">${d}</span>`).join("・")}</td></tr>
+        ${l.deities.length?`<tr><th>対応神</th><td>${l.deities.map(d=>`<span class="v-deity">${d}</span>`).join("・")}</td></tr>`:""}
         ${l.source?`<tr><th>出典</th><td style="font-size:.8rem;word-break:break-all">${String(l.source).replace(/(https?:\/\/\S+)/,'<a href="$1" target="_blank" rel="noopener">元データ</a>')}</td></tr>`:""}
-        <tr><th>記述層</th><td><span class="tag layer ${l.layer.toLowerCase()}">${l.layer}</span></td></tr>
+        ${l.layer?`<tr><th>記述層</th><td><span class="tag layer ${l.layer.toLowerCase()}">${l.layer}</span></td></tr>`:""}
       </table>
       <div class="log-body">
         <span class="memo-label">MEMO</span>
-        ${l.memo}
+        ${l.memo||""}
       </div>
       ${l.photos && l.photos.length ? `<div class="r-photos">${l.photos.map(p=>`
         <figure><img src="${p.src}" alt="${p.cap||""}" loading="lazy" data-cap="${p.cap||""}">${p.cap?`<figcaption>${p.cap}</figcaption>`:""}</figure>`).join("")}</div>` : ""}
@@ -420,15 +429,16 @@ function render(){
           ${l.body && l.note && !/note\.com\/[^/]+\/?$/.test(l.note) ? `<a href="${l.note}" target="_blank" rel="noopener">noteでも読む</a>` : ""}
         </div>
       </div>
-      ${l.body ? `<div class="article">${iwatoArticleHTML(l.body)}<button class="close-btn" data-id="${logId(l)}">本文をとじる ↑</button></div>` : ""}
+      ${l.body && openId===logId(l) ? `<div class="article">${iwatoArticleHTML(l.body)}<button class="close-btn" data-id="${logId(l)}">本文をとじる ↑</button></div>` : ""}
     </article>
-  `).join("");
+  `).join("") + (more>0 ? `<button class="more-btn" id="moreBtn">もっと見る（あと ${more} 件）</button>` : "");
 }
 render();
 if(openId){ const el=document.getElementById(openId); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); else openId=null; }
 
 /* ── 本文の開閉・リンクコピー ── */
 document.getElementById("list").addEventListener("click",e=>{
+  if(e.target.closest("#moreBtn")){ state.limit+=20; render(); return; }
   const rb=e.target.closest(".read-btn,.close-btn");
   if(rb){
     const id=rb.dataset.id;
@@ -634,6 +644,7 @@ setInterval(()=>{ if(!document.hidden) loadQuakes(qstate.src,true); }, 5*60*1000
 /* ── 写真ライトボックス ── */
 const lb=document.getElementById("lightbox");
 document.getElementById("list").addEventListener("click",e=>{
+  if(e.target.closest("#moreBtn")){ state.limit+=20; render(); return; }
   const img=e.target.closest(".r-photos img, .article img"); if(!img) return;
   document.getElementById("lbImg").src=img.src;
   document.getElementById("lbCap").textContent=img.dataset.cap||"";
