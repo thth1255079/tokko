@@ -39,6 +39,9 @@ const THEMES = [
   { tag:"神示の岩戸",     shelf:"kami",    page:"shinji-iwato.html",        img:"card-shinji",     title:"神示の岩戸 ― 艮の金神と日月神示", desc:"押し込められた国常立尊と、五度の岩戸閉め。" },
   { tag:"艮の金神",       shelf:"kami",    page:"shinji-iwato.html#ushitora", sub:true },
   { tag:"日月神示",       shelf:"kami",    page:"shinji-iwato.html#hitsuki",  sub:true },
+  { tag:"香香背男",       shelf:"kami",    page:"kagaseo.html",             img:"card-kagaseo",    title:"星の神、香香背男", desc:"鹿島・香取の神でも従わせられなかった、ただ一柱の神。" },
+  { tag:"天津甕星",       shelf:"kami",    page:"kagaseo.html",             sub:true },
+  { tag:"坤の金神",       shelf:"kami",    page:"hitsujisaru.html",         img:"card-hitsujisaru", title:"坤の金神とは？", desc:"艮の金神の妻神は、南西のどこに押し込められたのか。雲仙普賢岳と、九州の揺れ。" },
   { tag:"上書きされた神々", shelf:"kami",  page:"uwagaki-kamigami.html",    img:"card-uwagaki",    title:"世界中の上書きされた神々", desc:"新しい信仰の下に隠された、世界の女神たち。" },
 
   { tag:"記紀の編纂",     shelf:"rekishi", page:"kiki-hensan.html",         img:"card-kiki",       title:"記紀は誰が書き、何を消したのか", desc:"誰が書き、どの神々を、どのように消したのか。", feature:true },
@@ -50,6 +53,8 @@ const THEMES = [
 
   { tag:"崇徳天皇",       shelf:"onryo",   page:"onryo.html#sutoku",        img:"card-sutoku",     title:"崇徳天皇", desc:"讃岐に流され、大魔縁となると誓った上皇。" },
   { tag:"菅原道真",       shelf:"onryo",   page:"onryo.html#michizane",     img:"card-michizane",  title:"菅原道真", desc:"大宰府に流され、雷となって都を襲ったとされる学者。" },
+  { tag:"御霊信仰",       shelf:"onryo",   page:"onryo.html",               sub:true },
+  { tag:"祈りと呪い",     shelf:"onryo",   page:"onryo.html",               sub:true },
   { tag:"平将門",         shelf:"onryo",   page:"onryo.html#masakado",      img:"card-masakado",   title:"平将門", desc:"新皇を名乗り、首が都から東へ飛んだと伝わる武者。" },
 
   { tag:"地震ログ",       shelf:"tochi",   page:"jishin-log.html",          img:"card-jishin",     title:"地震ログ", desc:"揺れた地から、神話の神様を探る記録。" },
@@ -195,5 +200,5 @@ const THEMES = [
   ["assets/css/animations.css","assets/css/hinata.css"].forEach(function(h){
     var l=document.createElement("link"); l.rel="stylesheet"; l.href=h+"?v=1"; document.head.appendChild(l);
   });
-  var s=document.createElement("script"); s.src="assets/js/hinata.js?v=7"; document.body.appendChild(s);
+  var s=document.createElement("script"); s.src="assets/js/hinata.js?v=8"; document.body.appendChild(s);
 })();
