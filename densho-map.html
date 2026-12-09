@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伝承キャラクター地図｜岩戸ログ</title>
+<meta name="description" content="地震ログで名前が出てきた神さまが、地図の上に姿をあらわしていく。天城を中心にした、伝承キャラクターの地図。">
+<link rel="stylesheet" href="iwato-style.css">
+<style>
+.dm-wrap{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);background:#e9eef2}
+#dmap{height:min(72vh,620px);min-height:420px}
+.dm-stat{position:absolute;left:12px;top:12px;z-index:500;background:rgba(255,255,255,.94);border-radius:16px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.dm-stat b{color:#c8402b;font-size:20px}
+/* 地図の上のキャラ */
+.dm-chara{position:relative;width:60px;height:60px}
+.dm-chara .face{width:60px;height:60px;border-radius:50%;border:4px solid #fff;background:#fff center/cover no-repeat;box-shadow:0 6px 14px rgba(60,30,10,.35);display:grid;place-items:center;font-size:28px}
+.dm-chara .name{position:absolute;left:50%;top:62px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#3a2f26;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.dm-chara.unknown .face{background:radial-gradient(circle,#fff8dc,#e8b74a);color:#7a5a1a;font-weight:900;border-color:#fff3c4}
+.dm-chara.unknown .name{opacity:.8}
+.dm-chara.amagi .face{background-color:#fffaf0;background-size:88% auto;background-position:center 30%}
+.dm-epi{width:14px;height:14px;border-radius:50%;background:#e8562b;border:3px solid #fff;box-shadow:0 0 0 5px rgba(232,86,43,.25)}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.7}
+.dm-pop b{font-size:16px}
+.dm-pop small{display:block;color:#8a7a66}
+.dm-pop a{font-weight:800}
+/* 一覧 */
+.dm-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.dm-card{display:flex;gap:12px;background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow);align-items:flex-start}
+.dm-card .face{flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:#f4efe0 center/cover no-repeat;display:grid;place-items:center;font-size:30px;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.dm-card h3{margin:0;font-size:17px}
+.dm-card .place{font-size:12px;color:#8a7a66;margin:.1rem 0 .3rem}
+.dm-card p{margin:0;font-size:13.5px;line-height:1.75;color:#4a4036}
+.dm-card .logs{margin:.4rem 0 0;padding:0;list-style:none;font-size:12.5px}
+.dm-card .logs a{font-weight:800}
+.dm-card.unknown{background:#faf6ec}
+.dm-card.unknown .face{background:radial-gradient(circle,#fff8dc,#e8b74a);color:#7a5a1a;font-weight:900}
+.dm-card.unknown h3{color:#a08a6a}
+.dm-new{display:inline-block;background:#c8402b;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:3px}
+</style>
+</head>
+<body>
+<header id="site-head"></header>
+
+<div class="page-hero shelf" style="--hero-img:url('assets/images/hn-travel.webp');--c:#2f6a5a">
+  <div class="hero-inner">
+    <p class="crumb"><a href="./">岩戸ログ</a> › <a href="jishin-log.html">地震ログ</a></p>
+    <h1>伝承キャラクター地図</h1>
+    <p class="en">Legend Character Map</p>
+    <p class="hero-lead">地が揺れると、その土地の神さまが目をさます。地震ログに名前が出てきた神さまが、ひとりずつ地図の上に姿をあらわします。</p>
+    <div class="chips"><span>天城が中心</span><span>地震ログと連動</span><span>？は未発見</span></div>
+  </div>
+</div>
+
+<main>
+  <section id="map">
+    <p class="sec-label">MAP</p>
+    <h2 class="sec-title">目をさました神さまたち</h2>
+    <p class="sec-lead">顔のある神さまは、地震ログで見つかった神さま。金色の「？」は、まだ眠っている神さまです。赤い点は揺れた場所、オレンジの点線は天城からの方角です。</p>
+    <div class="dm-wrap">
+      <div class="dm-stat" id="dmStat">読み込み中…</div>
+      <div id="dmap" aria-label="伝承キャラクター地図"></div>
+    </div>
+  </section>
+
+  <section id="list">
+    <p class="sec-label">CHARACTERS</p>
+    <h2 class="sec-title">神さま図鑑</h2>
+    <p class="sec-lead">地震ログの「関わる神」に名前が出てくると、図鑑に登録されます。</p>
+    <div class="dm-list" id="dmList"></div>
+  </section>
+
+  <section>
+    <div class="origin one">
+      <div>
+        <p class="sec-label">HOW IT WORKS</p>
+        <h2 class="sec-title">神さまが見つかるしくみ</h2>
+        <p>地震ログを書くときに「関わる神」へ神さまの名前を入れると、その神さまがこの地図に姿をあらわします。新しい神さまの顔や、ゆかりの地を足したいときは densho.js に書き足します。</p>
+        <div class="hero-btns"><a class="btn btn-main" href="jishin-log.html">地震ログへ</a><a class="btn btn-light" href="iwato-log.html">いまの地震を見る</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<script src="articles.js"></script>
+<script src="data.js"></script>
+<script src="densho.js"></script>
+<script src="iwato-site.js"></script>
+<script>
+(function(){
+  var LG=typeof LOGS!=="undefined"?LOGS:[], found=densoFound(LG);
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+  var n=Object.keys(found).length;
+  var seen=[]; try{ seen=JSON.parse(localStorage.getItem("densho-seen")||"[]"); }catch(e){}
+  var fresh=Object.keys(found).filter(function(k){ return seen.indexOf(k)<0; });
+  try{ localStorage.setItem("densho-seen",JSON.stringify(Object.keys(found))); }catch(e){}
+  var logLink=function(l){ return '<a href="jishin-log.html#logs">'+esc(l.date.replace(/-/g,"."))+'　'+esc(l.title)+'</a>'; };
+
+  /* ---- 図鑑 ---- */
+  var order=DENSHO.slice().sort(function(a,b){ return (found[b.name]?1:0)-(found[a.name]?1:0); });
+  document.getElementById("dmList").innerHTML=order.map(function(c){
+    var f=found[c.name];
+    if(!f) return '<div class="dm-card unknown"><div class="face glow-pulse">？</div><div><h3>まだ眠っている神さま</h3><div class="place">ゆかりの地：'+esc(c.place)+'</div><p>地震ログに名前が出ると、姿をあらわすよ。</p></div></div>';
+    var face=c.img?'style="background-image:url(\''+c.img+'\')"':'';
+    return '<div class="dm-card'+(fresh.indexOf(c.name)>=0?' unlock-burst':'')+'" id="c-'+encodeURIComponent(c.name)+'"><div class="face" '+face+'>'+(c.img?'':c.mark)+'</div><div><h3>'+esc(c.name)+(fresh.indexOf(c.name)>=0?'<span class="dm-new">NEW</span>':'')+'</h3><div class="place">'+esc(c.place)+'</div><p>'+esc(c.desc)+'</p><ul class="logs">'+f.map(function(l){return '<li>📍 '+logLink(l)+'</li>';}).join("")+'</ul>'+(c.page?'<p style="margin-top:.3rem"><a href="'+c.page+'">くわしく見る →</a></p>':'')+'</div></div>';
+  }).join("");
+  document.getElementById("dmStat").innerHTML='見つかった神さま <b>'+n+'</b> ／ '+DENSHO.length;
+
+  /* ---- 地図 ---- */
+  densoLeaflet(function(err){
+    var box=document.getElementById("dmap");
+    if(err||!window.L){ box.innerHTML='<p style="padding:1.2rem">地図を読み込めませんでした。通信のよい場所で開き直してください。</p>'; return; }
+    var m=L.map(box,{worldCopyJump:true,scrollWheelZoom:false}).setView([36,138],5);
+    densoTiles(m);
+    var pts=[[DENSHO_AMAGI.lat,DENSHO_AMAGI.lon]];
+    // 天城にはひなた
+    L.marker([DENSHO_AMAGI.lat,DENSHO_AMAGI.lon],{zIndexOffset:900,icon:L.divIcon({className:"",iconSize:[60,60],iconAnchor:[30,30],
+      html:'<div class="dm-chara amagi"><div class="face" style="background-image:url(\'assets/images/hinata-normal.webp\')"></div><div class="name">天城（ひなた）</div></div>'})})
+      .bindPopup('<div class="dm-pop"><b>天城</b><small>ものさしの中心</small>ここから線を引いて、揺れた場所と神さまをたどっているよ。</div>').addTo(m);
+    // 揺れた場所
+    LG.forEach(function(l){ if(l.lat==null||isNaN(+l.lat)) return; var e={lat:+l.lat,lon:+l.lon};
+      var arc=densoArc(DENSHO_AMAGI,e); L.polyline(arc,{color:"#e8762b",weight:2.5,dashArray:"6 6",opacity:.85}).addTo(m);
+      var last=arc[arc.length-1]; pts.push(last);
+      L.marker(last,{icon:L.divIcon({className:"dm-epi",iconSize:[14,14]})}).bindPopup('<div class="dm-pop"><b>'+esc(l.epicenter||"")+'</b><small>'+esc(l.date)+' '+esc(l.mag||"")+'</small>'+esc(l.title)+'</div>').addTo(m); });
+    // 神さま
+    DENSHO.forEach(function(c){
+      var f=found[c.name], lon=c.lon;
+      while(lon-DENSHO_AMAGI.lon>180) lon-=360; while(lon-DENSHO_AMAGI.lon<-180) lon+=360;
+      var html=f?'<div class="dm-chara pin-bounce'+(fresh.indexOf(c.name)>=0?' unlock-burst':'')+'"><div class="face" style="'+(c.img?'background-image:url(\''+c.img+'\')':'')+'">'+(c.img?'':c.mark)+'</div><div class="name">'+esc(c.name)+'</div></div>'
+                :'<div class="dm-chara unknown"><div class="face glow-pulse">？</div></div>';
+      var pop=f?'<div class="dm-pop"><b>'+esc(c.name)+'</b><small>'+esc(c.place)+'</small>'+esc(c.desc)+'<br>'+f.map(logLink).join("<br>")+(c.page?'<br><a href="'+c.page+'">くわしく見る →</a>':'')+'</div>'
+               :'<div class="dm-pop"><b>まだ眠っている神さま</b><small>'+esc(c.place)+'</small>地震ログに名前が出ると、姿をあらわすよ。</div>';
+      L.marker([c.lat,lon],{zIndexOffset:f?800:100,icon:L.divIcon({className:"",iconSize:[60,60],iconAnchor:[30,30],html:html})}).bindPopup(pop).addTo(m);
+      if(f) pts.push([c.lat,lon]);
+    });
+    m.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:6});
+    setTimeout(function(){ m.invalidateSize(); },300);
+  });
+
+  /* ---- 新しく見つかった神さまがいたら、ひなたが喜ぶ ---- */
+  if(fresh.length) setTimeout(function(){ if(window.Hinata) Hinata.celebrate("新しい神さまが目をさましたよ！ "+fresh.join("・")); },1800);
+})();
+</script>
+</body>
+</html>

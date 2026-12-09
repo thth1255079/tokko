@@ -11,6 +11,27 @@
 .step-img{display:block;width:calc(100% + 40px);margin:-18px -20px 14px;aspect-ratio:16/9;object-fit:cover}
 .furube-fig{margin:18px 0 6px;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .furube-fig img{width:100%;display:block}
+.door-card{display:block;position:relative;height:250px;border-radius:24px;text-decoration:none;color:#fff;box-shadow:var(--shadow);
+  background:radial-gradient(circle at 50% 40%,#fff4c8,#f0b44a 45%,#7a4a9a 100%)}
+.door-inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;
+  text-shadow:0 2px 8px rgba(80,30,60,.5)}
+.door-kicker{margin:0;font-size:12px;letter-spacing:.3em;font-weight:900;opacity:.9}
+.door-title{margin:0;font-size:24px;font-weight:900}
+.door-faces{display:flex;gap:-8px;justify-content:center}
+.door-faces img,.door-faces b{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-left:-8px;background:#5a3a7a;display:grid;place-items:center;font-size:20px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.door-count{margin:0;font-weight:800;font-size:14px}
+.door-go{margin-top:4px;background:#fff;color:#7a3a6a;border-radius:99px;padding:6px 18px;font-weight:900;font-size:14px;text-shadow:none}
+.door-card .door{display:flex;align-items:center;background:repeating-linear-gradient(0deg,#6e675d 0 3px,#7d766b 3px 9px),linear-gradient(90deg,#5e574d,#8a8276)}
+.door-card .door.l{justify-content:flex-end;padding-right:14px;border-radius:24px 0 0 24px}
+.door-card .door.r{justify-content:flex-start;padding-left:14px;border-radius:0 24px 24px 0}
+.door-card .door i{font-style:normal;font-weight:900;font-size:18px;color:#f6e7c2;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.door-card .door.l i{font-size:34px}
+.door-card:hover .door.l,.door-card:focus .door.l{transform:translateX(-102%)}
+.door-card:hover .door.r,.door-card:focus .door.r{transform:translateX(102%)}
+.mini-map{position:relative}
+.mini-map .leaflet-container{position:absolute;inset:0;background:#e9eef2}
+.mini-map .amagi-dot{width:12px;height:12px;border-radius:50%;background:#2f9a7e;border:2px solid #fff;box-shadow:0 0 0 3px rgba(47,154,126,.3)}
+.mini-map .epi-dot{width:16px;height:16px;border-radius:50%;background:#e8562b;border:3px solid #fff;box-shadow:0 0 0 6px rgba(232,86,43,.25)}
 .jq-wrap{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:center;
   background:radial-gradient(circle at 30% 40%,#2c3a6e,#1b2045 70%);border-radius:24px;padding:22px;color:#fff;box-shadow:var(--shadow)}
 .jq{width:100%;height:auto;display:block;overflow:visible}
@@ -93,6 +114,21 @@
     </div>
   </section>
 
+
+  <!-- ========== 伝承キャラクター地図への扉 ========== -->
+  <section id="densho-door">
+    <a class="door-card iwato-doors" href="densho-map.html" aria-label="伝承キャラクター地図を見る">
+      <div class="door-inside">
+        <p class="door-kicker">LEGEND MAP</p>
+        <p class="door-title">伝承キャラクター地図</p>
+        <div class="door-faces" id="doorFaces"></div>
+        <p class="door-count" id="doorCount"></p>
+        <span class="door-go">扉の向こうへ →</span>
+      </div>
+      <span class="door l"><i>⛩</i></span><span class="door r"><i>地図をひらく</i></span>
+    </a>
+  </section>
+
   <!-- ========== 探り方 ========== -->
   <section id="how">
     <p class="sec-label">HOW WE READ</p>
@@ -133,6 +169,7 @@
 
 <footer id="site-foot"></footer>
 <script src="data.js"></script>
+<script src="densho.js"></script>
 <script>
 (function(){
   var L=(typeof LOGS!=="undefined"?LOGS:[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
@@ -172,12 +209,44 @@
     var a=angle(l), c=COL[i%COL.length], mini="";
     if(a!=null){ var e=xy(a,40); mini='<svg class="compass-mini" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="44" fill="none" stroke="rgba(255,255,255,.18)"/><circle r="22" fill="none" stroke="rgba(255,255,255,.12)"/><text x="0" y="-50" fill="#ffd36b" font-size="9" font-weight="800" text-anchor="middle">北</text><path d="M0,0 L'+e[0]+','+e[1]+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="4" fill="'+c+'"/><circle r="4" fill="#6fd1a8"/></svg>'; }
     var data=[ok(l.mag)?'<span class="mag">'+esc(l.mag)+'</span>':'', ok(l.depth)?'<span>深さ '+esc(l.depth)+'</span>':'', ok(l.epicenter)?'<span>'+esc(l.epicenter)+'</span>':''].join("");
-    var img=(l.photos&&l.photos[0])?'<div class="card-img" style="--img:url(\''+esc(l.photos[0])+'\')"></div>':'<div class="card-img">'+mini+'</div>';
+    var img = (l.lat!=null&&l.lon!=null&&!isNaN(+l.lat)) ? '<div class="card-img mini-map" data-lat="'+(+l.lat)+'" data-lon="'+(+l.lon)+'">'+mini+'</div>'
+      : l.mapImg ? '<div class="card-img" style="--img:url(\''+esc(l.mapImg)+'\')"></div>'
+      : (l.photos&&l.photos[0]) ? '<div class="card-img" style="--img:url(\''+esc(l.photos[0])+'\')"></div>'
+      : '<div class="card-img">'+mini+'</div>';
     return '<article class="log">'+img+'<div class="log-body"><div class="log-date">'+esc(l.date.replace(/-/g,"年").replace(/年(\d+)$/,"月$1日"))+(l.layer?'<span class="tag-l '+esc(l.layer)+'">'+esc(l.layer)+'</span>':'')+'</div>'+
       '<h3 class="log-title">'+esc(l.title)+'</h3>'+(data?'<div class="log-data">'+data+'</div>':'')+
       '<p>'+esc(l.memo||"")+'</p><dl>'+(l.deities&&l.deities.length?'<dt>関わる神</dt><dd>'+esc(l.deities.join("・"))+'</dd>':'')+(ok(l.bearing)?'<dt>天城からの方位</dt><dd>'+esc(l.bearing)+'</dd>':'')+'</dl>'+
       '<a class="card-meta" href="iwato-log.html#'+esc("log-"+(l.id||(l.date+"-"+LOGS.indexOf(l))))+'">くわしく読む →</a></div></article>';
   }).join("");
+
+  /* ---- 震源の地図（座標のあるログだけ。地図が読めなければ方位図のまま） ---- */
+  var boxes=[].slice.call(document.querySelectorAll(".mini-map"));
+  if(boxes.length && typeof densoLeaflet==="function") densoLeaflet(function(err){ if(err||!window.L) return;
+    var LF=window.L;
+    boxes.forEach(function(b){
+      var e={lat:+b.dataset.lat,lon:+b.dataset.lon}, holder=document.createElement("div"); b.appendChild(holder);
+      var m=LF.map(holder,{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false,tap:false,attributionControl:true});
+      densoTiles(m);
+      var arc=densoArc(DENSHO_AMAGI,e); var line=LF.polyline(arc,{color:"#e8762b",weight:3,dashArray:"6 6"}).addTo(m);
+      LF.marker([DENSHO_AMAGI.lat,DENSHO_AMAGI.lon],{icon:LF.divIcon({className:"amagi-dot",iconSize:[12,12]})}).addTo(m);
+      var last=arc[arc.length-1]; LF.marker(last,{icon:LF.divIcon({className:"epi-dot",iconSize:[16,16]})}).addTo(m);
+      m.fitBounds(line.getBounds(),{padding:[22,22],maxZoom:7});
+      var sv=b.querySelector("svg"); if(sv) sv.style.display="none";
+      setTimeout(function(){ m.invalidateSize(); m.fitBounds(line.getBounds(),{padding:[22,22],maxZoom:7}); },300);
+    });
+  });
+})();
+
+/* ---- 伝承キャラクター地図の扉 ---- */
+(function(){
+  var card=document.querySelector(".door-card"); if(!card||typeof DENSHO==="undefined") return;
+  var found=densoFound(typeof LOGS!=="undefined"?LOGS:[]), names=Object.keys(found);
+  document.getElementById("doorCount").textContent="見つかった神さま "+names.length+" ／ "+DENSHO.length;
+  document.getElementById("doorFaces").innerHTML=DENSHO.filter(function(c){return found[c.name];}).slice(0,6).map(function(c){
+    return c.img?'<img src="'+c.img+'" alt="'+c.name+'">':'<b>'+c.mark+'</b>'; }).join("");
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ setTimeout(function(){ card.classList.add("open"); },500); o.disconnect(); } },{threshold:.6}).observe(card);
+  } else card.classList.add("open");
 })();
 </script>
 <script src="articles.js"></script>
