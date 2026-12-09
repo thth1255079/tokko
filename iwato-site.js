@@ -189,8 +189,11 @@ const THEMES = [
   });
 })();
 
-/* ---- ひなた（道案内）を読み込む ---- */
+/* ---- ひなた（案内役の白うさぎ）と、サイト全体の動きを読み込む ---- */
 (function(){
-  if (document.querySelector('script[src$="hinata.js"]')) return;
-  var s = document.createElement("script"); s.src = "hinata.js"; document.body.appendChild(s);
+  if (document.querySelector('script[src*="assets/js/hinata.js"]')) return;
+  ["assets/css/animations.css","assets/css/hinata.css"].forEach(function(h){
+    var l=document.createElement("link"); l.rel="stylesheet"; l.href=h+"?v=1"; document.head.appendChild(l);
+  });
+  var s=document.createElement("script"); s.src="assets/js/hinata.js?v=1"; document.body.appendChild(s);
 })();

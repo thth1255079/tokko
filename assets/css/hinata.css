@@ -1,0 +1,128 @@
+/* =========================================================
+   ひなた（白うさぎの案内役）の見た目と動き
+   ========================================================= */
+:root{
+  --hn-gold:#e8b74a; --hn-gold-soft:#fff3d4; --hn-green:#2f7a5a; --hn-sky:#8cc6e8;
+  --hn-ink:#3a2f26; --hn-sub:#8a7a66;
+}
+
+/* ---------- うさぎ本体（状態ごとに動きが変わる） ---------- */
+.hn-rabbit{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none;
+  transform-origin:50% 90%;will-change:transform}
+.hn-body{position:relative;display:inline-block;transform-origin:50% 100%}
+
+/* 通常：3秒周期でふわふわ浮く */
+.hn-body[data-state="float"] .hn-rabbit{animation:hnFloat 3s ease-in-out infinite}
+/* 待機：左右にゆらゆら */
+.hn-body[data-state="idle"] .hn-rabbit{animation:hnSway 3.6s ease-in-out infinite}
+/* タップ：ぴょん→着地で少し縮む */
+.hn-body[data-state="hop"] .hn-rabbit{animation:hnHop .7s cubic-bezier(.3,.7,.4,1) 1}
+/* 発見：うれしそうに2回跳ねる */
+.hn-body[data-state="joy"] .hn-rabbit{animation:hnHop .6s cubic-bezier(.3,.7,.4,1) 2}
+/* 考え中：首をかしげる */
+.hn-body[data-state="think"] .hn-rabbit{animation:hnTilt 1.6s ease-in-out infinite}
+
+@keyframes hnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hnSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes hnHop{
+  0%{transform:translateY(0) scale(1,1)}
+  15%{transform:translateY(0) scale(1.08,.9)}
+  45%{transform:translateY(-22px) scale(.95,1.06)}
+  75%{transform:translateY(0) scale(1.1,.88)}
+  90%{transform:translateY(-3px) scale(.98,1.02)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+@keyframes hnTilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-12deg) translateY(-2px)}}
+
+/* 表情の切り替えはふわっと */
+.hn-rabbit.swap{animation:hnSwap .25s ease-out 1 !important}
+@keyframes hnSwap{from{opacity:.2;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- 金色の星 ---------- */
+.hn-stars{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.hn-star{position:absolute;left:50%;top:45%;width:14px;height:14px;margin:-7px 0 0 -7px;
+  background:radial-gradient(circle,#fff6c8 0 20%,var(--hn-gold) 21% 60%,transparent 61%);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  animation:hnStar 1s ease-out forwards}
+@keyframes hnStar{
+  0%{opacity:0;transform:translate(0,0) scale(.3) rotate(0)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(160deg)}
+}
+
+/* ---------- 右下のひなた ---------- */
+.hn-fab{position:fixed;right:12px;bottom:12px;z-index:900;width:84px;height:84px;border:0;padding:0;
+  background:radial-gradient(circle at 50% 60%,rgba(255,250,235,.95) 0 55%,rgba(255,243,212,0) 70%);
+  border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hn-fab .hn-body{width:76px;margin-top:2px}
+.hn-fab::after{content:"";position:absolute;left:18%;right:18%;bottom:4px;height:8px;border-radius:50%;
+  background:rgba(120,90,40,.18);filter:blur(2px);z-index:-1}
+
+/* ---------- 吹き出し ---------- */
+.hn-bubble{position:fixed;right:92px;bottom:40px;z-index:901;max-width:min(260px,calc(100vw - 120px));
+  background:#fff;color:var(--hn-ink);border-radius:20px;padding:10px 14px;font-size:14px;line-height:1.7;font-weight:600;
+  box-shadow:0 6px 20px rgba(80,60,30,.18);border:2px solid var(--hn-gold-soft);
+  opacity:0;transform:translateY(8px) scale(.95);transform-origin:100% 100%;pointer-events:none;
+  transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.hn-bubble.show{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+.hn-bubble::after{content:"";position:absolute;right:-9px;bottom:16px;width:16px;height:16px;background:#fff;
+  border-right:2px solid var(--hn-gold-soft);border-bottom:2px solid var(--hn-gold-soft);transform:rotate(-45deg);border-radius:0 0 4px 0}
+.hn-bubble small{display:block;font-size:11px;color:var(--hn-sub);font-weight:500;margin-top:2px}
+
+/* ---------- 会話パネル ---------- */
+.hn-dim{position:fixed;inset:0;background:rgba(30,40,30,.28);z-index:940;opacity:0;pointer-events:none;transition:opacity .25s}
+.hn-dim.open{opacity:1;pointer-events:auto}
+.hn-sheet{position:fixed;left:0;right:0;bottom:0;z-index:950;max-height:90vh;overflow:auto;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(105%);visibility:hidden;transition:transform .4s cubic-bezier(.25,1.2,.4,1),visibility .4s}
+.hn-sheet.open{transform:none;visibility:visible}
+.hn-box{position:relative;max-width:640px;margin:0 auto;background:linear-gradient(165deg,#fffdf6,#fff4dc 70%,#eef7f0);
+  border-radius:24px;padding:16px 14px 14px;box-shadow:0 10px 30px rgba(60,50,20,.2);border:2px solid #f6e3b4}
+.hn-close{position:absolute;right:10px;top:10px;border:0;background:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);cursor:pointer}
+.hn-top{display:flex;gap:10px;align-items:flex-end}
+.hn-top .hn-body{width:78px;flex:0 0 78px}
+.hn-name b{font-size:1.15rem;color:var(--hn-green)}
+.hn-name span{display:block;font-size:.76rem;color:var(--hn-sub)}
+.hn-log{margin:12px 0 10px;display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow-y:auto;padding:2px}
+.hn-q{align-self:flex-end;background:var(--hn-green);color:#fff;border-radius:18px 18px 4px 18px;padding:8px 13px;font-size:.92rem;max-width:85%}
+.hn-a{align-self:flex-start;background:#fff;border-radius:4px 18px 18px 18px;padding:12px 14px;font-size:.93rem;line-height:1.8;color:var(--hn-ink);
+  box-shadow:0 2px 8px rgba(0,0,0,.06);max-width:96%;animation:hnPop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hnPop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.hn-a strong{color:#b0501a}
+.hn-lens{margin:.6rem 0 0;padding:.5rem .7rem;background:var(--hn-gold-soft);border-left:4px solid var(--hn-gold);border-radius:6px;font-size:.86rem}
+.hn-lens i{font-style:normal;font-weight:bold;color:#9a6a1a;display:block;font-size:.76rem}
+.hn-go{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7rem}
+.hn-go a{display:inline-block;padding:.38rem .8rem;border-radius:99px;background:var(--hn-green);color:#fff;text-decoration:none;font-size:.85rem;font-weight:bold}
+.hn-go a.gt{background:#8a6a2a}.hn-go a.ar{background:#3a8fb5}.hn-go a.sk{background:#b0703a}
+.hn-sub{font-size:.76rem;color:var(--hn-sub);margin-top:.6rem}
+.hn-choices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.hn-choices button{border:2px solid #f1d696;background:#fff;color:#5a4a1a;border-radius:14px;padding:.5rem .5rem;font-size:.85rem;font-weight:700;
+  cursor:pointer;text-align:left;line-height:1.4}
+.hn-choices button:last-child:nth-child(odd){grid-column:1 / -1}
+.hn-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hn-chips button{border:1px solid #e9d7a8;background:#fffaf0;color:#7a5a2a;border-radius:99px;padding:.28rem .7rem;font-size:.8rem;cursor:pointer}
+.hn-form{display:flex;gap:6px}
+.hn-form input{flex:1;min-width:0;border:2px solid #f1d696;border-radius:14px;padding:.6rem .8rem;font-size:16px;background:#fff}
+.hn-form button{border:0;border-radius:14px;background:var(--hn-green);color:#fff;font-weight:bold;padding:0 1rem;font-size:.95rem;cursor:pointer}
+.hn-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:.72rem;color:#a08a6a}
+.hn-foot button{border:0;background:none;color:#a08a6a;text-decoration:underline;font-size:.72rem;cursor:pointer;padding:0}
+
+/* ---------- トップページ用（ページ内のひなた） ---------- */
+.hn-inline .hn-box{max-width:none}
+.hn-scene{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.hn-scene img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:0 0 120px;box-shadow:0 6px 18px rgba(200,150,60,.25)}
+.hn-scene p{margin:0;font-size:.92rem;line-height:1.8;color:var(--hn-ink)}
+@media (max-width:420px){.hn-scene img{width:92px;height:92px;flex-basis:92px}}
+
+/* 隠しているとき */
+html.hn-hidden .hn-fab,html.hn-hidden .hn-bubble{display:none}
+.hn-toggle{border:1px solid currentColor;background:none;color:inherit;opacity:.8;border-radius:99px;padding:.2rem .8rem;font-size:12px;cursor:pointer;margin-top:8px}
+
+/* 画面外・タブ非表示のときは動きを止める */
+.hn-paused .hn-rabbit,html.hn-bg .hn-rabbit{animation-play-state:paused !important}
+
+@media (prefers-reduced-motion:reduce){
+  .hn-rabbit,.hn-star,.hn-a{animation:none !important}
+  .hn-bubble,.hn-sheet{transition:none}
+}
