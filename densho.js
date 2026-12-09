@@ -24,6 +24,9 @@ const DENSHO = [
   { name:"鳴神", aliases:["鳴神","鳴神島"],
     img:"", mark:"⚡", lat:51.98, lon:177.50, place:"キスカ島（旧称・鳴神島）",
     desc:"雷鳴の神の名をもつ北の島。2026年11月30日、天城から艮の方角で揺れた。", page:"jishin-log.html#logs" },
+  { name:"天津甕星", aliases:["天津甕星","甕星","香香背男","香々背男","カガセオ","ミカボシ"],
+    img:"", mark:"⭐", lat:36.5136, lon:140.6342, place:"大甕神社（茨城県日立市）",
+    desc:"日本書紀の一書で、経津主・武甕槌が「天に悪神あり」と名をあげた星の神。最後まで従わず、宿魂石に封じられたと伝わる。", page:"matsurowanu-tami.html" },
   { name:"熱田大神", aliases:["熱田大神","熱田","草薙"],
     img:"", mark:"🗡️", lat:35.1278, lon:136.9087, place:"熱田神宮（名古屋市）",
     desc:"草薙の剣をご神体とする熱田神宮の神。", page:"" },
@@ -57,7 +60,7 @@ const DENSHO = [
 const DENSHO_LINKS = {
   "2026-11-30-ne": { "鳴神":"place", "艮の金神":"dir", "熱田大神":"read" },
   "2026-06-26":    { "タケミカヅチ":"dir" },
-  "2026-04-01":    { "タケミカヅチ":"read" }
+  "2026-04-01":    { "タケミカヅチ":"read", "天津甕星":"read" }
 };
 const DENSHO_KIND = {
   place:{ icon:"📍", label:"地名が一致", rank:3 },

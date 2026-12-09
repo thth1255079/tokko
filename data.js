@@ -155,7 +155,7 @@ const LOGS = [
     date:"2026-04-01",
     title:"スカイツリー全復旧の6分後、茨城県南部M5.0",
     band:"ENE",
-    deities:["タケミカヅチ"],
+    deities:["タケミカヅチ","天津甕星"],
     layer:"L1",
     epicenter:"茨城県南部",
     mag:"M5.0",
