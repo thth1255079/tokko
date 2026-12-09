@@ -47,6 +47,26 @@ const DENSHO = [
     desc:"九十九里の海辺にまつられる、海とゆかりの深い女神。", page:"chiba.html#tamayorihime" },
 ];
 
+/* =========================================================
+   つながり方の印（ログごと・神さまごと）
+     place … 📍 地名が一致（震源の地名に神さまの名がある など、事実として確かめられる）
+     dir   … 🧭 方角が一致（天城からの方角が、神さまに関わる方角・軸に入っている）
+     read  … 📖 読みでつながった（十湖の読み・L3。書いていなければこれになります）
+   キーはログの id（なければ日付）、その中に 神さまの名前: 印
+   ========================================================= */
+const DENSHO_LINKS = {
+  "2026-11-30-ne": { "鳴神":"place", "艮の金神":"dir", "熱田大神":"read" },
+  "2026-06-26":    { "タケミカヅチ":"dir" },
+  "2026-04-01":    { "タケミカヅチ":"read" }
+};
+const DENSHO_KIND = {
+  place:{ icon:"📍", label:"地名が一致", rank:3 },
+  dir:  { icon:"🧭", label:"方角が一致", rank:2 },
+  read: { icon:"📖", label:"読みでつながった", rank:1 }
+};
+function densoKind(log,name){ var t=DENSHO_LINKS[log.id]||DENSHO_LINKS[log.date]||{}; return DENSHO_KIND[t[name]]?t[name]:"read"; }
+function densoBest(logs,name){ var b="read"; (logs||[]).forEach(function(l){ var k=densoKind(l,name); if(DENSHO_KIND[k].rank>DENSHO_KIND[b].rank) b=k; }); return b; }
+
 /* 天城（ものさしの中心） */
 const DENSHO_AMAGI = { lat:34.920, lon:139.018 };
 
