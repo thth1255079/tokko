@@ -182,7 +182,9 @@ article.log.open .article{display:block}
 .ltab.ref{margin-left:auto;font-size:.8rem;color:var(--purple)}
 .minm{font-size:.78rem;font-weight:900;color:var(--dim);display:flex;align-items:center;gap:.3rem}
 .minm select{font-family:var(--round);font-size:.85rem;border:2px solid #EADBC6;border-radius:999px;padding:.1rem .4rem;background:#fff}
-#qmap{height:260px;background:#1d1640}
+#qmap{height:260px;background:#eef3f6}
+#qmap.dark{background:#1d1640}
+.qmap-mode{border:0;border-radius:99px;background:#fff;color:#3a2f5a;font-weight:900;font-size:.78rem;padding:.35rem .8rem;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
 .qlist{list-style:none;max-height:460px;overflow-y:auto}
 .q{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .8rem;align-items:center;padding:.7rem 1.2rem;border-top:1.5px dashed #F1E6D6;cursor:pointer}
 .q:hover,.q.sel{background:#F7F4FF}
@@ -520,17 +522,25 @@ function initMap(){
   if(!window.L){ box.innerHTML='<p style="color:#cfc6ff;padding:1.2rem;font-size:.85rem">地図の部品を読み込んでいます…</p>'; return; }
   box.innerHTML="";
   qmap = L.map("qmap",{worldCopyJump:true,zoomControl:true,attributionControl:true}).setView([36,138],4);
-  /* 地図タイル：Esri（暗い地図）→ 国土地理院 → OpenStreetMap の順に、読めなければ自動で切り替え */
-  const TILES=[
-    /* Esri の暗いグレー地図（登録不要）。CARTO は鍵が必要になったため使わない */
-    ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{attribution:'Tiles &copy; Esri',maxZoom:12}],
-    ["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',maxZoom:12}],
-    ["https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:12}]
-  ];
-  let ti=0, errs=0, tl=null;
-  const useTile=i=>{ if(tl) qmap.removeLayer(tl); errs=0; tl=L.tileLayer(TILES[i][0],TILES[i][1]).addTo(qmap);
-    tl.on("tileerror",()=>{ if(++errs>=3 && ti<TILES.length-1){ ti++; useTile(ti); } }); };
-  useTile(0);
+  /* 地図タイル：明るい（国土地理院）／暗い（Esri）を切り替えられる。読めなければ OpenStreetMap へ */
+  const TILES={
+    light:["https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',maxZoom:12}],
+    dark:["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{attribution:'Tiles &copy; Esri',maxZoom:12}],
+    osm:["https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:12}]
+  };
+  let mode="light"; try{ mode=localStorage.getItem("qmap-mode")||"light"; }catch(e){}
+  let errs=0, tl=null;
+  const useTile=k=>{ if(tl) qmap.removeLayer(tl); errs=0; tl=L.tileLayer(TILES[k][0],TILES[k][1]).addTo(qmap); tl.bringToBack();
+    box.classList.toggle("dark",k==="dark");
+    tl.on("tileerror",()=>{ if(++errs>=3 && k!=="osm") useTile("osm"); }); };
+  useTile(mode);
+  const Sw=L.Control.extend({options:{position:"topright"},onAdd:function(){
+    const b=L.DomUtil.create("button","qmap-mode"); b.type="button";
+    const lab=()=>{ b.textContent = mode==="dark" ? "☀️ 明るく" : "🌙 暗く"; };
+    lab(); L.DomEvent.disableClickPropagation(b);
+    b.onclick=()=>{ mode = mode==="dark" ? "light" : "dark"; try{ localStorage.setItem("qmap-mode",mode); }catch(e){} useTile(mode); lab(); };
+    return b; }});
+  qmap.addControl(new Sw());
   L.marker([AMAGI.lat,AMAGI.lon],{icon:L.divIcon({className:"amagi-pin",iconSize:[14,14]}),title:"天城山"}).addTo(qmap);
   qLayer = L.layerGroup().addTo(qmap);
   setTimeout(()=>qmap.invalidateSize(),300);
@@ -567,7 +577,7 @@ function selectQuake(id, fly){
   document.querySelectorAll(".q").forEach(li=>li.classList.toggle("sel", li.dataset.id===id));
   if(qmap){
     if(qLine) qmap.removeLayer(qLine);
-    qLine = L.polyline(greatCircle(AMAGI.lat,AMAGI.lon,q.lat,q.lon),{color:"#FFE08A",weight:2,dashArray:"6 6"}).addTo(qmap);
+    qLine = L.polyline(greatCircle(AMAGI.lat,AMAGI.lon,q.lat,q.lon),{color:"#E8762B",weight:2.5,dashArray:"6 6"}).addTo(qmap);
     if(fly) qmap.fitBounds(qLine.getBounds(),{padding:[30,30],maxZoom:7});
   }
 }
