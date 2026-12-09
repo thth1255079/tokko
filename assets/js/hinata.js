@@ -33,7 +33,7 @@ const HINATA_PAGES = {
     next:{say:"光を取り戻した高天原は、次に地上の出雲へ…。",go:[["国譲り神話へ","kuniyuzuri.html"],["世界の岩戸","#world"]]}
   },
   "kuniyuzuri": {
-    greet:["大国主は、本当に国を譲ったのかな？","交渉に来た神さま、千葉と茨城にまつられているんだよ！"],
+    greet:["大好きな大国主様のお話…。ちょっとだけ、さみしいお話なんだ。","大国主様は、本当に国を譲ったのかな？","交渉に来た神さま、千葉と茨城にまつられているんだよ！"],
     about:{say:"出雲の**大国主**が、高天原の神々に国を譲った物語。日本書紀では**タケミカヅチとフツヌシ**、古事記では**タケミカヅチとアメノトリフネ**が交渉に来るよ。",go:[["原典を読む","genten.html"]]},
     gods:{say:"大国主の子どもは、**コトシロヌシ**が承知して、**タケミナカタ**は諏訪へ。従った神と、従わなかった神がいるんだ。",go:[["まつろわぬ民","matsurowanu-tami.html"]]},
     nearby:{say:"鹿島神宮（茨城）と香取神宮（千葉）は、**利根川の河口をはさんで向かい合って**いるよ。",go:[["千葉と国譲り","chiba.html#kuniyuzuri"],["要石","chiba.html#kanameishi"]]},
@@ -109,6 +109,13 @@ const HINATA_DEFAULT = {
 const HINATA_CHOICES = [["about","この場所について教えて"],["gods","神様の関係を知りたい"],["nearby","近くの伝承を探したい"],["hint","謎解きのヒントが欲しい"],["next","次はどこへ行こう？"]];
 
 const HINATA_KB = [
+  /* ---------- ひなたとスダジイ ---------- */
+  { keys:["ひなた","うさぎ","兎","白兎","因幡","いなば","スダジイ","すだじい","シイ","どんぐり"],
+    say:"ひなたは、むかし因幡の海辺で、ワニ（サメ）をだまして皮をはがれ、泣いていた白うさぎだよ。そこへ通りかかったのが大穴牟遅神、のちの**大国主**。河口の真水で体を洗い、蒲の穂の花粉の上を転がるよう教えて、助けてくれたんだ。わしスダジイは、銚子の**猿田神社**の森のような、房総のシイの森で何千年も見てきた木の精だよ。",
+    lens:"ひなたを助けた大国主は、のちに国を譲る神。やさしい神が、なぜ国を手放したのか――それが岩戸ログの大きな問いのひとつなんだ。",
+    go:[["国譲り神話とは何か","kuniyuzuri.html"],["椿海と猿田彦","chiba.html#tsubakinoumi"]],
+    genten:["古事記 上巻（稲羽の素兎）","https://ja.wikibooks.org/wiki/古事記/上巻"] },
+
   /* ---------- 土台 ---------- */
   { keys:["岩戸ログ","このサイト","はじめて","初めて","何から","なにから","どこから","おすすめ","使い方"],
     say:"ようこそ！岩戸ログは、**天城を中心に、伝説を読み直す**場所だよ。土台は3つ。**天の岩戸開き**、**国譲り**、そして**天城から見た方角**。まずは岩戸開きの物語から読むのがおすすめ！",
@@ -301,6 +308,31 @@ const HINATA_CHIPS = ["はじめて来ました","天城ってなに？","天の
   var links=function(go){ return (go&&go.length)?'<div class="hn-go">'+go.map(function(g){return '<a href="'+esc(g[1])+'"'+ext(g[1])+'>'+esc(g[0])+'</a>';}).join("")+'</div>':""; };
 
   /* ---------- キーワードで答えを探す ---------- */
+  /* スダジイの話し方（おじいさん口調）に整える */
+  function oldVoice(t){ return String(t)
+    .replace(/んだって([。！])/g,"そうじゃ。").replace(/だって([。！])/g,"そうじゃ。")
+    .replace(/なんだ([。！])/g,"なのじゃ。").replace(/んだ([。！])/g,"のじゃ。")
+    .replace(/だよ([。！])/g,"じゃよ。").replace(/だね([。！])/g,"じゃのう。")
+    .replace(/るよ([。！])/g,"るのう。").replace(/たよ([。！])/g,"たのじゃ。").replace(/いよ([。！])/g,"いのう。")
+    .replace(/てみよう([。！]?)/g,"てみるとよい。").replace(/てみて([。！]?)/g,"てみるとよい。")
+    .replace(/かな？/g,"かのう？").replace(/ね！/g,"のう。").replace(/よ！/g,"よ。")
+    .replace(/([^\s])！/g,"$1。"); }
+  var OPEN=["ほう…","ふむ、","よいところに気づいたのう。","それはのう、",""];
+  var REACT=[["surprise","えっ！ そんなつながりが！"],["joy","この伝承、おもしろい！"],["glow","あれ？ 何かつながってきたね！"],["book","もう少し調べてみようか？"],["jump","わぁ！ 行ってみたい！"],["acorn","スダジイ、ありがとう！"]];
+  var ri=0;
+  /* 会話の3コマ：ひなたが聞く → スダジイが答える → ひなたが反応する */
+  function dialog(askLine,sayHtml,miss){
+    var r=miss?["question","うーん…ほかの言葉で聞いてみるね！"]:REACT[(ri++)%REACT.length];
+    return '<div class="hn-hq"><img src="'+IMG("normal")+'" alt=""><span>'+md(askLine)+'</span></div>'+
+      '<div class="hn-sd"><img class="hn-sd-face" src="'+BASE+'assets/images/sudajii-face.webp" alt="スダジイ"><div class="hn-sd-say"><b class="hn-sd-name">スダジイ</b>'+sayHtml+'</div></div>'+
+      '<div class="hn-react"><img src="'+BASE+'assets/images/hn-'+r[0]+'.webp" alt=""><span>'+esc(r[1])+'</span></div>';
+  }
+  function sayBlock(say,lens,linksHtml,sub){
+    var op=OPEN[Math.floor(Math.random()*OPEN.length)];
+    return md(op+oldVoice(say))+(lens?'<div class="hn-lens"><i>岩戸・国譲り・天城から見ると</i>'+md(oldVoice(lens))+'</div>':'')+(linksHtml||"")+(sub||"");
+  }
+
+  /* ---------- キーワードで答えを探す ---------- */
   function kbAnswer(q){
     var nq=norm(q), hits=[];
     HINATA_KB.forEach(function(e,i){ var sc=0; e.keys.forEach(function(k){var nk=norm(k); if(nk&&nq.indexOf(nk)>=0) sc+=nk.length;}); if(sc>0) hits.push({e:e,sc:sc,i:i}); });
@@ -313,13 +345,11 @@ const HINATA_CHIPS = ["はじめて来ました","天城ってなに？","天の
     if(top.genten) add("📜 "+top.genten[0],top.genten[1],"gt");
     if(typeof ARTICLES!=="undefined") ARTICLES.filter(function(a){ var t=norm(a.title+" "+(a.tags||[]).join(" ")); return top.keys.some(function(k){return t.indexOf(norm(k))>=0;}); }).slice(0,3).forEach(function(a){ add("📝 "+a.title,a.url,"ar"); });
     if(typeof SANKOU!=="undefined") SANKOU.filter(function(r){ var t=norm(r.title+" "+r.tana+" "+r.note); return top.keys.some(function(k){return t.indexOf(norm(k))>=0;}); }).slice(0,2).forEach(function(r){ add("📚 "+r.title,r.url,"sk"); });
-    var h=md(top.say);
-    if(top.lens) h+='<div class="hn-lens"><i>岩戸・国譲り・天城から見ると</i>'+md(top.lens)+'</div>';
-    h+='<div class="hn-go">'+ls.join("")+'</div>';
-    if(hits.length>1) h+='<div class="hn-sub">関連：'+hits.slice(1,4).map(function(x){return esc(x.e.keys[0]);}).join("・")+'</div>';
-    return h;
+    var sub=hits.length>1?'<div class="hn-sub">関連：'+hits.slice(1,4).map(function(x){return esc(x.e.keys[0]);}).join("・")+'</div>':"";
+    return sayBlock(top.say,top.lens,'<div class="hn-go">'+ls.join("")+'</div>',sub);
   }
-  var MISS='うーん、その言葉はまだ地図に載っていないみたい。でも、岩戸ログの道はぜんぶ<strong>天の岩戸開き</strong>と<strong>国譲り</strong>、そして<strong>天城</strong>から始まっているよ。<div class="hn-go"><a href="iwato-biraki.html">天の岩戸開き</a><a href="kuniyuzuri.html">国譲り</a><a href="index.html#about">天城と三角形</a></div><div class="hn-sub">神さまの名前・地名・できごとでも聞いてみてね。</div>';
+  var MISS='ふむ…その言葉は、わしもまだ聞いたことがないのう。じゃが、岩戸ログの道はみな<strong>天の岩戸開き</strong>と<strong>国譲り</strong>、そして<strong>天城</strong>から始まっておる。<div class="hn-go"><a href="iwato-biraki.html">天の岩戸開き</a><a href="kuniyuzuri.html">国譲り</a><a href="index.html#about">天城と三角形</a></div><div class="hn-sub">神さまの名前・地名・できごとでも聞いてみてね。</div>';
+  var ASKLINE={about:"スダジイ、この場所のこと教えて！",gods:"ここの神さまたちは、どんな関係なの？",nearby:"この近くには、どんな伝承があるの？",hint:"謎を解くヒントがほしいな…",next:"スダジイ、次はどこへ行けばいい？"};
 
   /* ---------- うさぎの部品 ---------- */
   function rabbit(extra){ return '<span class="hn-body'+(extra||"")+'" data-state="float"><img class="hn-rabbit" src="'+IMG("normal")+'" alt="ひなた" width="420" height="420"><span class="hn-stars"></span></span>'; }
@@ -341,9 +371,9 @@ const HINATA_CHIPS = ["はじめて来ました","天城ってなに？","天の
   /* ---------- 会話 ---------- */
   function build(root,opt){
     root.innerHTML='<div class="hn-box">'+(opt.close?'<button class="hn-close" type="button" aria-label="とじる">×</button>':'')+
-      (opt.scene?'<div class="hn-scene"><img src="'+IMG("scene")+'" alt="旅をするひなた"><p><strong>ひなた</strong>だよ！ 日本神話の世界を旅する案内役。気になる神さま・地名・できごとを聞いてね。一緒に謎を解いていこう！</p></div>'
-        :'<div class="hn-top">'+rabbit()+'<div class="hn-name"><b>ひなた</b><span>天城から見る、岩戸ログの案内役</span></div></div>')+
-      '<div class="hn-log" aria-live="polite"><div class="hn-a">'+md(opt.scene?"今日はどこを探検する？ 下のボタンか、質問で聞いてね。":(P.greet||HINATA_DEFAULT.greet)[0])+'</div></div>'+
+      (opt.scene?'<div class="hn-scene"><img src="'+BASE+'assets/images/hn-duo.webp" alt="ひなたとスダジイ"><p>ぼくは<strong>ひなた</strong>。むかし、因幡の海辺で泣いていたところを、<strong>大国主様</strong>に助けてもらった白うさぎだよ。大好きな大国主様の国の記憶をたどって旅をしているんだ。わからないことは、何千年も房総を見守ってきた大スダジイの精、<strong>スダジイ</strong>が教えてくれるよ！</p></div>'
+        :'<div class="hn-top">'+rabbit()+'<img class="hn-top-sd" src="'+BASE+'assets/images/sudajii-face.webp" alt="スダジイ"><div class="hn-name"><b>ひなた と スダジイ</b><span>白うさぎと、何でも知っている大スダジイの精</span></div></div>')+
+      '<div class="hn-log" aria-live="polite"><div class="hn-a">'+md(opt.scene?"今日はどこを探検する？ 気になることを聞いてね。スダジイに聞いてみるよ！":(P.greet||HINATA_DEFAULT.greet)[0]+" 気になることがあったら、スダジイに聞いてみるね！")+'</div></div>'+
       '<div class="hn-choices">'+HINATA_CHOICES.map(function(c){return '<button type="button" data-k="'+c[0]+'">'+esc(c[1])+'</button>';}).join("")+'</div>'+
       (opt.scene?'<div class="hn-chips">'+HINATA_CHIPS.map(function(c){return '<button type="button">'+esc(c)+'</button>';}).join("")+'</div>':'')+
       '<form class="hn-form"><input type="text" placeholder="例：アマテラスは誰？ 鹿島の神は？" aria-label="ひなたに質問する"><button type="submit">聞く</button></form>'+
@@ -351,21 +381,22 @@ const HINATA_CHIPS = ["はじめて来ました","天城ってなに？","天の
     var log=root.querySelector(".hn-log"), input=root.querySelector("input"), body=root.querySelector(".hn-body");
     if(body){ bodies.push(body); body.addEventListener("click",function(){ tap(body); }); body.style.pointerEvents="auto"; }
     function push(q,html,face){
-      log.insertAdjacentHTML("beforeend",(q?'<div class="hn-q">'+esc(q)+'</div>':'')+'<div class="hn-a">'+html+'</div>');
-      log.scrollTop=log.scrollHeight;
+      log.insertAdjacentHTML("beforeend",'<div class="hn-a hn-dlg">'+html+'</div>');
+      var last=log.lastElementChild, go=function(){ last.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"}); };
+      setTimeout(go,30); last.querySelectorAll("img").forEach(function(im){ im.addEventListener("load",function(){ log.scrollTop=Math.min(log.scrollTop,log.scrollHeight); }); });
       var b=body||fabBody; if(face==="miss") setState(b,"think","think",1800); else { setState(b,"joy","excited",1400); stars(b,8); }
     }
     function think(){ var b=body||fabBody; setState(b,"think","think"); }
     function ask(q){ q=String(q||"").trim(); if(!q) return; input.value=""; think();
       var ctx={page:page,title:document.title};
       var run=window.HINATA_AI?Promise.resolve().then(function(){return window.HINATA_AI(q,ctx);}).catch(function(){return null;}):Promise.resolve(null);
-      run.then(function(ai){ setTimeout(function(){ var h=ai||kbAnswer(q); push(q,h||MISS,h?"ok":"miss"); },reduce?0:450); });
+      run.then(function(ai){ setTimeout(function(){ var h=ai||kbAnswer(q); push(q,dialog("スダジイ、「"+q+"」ってなあに？",h||MISS,!h),h?"ok":"miss"); },reduce?0:450); });
     }
     root.querySelector("form").addEventListener("submit",function(e){e.preventDefault();ask(input.value);});
     root.querySelectorAll(".hn-chips button").forEach(function(b){b.addEventListener("click",function(){ask(b.textContent);});});
     root.querySelectorAll(".hn-choices button").forEach(function(b){b.addEventListener("click",function(){
       var a=pick(b.dataset.k); think();
-      setTimeout(function(){ push(b.textContent,md(a.say)+links(a.go),"ok"); },reduce?0:350);
+      setTimeout(function(){ push(b.textContent,dialog(ASKLINE[b.dataset.k]||b.textContent,sayBlock(a.say,null,links(a.go))),"ok"); },reduce?0:350);
     });});
     var hide=root.querySelector(".hn-hide"); if(hide) hide.addEventListener("click",function(){ setHidden(true); closeSheet(); });
     return {ask:ask,input:input,body:body};

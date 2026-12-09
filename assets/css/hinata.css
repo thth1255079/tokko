@@ -111,9 +111,23 @@
 /* ---------- トップページ用（ページ内のひなた） ---------- */
 .hn-inline .hn-box{max-width:none}
 .hn-scene{display:flex;gap:14px;align-items:center;margin-bottom:6px}
-.hn-scene img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:0 0 120px;box-shadow:0 6px 18px rgba(200,150,60,.25)}
+.hn-scene img{width:150px;height:auto;border-radius:18px;flex:0 0 150px;box-shadow:0 6px 18px rgba(200,150,60,.25)}
 .hn-scene p{margin:0;font-size:.92rem;line-height:1.8;color:var(--hn-ink)}
-@media (max-width:420px){.hn-scene img{width:92px;height:92px;flex-basis:92px}}
+@media (max-width:480px){.hn-scene{flex-direction:column;align-items:stretch}.hn-scene img{width:100%;flex-basis:auto}}
+
+/* ---------- ひなた × スダジイ の会話 ---------- */
+.hn-top-sd{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px rgba(90,70,30,.25);margin-left:-18px;margin-bottom:4px}
+.hn-a.hn-dlg{background:transparent;box-shadow:none;padding:0;max-width:100%;display:flex;flex-direction:column;gap:8px}
+.hn-hq{display:flex;align-items:center;gap:6px;align-self:flex-start;background:#fff;border-radius:16px;padding:6px 12px 6px 6px;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:.88rem}
+.hn-hq img{width:34px;height:34px;object-fit:contain}
+.hn-sd{display:flex;gap:8px;align-items:flex-start}
+.hn-sd-face{width:50px;height:50px;border-radius:50%;object-fit:cover;flex:0 0 50px;border:3px solid #fff;box-shadow:0 2px 8px rgba(90,70,30,.25)}
+.hn-sd-say{background:#f4efe0;border:2px solid #e4d6ad;border-radius:4px 18px 18px 18px;padding:10px 13px;font-size:.92rem;line-height:1.85;color:#3e3423}
+.hn-sd-name{display:block;font-size:.72rem;color:#6b7a3a;letter-spacing:.1em;margin-bottom:2px}
+.hn-react{display:flex;align-items:center;gap:8px;align-self:flex-end;flex-direction:row-reverse}
+.hn-react img{width:76px;height:auto;filter:drop-shadow(0 3px 6px rgba(120,90,40,.2));animation:hnHop .7s cubic-bezier(.3,.7,.4,1) 1}
+.hn-react span{background:#fff;border-radius:16px 16px 4px 16px;padding:6px 12px;font-size:.88rem;font-weight:700;color:var(--hn-green);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.hn-scene img{object-fit:contain;background:#fffaf0}
 
 /* 隠しているとき */
 html.hn-hidden .hn-fab,html.hn-hidden .hn-bubble{display:none}
