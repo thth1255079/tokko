@@ -151,8 +151,8 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT / "tools"))
     import convert
     rd = Reader()
-    for key, narrator in convert.EPISODES:
-        ep = convert.convert(ROOT / "daihon" / f"{key}.md", narrator)
+    for key, guest in convert.EPISODES:
+        ep = convert.convert(ROOT / "daihon" / f"{key}.md", guest)
         for c in ep["chapters"]:
             for l in c["lines"]:
                 if l["k"] == "line":

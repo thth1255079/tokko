@@ -10,14 +10,14 @@ import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# 回の並びと、語り手(A)の配役。Bはいつも九尾の狐。
+# 回の並びと、聞き手(B)の配役。語り手(A)はいつもカトウさん。
 EPISODES = [
     ("bukkyo",    "gozu"),
     ("tsukuyomi", "bikuni"),
     ("sado",      "biwa"),
     ("tenki",     "gozu"),
-    ("fuin",      "gozu"),
-    ("shinno",    "biwa"),
+    ("fuin",      "kitsune"),
+    ("shinno",    "kitsune"),
     ("hoshi",     "gozu"),
     ("tsurugi",   "biwa"),
     ("ise",       "bikuni"),
@@ -26,7 +26,10 @@ EPISODES = [
     ("magata",    "gozu"),
 ]
 
-PRONOUN = {"gozu": "俺", "bikuni": "わたし", "biwa": "私", "kitsune": "わらわ"}
+# 各回の冒頭に足すカトウさんの決まり文句（台本には無い演出。add=True で印を付ける）
+OPENING = "どうも、藤原の一味、カトウです。今日も歴史の裏側をのぞいていきましょう。"
+
+PRONOUN = {"kato": "僕", "gozu": "俺", "bikuni": "わたし", "biwa": "私", "kitsune": "わらわ"}
 
 
 def emotion(text, role):
@@ -44,13 +47,13 @@ def emotion(text, role):
     return "normal"
 
 
-def convert(path, narrator):
+def convert(path, guest):
     lines = path.read_text(encoding="utf-8").splitlines()
     title = lines[0].lstrip("# ").strip()
     m = re.match(r"【(.+?)】\s*(.+)", title)
     genre, title = (m.group(1), m.group(2)) if m else ("", title)
     main, _, sub = title.partition(" — ")
-    ep = {"genre": genre, "title": main.strip(), "sub": sub.strip(), "narrator": narrator,
+    ep = {"genre": genre, "title": main.strip(), "sub": sub.strip(), "guest": guest,
           "length": "", "notes": [], "chapters": []}
     chap = None
     last = None
@@ -70,6 +73,8 @@ def convert(path, narrator):
         h = re.match(r"##\s*【([\d:]+)】\s*(.+)", s)
         if h:
             chap = {"time": h.group(1), "title": h.group(2).strip(), "lines": []}
+            if not ep["chapters"]:
+                chap["lines"].append({"k": "line", "who": "kato", "t": OPENING, "e": "joy", "add": True})
             ep["chapters"].append(chap)
             last = None
             continue
@@ -85,7 +90,7 @@ def convert(path, narrator):
             role, text = last, s  # 前の話し手の続きの行
         else:
             continue
-        who = narrator if role == "A" else "kitsune"
+        who = "kato" if role == "A" else guest
         text = text.replace("僕", PRONOUN[who])
         item = {"k": "line", "who": who, "t": text, "e": emotion(text, role)}
         if "［L1" in text:
@@ -99,8 +104,8 @@ def main():
     from yomi import Reader
     rd = Reader()
     data = []
-    for key, narrator in EPISODES:
-        ep = convert(ROOT / "daihon" / f"{key}.md", narrator)
+    for key, guest in EPISODES:
+        ep = convert(ROOT / "daihon" / f"{key}.md", guest)
         ep["id"] = key
         for c in ep["chapters"]:
             for l in c["lines"]:
@@ -109,7 +114,7 @@ def main():
                     if y != l["t"]:
                         l["y"] = y   # 読み上げ用（固有名詞をカタカナに）
         n = sum(1 for c in ep["chapters"] for l in c["lines"] if l["k"] == "line")
-        print(f"{key:10s} {narrator:7s} 章{len(ep['chapters']):2d} 台詞{n:4d}  {ep['title']}")
+        print(f"{key:10s} {guest:7s} 章{len(ep['chapters']):2d} 台詞{n:4d}  {ep['title']}")
         data.append(ep)
     js = "window.URA_EPISODES = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (ROOT / "episodes.js").write_text(js, encoding="utf-8")

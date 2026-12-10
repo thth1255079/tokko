@@ -18,6 +18,7 @@
 | 日本書紀 | ニホンショキ | 30 | ane bukkyo fuin hoshi ise tenki tsukuyomi tsurugi |
 | 香取 | カトリ | 30 | ane fuin hoshi magata tsurugi |
 | 道真 | ミチザネ | 29 | inoue ise shinno tsurugi |
+| 藤原 | フジワラ | 28 | ane bukkyo fuin hoshi inoue ise magata sado shinno tenki tsukuyomi tsurugi |
 | 対馬 | ツシマ | 20 | hoshi ise sado shinno tsukuyomi |
 | 壱岐 | イキ | 20 | hoshi ise sado shinno tsukuyomi |
 | 井上内親王 | イノエナイシンノウ | 20 | ane inoue ise |
@@ -26,7 +27,6 @@
 | 八幡 | ハチマン | 18 | fuin shinno tsurugi |
 | 光圀 | ミツクニ | 18 | hoshi |
 | 江戸 | エド | 17 | ane fuin hoshi ise shinno |
-| 藤原 | フジワラ | 16 | inoue sado shinno tsukuyomi tsurugi |
 | 経津主 | フツヌシ | 15 | hoshi tsurugi |
 | 日本 | ニホン | 14 | bukkyo fuin hoshi ise tenki tsukuyomi |
 | 中臣 | ナカトミ | 12 | bukkyo sado tsukuyomi tsurugi |
