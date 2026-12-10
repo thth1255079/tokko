@@ -168,7 +168,7 @@ select.ib{max-width:9em}
 {
 const EP = window.URA_EPISODES || [];
 const CH = {
-  kato:   {name:"カトウ", e:{normal:"explain",explain:"explain",think:"think",surprise:"surprise",smile:"excited",joy:"excited"}, pitch:1.0, rate:1.05, role:"現代の語り部。自称・藤原の一味"},
+  kato:   {name:"カトウ", e:{normal:"normal",explain:"explain",think:"think",surprise:"surprise",smile:"laugh",joy:"excited",laugh:"laugh",doubt:"doubt",map:"map",research:"research",listen:"listen"}, pitch:1.0, rate:1.05, role:"現代の語り部。自称・藤原の一味"},
   gozu:   {name:"牛頭天王", e:{normal:"normal",explain:"smile",think:"think",surprise:"joy",smile:"smile",joy:"joy"}, pitch:.6, rate:1.0, role:"消された神"},
   bikuni: {name:"八百比丘尼", e:{normal:"smile",explain:"think",think:"think",surprise:"surprise",smile:"smile",joy:"joy"}, pitch:1.25, rate:1.0, role:"海と土地の記憶"},
   biwa:   {name:"琵琶法師", e:{normal:"normal",explain:"explain",think:"think",surprise:"surprise",smile:"normal",joy:"explain"}, pitch:.9, rate:.95, role:"敗者の物語"},
@@ -239,6 +239,7 @@ function show(){
   const left = s.who === "kato", side = left ? $("L") : $("R"), other = left ? $("R") : $("L");
   side.firstChild.src = img(s.who, s.e);
   side.classList.add("act", "talk"); other.classList.remove("act");
+  if(!left) $("L").firstChild.src = img("kato", "listen");
   const nm = $("name"); nm.textContent = CH[s.who].name; nm.className = "name" + (left ? "" : " k");
   const full = (s.l1 ? '<span class="l1">L1 確定前</span>' : "") + fmt(s.t);
   // 一文字ずつ表示（タグは崩さない）

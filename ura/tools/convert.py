@@ -44,8 +44,27 @@ SECOND = {
 PRONOUN = {"kato": "僕", "gozu": "俺", "bikuni": "わたし", "biwa": "私", "kitsune": "わらわ"}
 
 
+def kato_emotion(t):
+    """カトウさんだけが持つ表情（地図・疑う・調べる・笑う）。当てはまらなければ None。"""
+    if re.search(r"[!！][?？]|^(えっ|うわ)", t):
+        return None
+    if re.search(r"地図|方位|方角|線の上|線に乗|座標|位置関係|［L1", t):
+        return "map"
+    if re.search(r"断定|言い切れ|言えません|言いません|星なし|確かめ|確定できない|盛らない|書いてない|書いてありません|書かれてない", t):
+        return "doubt"
+    if re.search(r"原文|史料|記録|調べ|記事|写本", t):
+        return "research"
+    if re.search(r"(そこです|そこなんです|いいですね|うまいこと|でしょう[。．]?$)", t):
+        return "laugh"
+    return None
+
+
 def emotion(text, role):
     t = text.replace("**", "")
+    if role == "A":
+        e = kato_emotion(t)
+        if e:
+            return e
     if re.search(r"[!！][?？]|^(えっ|え、|え!|うわ|出た|待って)", t) or t.endswith(("!", "！")):
         return "surprise"
     if t.startswith("……") or t == "……。":
@@ -53,7 +72,7 @@ def emotion(text, role):
     if re.search(r"(そこです|そこなんです|盛らない|いいですね|うまいこと|名言)", t):
         return "smile"
     if t.endswith(("?", "？")):
-        return "think" if role == "B" else "explain"
+        return "think" if role == "B" else "doubt"
     if "**" in text:
         return "explain"
     return "normal"
