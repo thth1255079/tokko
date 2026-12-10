@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封印された記憶（試作）</title>
+<meta name="claude:search" content="古代史ミステリーの台本を、九尾の狐・八百比丘尼・琵琶法師・牛頭天王の4人の語り部が対話で読み上げる再生ページの試作。夜の書斎を背景に立ち絵と吹き出しで1行ずつ進み、読み上げ音声と自動送りもできる。ビジュアルノベル風の歴史語り。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 深夜、語り部たちの秘密の会話を襖ごしに聞く
+   IDEA: 古い屋敷の書斎で読む絵巻と、行灯の下の吹き出し
+   PICTURE: 椿の書斎の夜景いっぱいに、語り部と九尾が向き合う
+   COLOUR and TYPE: 墨黒・深紫・古金。見出しはしっぽり明朝、台詞は禅角ゴシック
+   LAYOUT: 入口＝藤原宮の門と演目の目録／再生＝全画面の舞台と下の台詞枠 */
+:root{color-scheme:dark;--sumi:#0f0b14;--murasaki:#2a1838;--kin:#d9b46a;--kin2:#f3dca2;--washi:#f4ecdc;--ink:#efe6d6;--dim:#a99bb3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sumi);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho",serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--kin2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{min-height:100%;position:relative}
+.gate-hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:url(ura/img/bg-gate.webp) center/cover}
+.gate-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,20,.15) 30%,rgba(15,11,20,.96))}
+.gate-txt{position:relative;z-index:1;padding:0 max(5vw,18px) 28px;max-width:760px}
+.gate-txt small{color:var(--kin);letter-spacing:.2em;font-size:14px}
+.gate-txt h1{font-size:clamp(36px,8vw,58px);color:var(--washi);text-shadow:0 2px 18px #000}
+.gate-txt p{margin:.6em 0 0;color:#e2d6c6;max-width:34em}
+.cast{display:flex;gap:10px;padding:18px max(5vw,18px) 4px;overflow-x:auto}
+.cast figure{margin:0;flex:none;width:96px;text-align:center;font-size:13px;color:var(--dim)}
+.cast img{height:110px;width:96px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 8px #000)}
+.cast b{display:block;color:var(--kin2);font-weight:700;font-size:14px}
+.list{padding:18px max(5vw,18px) 40px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));max-width:1240px}
+.list h2{grid-column:1/-1;font-size:24px;color:var(--kin2);margin-top:10px}
+.ep{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;text-align:left;background:linear-gradient(135deg,#231530,#160f1c);border:1px solid #3d2a4c;border-radius:12px;padding:12px;min-height:88px}
+.ep:hover{border-color:var(--kin)}
+.ep img{width:62px;height:72px;object-fit:contain;object-position:bottom}
+.ep h3{font-size:17px;color:var(--washi)}
+.ep span{display:block;font-size:13px;color:var(--dim);line-height:1.45;margin-top:3px}
+.ep em{font-style:normal;color:var(--kin)}
+.foot{padding:0 max(5vw,18px) 40px;color:var(--dim);font-size:13px;max-width:760px}
+.home{position:absolute;top:12px;left:max(5vw,18px);z-index:2;color:var(--kin2);font-size:14px;text-decoration:none;background:rgba(15,11,20,.6);padding:8px 14px;border-radius:999px;border:1px solid rgba(217,180,106,.5)}
+</style>
+<section id="gate">
+  <div class="gate-hero">
+    <a class="home" href="index.html">← 岩戸ログへ戻る</a>
+    <div class="gate-txt">
+      <small>裏岩戸（仮）</small>
+      <h1>封印された記憶</h1>
+      <p>藤原宮の門の奥。歴史の裏を見てきた者たちが、今宵も書かれなかったことを語りあう。</p>
+    </div>
+  </div>
+  <div class="cast" id="cast"></div>
+  <div class="list" id="list"><h2>今宵の演目</h2></div>
+  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と一人称と表情だけを付けています。語り部はすべて伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。方位の計算は十湖によるものです。</p>
+</section>
+
+<style>
+#play{position:fixed;inset:0;display:none;background:#000 url(ura/img/bg-room.webp) center/cover;overflow:hidden}
+#play.on{display:block}
+#play::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(10,6,14,.55)),linear-gradient(180deg,rgba(10,6,14,.25),rgba(10,6,14,.1) 40%,rgba(10,6,14,.7))}
+.top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px max(3vw,10px);z-index:7;background:linear-gradient(rgba(10,6,14,.85),transparent)}
+.top .t{flex:1;font-size:13px;color:var(--kin2);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{min-width:44px;height:44px;border-radius:22px;border:1px solid rgba(217,180,106,.5);background:rgba(20,12,26,.75);padding:0 12px;font-size:14px}
+.ib[aria-pressed=true]{background:var(--kin);color:#1a1020;border-color:var(--kin)}
+select.ib{max-width:9em}
+.chara{position:absolute;bottom:clamp(150px,30vh,230px);height:min(46vh,430px);transition:filter .3s,transform .3s,opacity .3s;filter:brightness(.5) saturate(.7);transform:scale(.92);transform-origin:bottom center;z-index:2}
+.chara img{height:100%;width:auto;max-width:56vw;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7))}
+#L{left:max(2vw,4px)} #R{right:max(2vw,4px)}
+.chara.act{filter:none;transform:scale(1);z-index:3}
+.chara.talk img{animation:bob .42s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-5px)}}
+.box{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(860px,94vw);min-height:clamp(130px,24vh,190px);background:linear-gradient(180deg,rgba(32,20,40,.92),rgba(18,11,24,.95));border:1px solid rgba(217,180,106,.55);border-radius:14px;padding:22px 18px 46px;z-index:4;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.name{position:absolute;top:-16px;left:16px;background:var(--kin);color:#1c1222;font-family:"Shippori Mincho",serif;font-weight:800;padding:3px 14px;border-radius:6px;font-size:15px}
+.name.k{left:auto;right:16px;background:#e9e1d4}
+#txt{font-size:17px;line-height:1.85;color:var(--washi)}
+#txt strong{color:var(--kin2);font-weight:700}
+.l1{display:inline-block;font-size:12px;background:#3a5a7a;color:#fff;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+.ctl{position:absolute;bottom:8px;right:10px;left:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
+.ctl .nv{display:flex;gap:6px}
+.ctl .nv .ib{height:34px;min-width:44px;font-size:13px}
+.card{position:absolute;inset:0;z-index:6;display:none;place-items:center;text-align:center;background:rgba(10,6,14,.82);padding:24px;cursor:pointer}
+.card.on{display:grid;animation:fade .5s}
+@keyframes fade{from{opacity:0}}
+.card small{color:var(--kin);letter-spacing:.15em}
+.card h2{font-size:clamp(28px,6vw,48px);color:var(--washi);margin:.3em 0}
+.card p{color:var(--dim);margin:0;max-width:30em}
+.card .go{margin-top:18px;font-size:13px;color:var(--kin2)}
+@media(max-width:600px){.chara{height:33vh;bottom:calc(clamp(150px,30vh,230px) - 10px)}#txt{font-size:16px}.top .t{font-size:12px}}
+</style>
+<section id="play" aria-label="再生">
+  <div class="top">
+    <button class="ib" id="back" aria-label="目録へ戻る">目録</button>
+    <div class="t" id="eptitle"></div>
+    <select class="ib" id="chap" aria-label="章を選ぶ"></select>
+    <button class="ib" id="voice" aria-pressed="false" title="読み上げ">声</button>
+    <button class="ib" id="auto" aria-pressed="false" title="自動で進む">自動</button>
+  </div>
+  <div class="chara" id="L"><img alt=""></div>
+  <div class="chara" id="R"><img alt=""></div>
+  <div class="box" id="box" role="button" tabindex="0" aria-label="次の台詞へ">
+    <div class="name" id="name"></div>
+    <div id="txt" aria-live="polite"></div>
+    <div class="ctl"><span id="pos"></span><span class="nv"><button class="ib" id="prev" aria-label="前へ">◀</button><button class="ib" id="next" aria-label="次へ">▶</button></span></div>
+  </div>
+  <div class="card" id="card"></div>
+</section>
+
+<script src="ura/episodes.js"></script>
+<script>
+{
+const EP = window.URA_EPISODES || [];
+const CH = {
+  gozu:   {name:"牛頭天王", e:{normal:"normal",explain:"smile",think:"think",surprise:"joy",smile:"smile",joy:"joy"}, pitch:.6, rate:1.0, role:"消された神"},
+  bikuni: {name:"八百比丘尼", e:{normal:"smile",explain:"think",think:"think",surprise:"surprise",smile:"smile",joy:"joy"}, pitch:1.25, rate:1.0, role:"海と土地の記憶"},
+  biwa:   {name:"琵琶法師", e:{normal:"normal",explain:"explain",think:"think",surprise:"surprise",smile:"normal",joy:"explain"}, pitch:.9, rate:.95, role:"敗者の物語"},
+  kitsune:{name:"九尾の狐", e:{normal:"normal",explain:"explain",think:"think",surprise:"surprise",smile:"smile",joy:"joy"}, pitch:1.5, rate:1.08, role:"権力の裏を問う"}
+};
+const img = (who, e) => `ura/img/${who}-${CH[who].e[e] || CH[who].e.normal}.webp`;
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+const plain = s => s.replace(/\*\*/g, "").replace(/［L1[^］]*］/g, "ここは方位計算の数値が入ります。");
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+// 目録
+$("cast").innerHTML = ["gozu","bikuni","biwa","kitsune"].map(k =>
+  `<figure><img src="${img(k,"joy")}" alt="${CH[k].name}"><b>${CH[k].name}</b>${CH[k].role}</figure>`).join("");
+$("list").insertAdjacentHTML("beforeend", EP.map(ep =>
+  `<button class="ep" data-id="${esc(ep.id)}"><img src="${img(ep.narrator,"normal")}" alt=""><div><h3>${esc(ep.title)}</h3><span>${esc(ep.sub)}</span><span><em>語り：${CH[ep.narrator].name}</em>　聞き手：九尾の狐　${esc(ep.length)}</span></div></button>`).join(""));
+
+let ep = null, steps = [], i = 0, typing = null, timer = null, auto = false, voice = false;
+
+function build(e){
+  const s = [];
+  e.chapters.forEach((c, ci) => {
+    s.push({k:"chap", ci, c});
+    c.lines.forEach(l => s.push({...l, ci}));
+  });
+  return s;
+}
+function open(id, resume = true){
+  ep = EP.find(x => x.id === id); if(!ep) return;
+  steps = build(ep);
+  i = resume ? Math.min(+store.get("ura-pos-" + id) || 0, steps.length - 1) : 0;
+  $("eptitle").textContent = ep.title + (ep.sub ? " — " + ep.sub : "");
+  $("chap").innerHTML = ep.chapters.map((c, ci) => `<option value="${ci}">${esc(c.title)}</option>`).join("");
+  $("L").firstChild.src = img(ep.narrator, "normal");
+  $("R").firstChild.src = img("kitsune", "normal");
+  $("gate").hidden = true; $("play").classList.add("on");
+  if(location.hash !== "#ep-" + id) history.replaceState(null, "", "#ep-" + id);
+  show();
+}
+function close(){
+  stop(); $("play").classList.remove("on"); $("gate").hidden = false;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+function stop(){
+  clearTimeout(timer); clearInterval(typing); typing = null;
+  try{ speechSynthesis.cancel() }catch(e){}
+  document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk"));
+}
+function show(){
+  stop();
+  const s = steps[i]; if(!s) return;
+  store.set("ura-pos-" + ep.id, i);
+  $("chap").value = s.ci;
+  $("pos").textContent = `${i + 1} / ${steps.length}`;
+  const card = $("card");
+  if(s.k === "chap" || s.k === "title" || s.k === "end"){
+    let h;
+    if(s.k === "chap") h = `<small>${esc(s.c.time)}</small><h2>${esc(s.c.title)}</h2>`;
+    else if(s.k === "title") h = `<small>${esc(ep.genre)}</small><h2>${esc(ep.title)}</h2><p>${esc(ep.sub)}</p>`;
+    else h = `<h2>おしまい</h2><p>今宵の語りはここまで。</p>`;
+    card.innerHTML = `<div>${h}<div class="go">${i < steps.length - 1 ? "タップで進む" : "目録へ戻るには左上のボタン"}</div></div>`;
+    card.classList.add("on");
+    if(auto && i < steps.length - 1) timer = setTimeout(next, 2200);
+    return;
+  }
+  card.classList.remove("on");
+  const left = s.who !== "kitsune", side = left ? $("L") : $("R"), other = left ? $("R") : $("L");
+  side.firstChild.src = img(s.who, s.e);
+  side.classList.add("act", "talk"); other.classList.remove("act");
+  const nm = $("name"); nm.textContent = CH[s.who].name; nm.className = "name" + (left ? "" : " k");
+  const full = (s.l1 ? '<span class="l1">L1 確定前</span>' : "") + fmt(s.t);
+  // 一文字ずつ表示（タグは崩さない）
+  const parts = full.split(/(<[^>]+>)/); let out = "", pi = 0, ci = 0;
+  $("txt").innerHTML = "";
+  typing = setInterval(() => {
+    if(pi >= parts.length){ clearInterval(typing); typing = null; if(!voice) done(s); return; }
+    const p = parts[pi];
+    if(p.startsWith("<")){ out += p; pi++; ci = 0; }
+    else { out += p[ci] || ""; ci++; if(ci >= p.length){ pi++; ci = 0; } }
+    $("txt").innerHTML = out;
+  }, 28);
+  $("txt").dataset.full = full;
+  if(voice) speak(s);
+}
+function finishType(){
+  if(!typing) return false;
+  clearInterval(typing); typing = null; $("txt").innerHTML = $("txt").dataset.full;
+  if(!voice) done(steps[i]);
+  return true;
+}
+function done(s){
+  document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk"));
+  if(auto) timer = setTimeout(next, 700 + plain(s.t).length * 70);
+}
+function speak(s){
+  try{
+    const u = new SpeechSynthesisUtterance(plain(s.t));
+    u.lang = "ja-JP"; u.pitch = CH[s.who].pitch; u.rate = CH[s.who].rate;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ja")); if(v) u.voice = v;
+    u.onend = () => { if(steps[i] === s){ document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk")); if(auto) timer = setTimeout(next, 350); } };
+    speechSynthesis.speak(u);
+  }catch(e){ done(s) }
+}
+function next(){ if(finishType()) return; if(i < steps.length - 1){ i++; show(); } }
+function prev(){ if(i > 0){ i--; show(); } }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".ep"); if(b) open(b.dataset.id);
+});
+$("box").addEventListener("click", e => { if(!e.target.closest("button")) next(); });
+$("box").addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); next(); } });
+$("card").addEventListener("click", next);
+$("next").addEventListener("click", next);
+$("prev").addEventListener("click", prev);
+$("back").addEventListener("click", close);
+$("chap").addEventListener("change", e => { i = steps.findIndex(s => s.k === "chap" && s.ci === +e.target.value); show(); });
+$("auto").addEventListener("click", e => { auto = !auto; e.currentTarget.setAttribute("aria-pressed", auto); if(auto && !typing) next(); });
+$("voice").addEventListener("click", e => {
+  voice = !voice; e.currentTarget.setAttribute("aria-pressed", voice);
+  if(!("speechSynthesis" in window)){ voice = false; e.currentTarget.textContent = "声×"; return; }
+  show();
+});
+document.addEventListener("keydown", e => {
+  if(!$("play").classList.contains("on") || e.target.tagName === "SELECT") return;
+  if(e.key === "ArrowRight") next(); else if(e.key === "ArrowLeft") prev(); else if(e.key === "Escape") close();
+});
+function route(){ const m = location.hash.match(/^#ep-([a-z]+)$/); if(m) open(m[1]); }
+window.addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>
