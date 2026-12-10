@@ -1,0 +1,72 @@
+# 裏岩戸：VOICEVOX（無料）で台詞の音声（MP3）を作ってリポジトリに保存する
+# スマホから：GitHub の Actions → 「裏岩戸の声を作る（VOICEVOX）」→ Run workflow
+# 配役は ura/voice/voicevox.yaml。キーや料金は要らない。
+name: 裏岩戸の声を作る（VOICEVOX）
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sample＝声の聞き比べ／lines＝台詞の音声"
+        required: true
+        default: sample
+        type: choice
+        options: [sample, lines]
+      episode:
+        description: "回のID（bukkyo＝第1話。all で全回）"
+        required: true
+        default: bukkyo
+      speaker:
+        description: "話者（kato / kitsune / bikuni / biwa / gozu / all）"
+        required: true
+        default: all
+      limit:
+        description: "作る台詞の数の上限（0＝全部）"
+        required: true
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ura-voice
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports:
+          - 50021:50021
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 準備
+        run: |
+          pip install pyyaml
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
+      - name: 音声を作る
+        env:
+          MODE: ${{ inputs.mode }}
+          EPISODE: ${{ inputs.episode }}
+          SPEAKER: ${{ inputs.speaker }}
+          LIMIT: ${{ inputs.limit }}
+        run: python3 ura/tools/tts_voicevox.py --mode "$MODE" --episode "$EPISODE" --speaker "$SPEAKER" --limit "$LIMIT"
+      - name: 保存する
+        env:
+          MODE: ${{ inputs.mode }}
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add ura/voice
+          if git diff --cached --quiet; then echo "新しい音声はありません"; exit 0; fi
+          git commit -m "裏岩戸：VOICEVOX の声（$MODE $EPISODE）"
+          git pull --rebase -q origin main
+          git push

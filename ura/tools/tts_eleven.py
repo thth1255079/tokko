@@ -109,7 +109,7 @@ def main():
                 made += 1
                 print(f"  作成 {rel}  {text[:24]}…")
             # 台詞の頭の文字も記録して、台本が変わったら古い音声を使わないようにする
-            epm[str(i)] = {"f": rel, "h": l["t"][:16]}
+            epm[str(i)] = {"f": rel, "h": l["t"][:16], "c": "AI音声（ElevenLabs）"}
     if not a.dry_run:
         save_manifest(man)
     print(f"対象の文字数 {chars} 字／今回作った MP3 {made} 本")

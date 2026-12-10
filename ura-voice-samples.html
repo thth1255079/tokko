@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>裏岩戸 声の聞き比べ</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f0b14;color:#efe6d6;font:16px/1.6 system-ui,sans-serif;padding:20px max(4vw,14px) 40px}
+h1{font-size:24px;margin:0 0 6px}
+p{color:#a99bb3;margin:0 0 18px;font-size:14px}
+h2{font-size:18px;color:#f3dca2;margin:24px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:#1c1226;border:1px solid #3d2a4c;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.row b{color:#efe6d6}.row span{color:#a99bb3;font-size:13px}
+audio{width:100%}
+a{color:#f3dca2}
+</style>
+</head>
+<body>
+<h1>裏岩戸 声の聞き比べ</h1>
+<p>VOICEVOX で作った候補の声です。気に入った声を、キャラごとに教えてください。使うときは「VOICEVOX:声の名前」のクレジットを表示します。<a href="ura-iwato.html">← 裏岩戸へ</a></p>
+<div id="list"><p>まだ候補がありません。GitHub の Actions で「裏岩戸の声を作る（VOICEVOX）」を sample で実行すると、ここに並びます。</p></div>
+<script src="ura/voice/samples.js" onerror="window.URA_SAMPLES=[]"></script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rows = window.URA_SAMPLES || [];
+if(rows.length){
+  const by = {};
+  rows.forEach(r => (by[r.name] = by[r.name] || []).push(r));
+  document.getElementById("list").innerHTML = Object.entries(by).map(([n, rs]) =>
+    `<h2>${esc(n)}</h2>` + rs.map(r => `<div class="row"><div><b>${esc(r.speaker)}</b> <span>（${esc(r.style)}）VOICEVOX:${esc(r.speaker)}</span></div><audio controls preload="none" src="ura/voice/${esc(r.f)}"></audio></div>`).join("")).join("");
+}
+}
+</script>
+</body>
+</html>

@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </section>
   <div class="cast" id="cast"></div>
   <div class="list" id="list"><h2>今宵の演目</h2></div>
-  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と表情だけを付けています。カトウさんは創作の人物で、「藤原の一味」は本人の自称です。聞き手たちも伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。各回の冒頭のあいさつ（二言目の熊楠派の口癖を含む）は、台本に無い演出として足しています。方位の計算は十湖によるものです。「声：AI」で流れる声は、ElevenLabsで作ったAIの合成音声です（まだ用意できた台詞だけ。ない所は端末の声で読みます）。「声：端末」は、お使いの端末の読み上げ機能です。　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
+  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と表情だけを付けています。カトウさんは創作の人物で、「藤原の一味」は本人の自称です。聞き手たちも伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。各回の冒頭のあいさつ（二言目の熊楠派の口癖を含む）は、台本に無い演出として足しています。方位の計算は十湖によるものです。「声：合成」で流れる声は、VOICEVOX または ElevenLabs で作った合成音声です。台詞の下に、使った声のクレジット（例：VOICEVOX:青山龍星）を表示します。音声がまだない台詞は端末の声で読みます。「声：端末」は、お使いの端末の読み上げ機能です。<a class="replay" href="ura-voice-samples.html">声の聞き比べ</a>　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
 </section>
 
 <style>
@@ -151,7 +151,7 @@ select.ib{max-width:9em}
     <button class="ib" id="back" aria-label="目録へ戻る">目録</button>
     <div class="t" id="eptitle"></div>
     <select class="ib" id="chap" aria-label="章を選ぶ"></select>
-    <button class="ib" id="voice" aria-pressed="false" title="声：切 → AI → 端末">声：切</button>
+    <button class="ib" id="voice" aria-pressed="false" title="声：切 → 合成 → 端末">声：切</button>
     <button class="ib" id="auto" aria-pressed="false" title="自動で進む">自動</button>
   </div>
   <div class="chara" id="L"><img alt=""></div>
@@ -190,7 +190,7 @@ $("list").insertAdjacentHTML("beforeend", EP.map(ep =>
   `<button class="ep" data-id="${esc(ep.id)}"><img src="${img(ep.guest,"normal")}" alt=""><div><h3>${esc(ep.title)}</h3><span>${esc(ep.sub)}</span><span>語り：カトウ　<em>聞き手：${CH[ep.guest].name}</em>　${esc(ep.length)}</span></div></button>`).join(""));
 
 let ep = null, steps = [], i = 0, typing = null, timer = null, auto = false, voice = false, vmode = 0, audio = null;
-const VMODES = ["声：切", "声：AI", "声：端末"];
+const VMODES = ["声：切", "声：合成", "声：端末"];
 
 function build(e){
   const s = []; let li = 0;
@@ -272,12 +272,12 @@ function done(s){
 }
 function aiFile(s){
   const m = (window.URA_VOICE || {})[ep.id] || {}, v = m[s.li];
-  return v && v.h === s.t.slice(0, 16) ? "ura/voice/" + v.f : null;
+  return v && v.h === s.t.slice(0, 16) ? v : null;
 }
 function speak(s){
-  const f = vmode === 1 && aiFile(s);
-  if(f){
-    audio = new Audio(f); $("aiv").hidden = false;
+  const v = vmode === 1 && aiFile(s);
+  if(v){
+    audio = new Audio("ura/voice/" + v.f); $("aiv").textContent = v.c || "AI音声（ElevenLabs）"; $("aiv").hidden = false;
     const end = () => { if(steps[i] === s){ document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk")); if(auto) timer = setTimeout(next, 350); } };
     audio.onended = end;
     audio.onerror = () => { audio = null; $("aiv").hidden = true; deviceSpeak(s); };

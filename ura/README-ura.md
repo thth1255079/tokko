@@ -41,3 +41,11 @@ python3 ura/tools/convert.py      # episodes.js と facts/yomi_check.md を作�
 5. 読み上げる文は読み辞書を通した「読み上げ用」の文。台詞を直すと、その台詞だけ古い音声は使われなくなる
 
 ページの「声」ボタンは「切 → AI → 端末」の順に切り替わる。AIの声が無い台詞は端末の声で読む（比べられるように端末の声も残してある）。
+
+## VOICEVOX の声（無料）
+
+- GitHub の Actions →「裏岩戸の声を作る（VOICEVOX）」→ Run workflow
+  - mode=sample：候補の声を作る。`ura-voice-samples.html` で聞き比べる
+  - mode=lines：台詞の音声を作る（回・話者・上限を指定。all で全部）
+- 配役は `ura/voice/voicevox.yaml`。声の名前・スタイル・速さ・高さを変えたら、その声の台詞は作り直しになる
+- ページでは台詞の下に「VOICEVOX:声の名前」のクレジットが出る。声ごとの利用規約は公式サイトで確かめる

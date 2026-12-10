@@ -1,0 +1,52 @@
+# VOICEVOX の配役（声の名前とスタイルは VOICEVOX の表示どおりに書く）
+# 動画やサイトでは「VOICEVOX:声の名前」のクレジット表記が必要。
+# 声ごとに利用規約があるので、使う声の規約は公式サイトで確かめること。
+#
+# speed: 話す速さ(1.0が標準) / pitch: 声の高さ(0が標準。-0.05で少し低く)
+# intonation: 抑揚の強さ(1.0が標準) / pause: 台詞の前後の間(秒)
+
+cast:
+  kato:    {speaker: 青山龍星,   style: ノーマル, speed: 1.12, pitch: 0.0,  intonation: 1.15}
+  kitsune: {speaker: 四国めたん, style: ツンツン, speed: 1.08, pitch: 0.0,  intonation: 1.2}
+  bikuni:  {speaker: 冥鳴ひまり, style: ノーマル, speed: 1.0,  pitch: 0.0,  intonation: 1.0}
+  biwa:    {speaker: 雀松朱司,   style: ノーマル, speed: 0.98, pitch: 0.0,  intonation: 1.0}
+  gozu:    {speaker: 麒ヶ島宗麟, style: ノーマル, speed: 1.0,  pitch: 0.0,  intonation: 1.1}
+
+# 声の聞き比べ（mode=sample で、各候補に同じ文を読ませる）
+samples:
+  kato:
+    text: "どうも、フジワラの一味、カトウです。今日も歴史の裏側をのぞいていきましょう。ちょっと地図を見てください。この神社と、この神社。位置関係が妙に気になるんですよね。"
+    candidates:
+      - {speaker: 青山龍星,   style: ノーマル}
+      - {speaker: 玄野武宏,   style: ノーマル}
+      - {speaker: 剣崎雌雄,   style: ノーマル}
+      - {speaker: 雀松朱司,   style: ノーマル}
+      - {speaker: 麒ヶ島宗麟, style: ノーマル}
+      - {speaker: 白上虎太郎, style: ふつう}
+  kitsune:
+    text: "それ、星付き？ 歴史を書いた者が、すべてを正直に書いたと思うかい。"
+    candidates:
+      - {speaker: 四国めたん, style: ツンツン}
+      - {speaker: 四国めたん, style: ノーマル}
+      - {speaker: 春日部つむぎ, style: ノーマル}
+      - {speaker: 九州そら,   style: ノーマル}
+  bikuni:
+    text: "書物から消えても、土地の人々は忘れていませんよ。"
+    candidates:
+      - {speaker: 冥鳴ひまり, style: ノーマル}
+      - {speaker: 小夜/SAYO, style: ノーマル}
+      - {speaker: No.7,      style: 読み聞かせ}
+      - {speaker: 九州そら,   style: ささやき}
+  biwa:
+    text: "勝った者には歴史があり、敗れた者には物語が残る。"
+    candidates:
+      - {speaker: 雀松朱司,   style: ノーマル}
+      - {speaker: ちび式じい, style: ノーマル}
+      - {speaker: 白上虎太郎, style: ふつう}
+      - {speaker: 玄野武宏,   style: ノーマル}
+  gozu:
+    text: "え、それ祇園の話？ 俺の出番じゃないか。ちょっと語らせてくれ。"
+    candidates:
+      - {speaker: 麒ヶ島宗麟, style: ノーマル}
+      - {speaker: 青山龍星,   style: ノーマル}
+      - {speaker: 剣崎雌雄,   style: ノーマル}
