@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大国主をめぐる人々 ― 相関図｜岩戸ログ</title>
+<meta name="description" content="大国主を中心に、妻たち、子どもたち、命を狙った兄たち、助けた白うさぎ、国を譲れと迫った高天原の神々までを一枚の相関図に。古事記を中心に、出典つき。">
+<link rel="stylesheet" href="iwato-style.css">
+<style>
+.sk-wrap{background:linear-gradient(180deg,#fff8ee,#fdeede);border-radius:22px;padding:14px;box-shadow:0 6px 24px rgba(90,40,30,.12);overflow-x:auto}
+.sk-svg{display:block;width:100%;min-width:720px;height:auto}
+.sk-node{cursor:pointer;outline:none}
+.sk-node:focus-visible circle.ring{stroke-width:8;stroke-dasharray:6 4}
+.sk-node circle.ring{transition:stroke-width .15s}
+.sk-node:hover circle.ring,.sk-node.on circle.ring{stroke-width:7}
+.sk-node .nm{font-weight:900;font-size:17px;fill:#2a1a10;text-anchor:middle;paint-order:stroke;stroke:#fff8ee;stroke-width:5px}
+.sk-node .rl{font-size:12px;fill:#7a5a40;text-anchor:middle;paint-order:stroke;stroke:#fff8ee;stroke-width:4px}
+.sk-node .ini{font-size:30px;font-weight:900;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.sk-edge{fill:none;stroke-width:3}
+.sk-lb rect{fill:#fff;rx:10}
+.sk-lb text{font-size:13px;font-weight:900;text-anchor:middle;dominant-baseline:central}
+.sk-dim .sk-node:not(.lit){opacity:.25}
+.sk-dim .sk-edge:not(.lit),.sk-dim .sk-lb:not(.lit){opacity:.12}
+.sk-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.8rem .2rem 0;font-size:.85rem}
+.sk-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.sk-legend i{display:inline-block;width:26px;height:4px;border-radius:2px}
+.sk-legend b{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid}
+.sk-panel{margin-top:1rem;background:#fff;border-radius:18px;padding:1rem 1.2rem;box-shadow:0 3px 12px rgba(90,40,30,.1);min-height:120px;line-height:1.85}
+.sk-panel h3{margin:0 0 .2rem;font-size:1.25rem}
+.sk-panel .yomi{font-size:.85rem;color:#8a6a50;margin-left:.4rem}
+.sk-panel .tag{display:inline-block;font-size:.75rem;font-weight:900;border-radius:999px;padding:0 .6rem;color:#fff;margin-right:.3rem}
+.sk-panel ul{margin:.4rem 0 0;padding-left:1.2rem}
+.sk-panel .src{font-size:.8rem;color:#7a6a5a;margin-top:.5rem}
+.sk-hint{font-size:.85rem;color:#8a6a50;margin:.4rem .2rem 0}
+.note-l3{background:#fff3e6;border:2px dashed #e0a060;border-radius:14px;padding:.9rem 1.1rem;font-size:.9rem;line-height:1.85}
+@media (prefers-reduced-motion:reduce){.sk-node circle.ring{transition:none}}
+</style>
+</head>
+<body>
+<header id="site-head"></header>
+
+<div class="page-hero shelf" style="--hero-img:url('img/kuniyuzuri-hero-okuninushi.webp');--c:#7a3a2a">
+  <div class="hero-inner">
+    <p class="crumb"><a href="./">岩戸ログ</a> › <a href="kuniyuzuri.html">国譲り神話とは何か</a></p>
+    <h1>大国主をめぐる人々</h1>
+    <p class="en">The Okuninushi Family Chart</p>
+    <p class="hero-lead">兄たちに二度殺され、義父に試され、たくさんの姫と結ばれ、最後に国を譲った神。大国主のまわりの人間関係を、ドラマの相関図のように一枚にしました。</p>
+    <div class="chips"><span>大国主</span><span>須勢理毘売</span><span>八上比売</span><span>事代主</span><span>建御名方</span></div>
+  </div>
+</div>
+
+<main>
+  <section id="chart">
+    <p class="sec-label">RELATIONSHIP CHART</p>
+    <h2 class="sec-title">相関図</h2>
+    <p class="sec-lead">名前を押すと、その神のつながりだけが光って、下にくわしい説明が出ます。もう一度押すと元に戻ります。</p>
+    <div class="sk-wrap"><svg class="sk-svg" id="sk" viewBox="0 0 1000 980" role="img" aria-label="大国主を中心にした相関図"></svg></div>
+    <div class="sk-legend" id="skLegend"></div>
+    <div class="sk-panel" id="skPanel" aria-live="polite"><p class="sk-hint">気になる神さまの丸を押してみてね。（ひなた）</p></div>
+  </section>
+
+  <section id="read">
+    <p class="sec-label">HOW TO READ</p>
+    <h2 class="sec-title">この相関図の読み方</h2>
+    <ul class="points">
+      <li style="--accent:#3a6fd0"><b>土台は古事記</b><span>関係は古事記（上巻）を中心に描いています。古事記にないつながりには、出典を書いています（例：建御名方の母を沼河比売とするのは『先代旧事本紀』）。</span></li>
+      <li style="--accent:#e58a12"><b>妻の数＝つながった土地の数</b><span>因幡・越・宗像・出雲。妻はそれぞれ別の土地の姫。「国作り」は、各地と縁を結んでいく話だった、という読み方があります。</span></li>
+      <li style="--accent:#d9554a"><b>母のちがう二人の息子</b><span>国を譲った事代主の母は神屋楯比売。最後まで抵抗した建御名方の母は、旧事本紀では越の沼河比売。「従った子と、従わなかった子」は、母の土地もちがいます。</span></li>
+    </ul>
+    <p class="note-l3" style="margin-top:1rem">相関図に入れていない妻もいます。古事記には<strong>鳥耳神</strong>（子は鳥鳴海神）も出てきます。日本書紀の一書では、国譲りのあとに高皇産霊尊が娘の<strong>三穂津姫</strong>を妻として与えています。</p>
+  </section>
+
+  <section>
+    <div class="origin one">
+      <div>
+        <p class="sec-label">RELATED</p>
+        <h2 class="sec-title">あわせて読む</h2>
+        <p>国を譲るまでの交渉は「国譲り神話とは何か」に。従わなかった神々は「まつろわぬ民」に。</p>
+        <div class="hero-btns"><a class="btn btn-main" href="kuniyuzuri.html">国譲り神話とは何か</a><a class="btn btn-sub" href="matsurowanu-tami.html">まつろわぬ民</a><a class="btn btn-sub" href="genten.html">原典を読む</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<script>
+(function(){
+  /* グループ（丸のふちの色） */
+  var G = {
+    center:{c:"#b3122e",n:"主人公"}, family:{c:"#8a3a9a",n:"親・義父"}, wife:{c:"#e0508a",n:"妻"},
+    child:{c:"#e58a12",n:"子・婿"}, ally:{c:"#2f9a7e",n:"味方"}, foe:{c:"#5a5a6a",n:"敵"}, takama:{c:"#c99a1a",n:"高天原"}
+  };
+  /* 線の種類 */
+  var E = {
+    love:{c:"#e0508a",d:"",n:"夫婦・恋"}, kin:{c:"#8a3a9a",d:"",n:"親子・血縁"}, help:{c:"#2f9a7e",d:"",n:"助ける"},
+    foe:{c:"#5a5a6a",d:"8 6",n:"命を狙う・争う"}, takama:{c:"#c99a1a",d:"10 5",n:"国譲り"}, mix:{c:"#d9554a",d:"3 5",n:"ねじれた関係"}
+  };
+  var NODES = [
+    {id:"okuni", nm:"大国主神", y:"おおくにぬし", rl:"主人公", g:"center", x:500, yy:430, r:66, img:"img/chara-okuninushi-face.webp",
+      d:"はじめの名は大穴牟遅神（おおなむぢ）。兄たち（八十神）にいじめられ、二度殺されて二度生き返る。根の国でスサノオの試練を越え、「大国主」の名をもらう。少名毘古那と国を作り、最後に高天原へ国を譲る。古事記ではスサノオの六世の孫。",
+      src:"古事記 上巻"},
+    {id:"susanoo", nm:"須佐之男命", y:"すさのお", rl:"義父・祖先", g:"family", x:420, yy:85, r:46, img:"img/chara-susanoo-face.webp",
+      d:"根の国（根之堅州国）の主。娘の須勢理毘売のもとに来た大国主を、蛇の部屋・ムカデと蜂の部屋・野火で試す。逃げる二人に「おまえが大国主となれ。須勢理毘売を正妻にせよ」と呼びかける。",
+      src:"古事記 上巻（根の国訪問）"},
+    {id:"suseri", nm:"須勢理毘売命", y:"すせりびめ", rl:"正妻", g:"wife", x:570, yy:235, r:44,
+      d:"スサノオの娘で、大国主の正妻（嫡妻）。父の試練のたびに比礼（ひれ）を渡して夫を助け、一緒に根の国を逃げ出す。嫉妬が深く、ほかの妻たちは彼女を恐れた。夫が大和へ出かけようとすると、歌で引き止める。古事記に子の記載はない。",
+      src:"古事記 上巻"},
+    {id:"mother", nm:"刺国若比売", y:"さしくにわかひめ", rl:"母", g:"family", x:880, yy:95, r:38,
+      d:"大国主の母。息子が八十神に殺されるたび、泣いて高天原の神産巣日神に頼み、生き返らせてもらう。キサガイヒメ（赤貝）とウムギヒメ（蛤）が手当てをした。",
+      src:"古事記 上巻（八十神の迫害）"},
+    {id:"hinata", nm:"因幡の白兎", y:"いなばのしろうさぎ", rl:"このサイトの、ひなた", g:"ally", x:790, yy:270, r:44, img:"assets/images/hinata-happy.webp",
+      d:"ワニ（サメ）をだまして皮をはがれ、八十神にうそを教えられて苦しんでいたところを、大国主に助けられる。お礼に「八上比売を得るのは兄たちではなく、あなたです」と予言する。",
+      src:"古事記 上巻（稲羽の素兎）"},
+    {id:"yaso", nm:"八十神", y:"やそがみ", rl:"兄たち", g:"foe", x:900, yy:420, r:42,
+      d:"大国主のたくさんの兄たち。八上比売に求婚しに行くが断られ、大国主をねたむ。焼けた大石を抱かせ、木の割れ目にはさんで、二度殺す。のちに大国主が生大刀・生弓矢で追い払う。",
+      src:"古事記 上巻"},
+    {id:"sukuna", nm:"少名毘古那神", y:"すくなびこな", rl:"国作りの相棒", g:"ally", x:790, yy:580, r:40,
+      d:"ガガイモの実の舟に乗って海から来た小さな神。神産巣日神の子。大国主と力を合わせて国を作るが、途中で常世の国へ去ってしまう。",
+      src:"古事記 上巻"},
+    {id:"miwa", nm:"御諸山の神", y:"みもろやまのかみ", rl:"海を照らして来た神", g:"ally", x:940, yy:560, r:34,
+      d:"少名毘古那が去って困っていた大国主のもとへ、海を照らして来た神。「わたしを大和の東の山（御諸山＝三輪山）にまつれ」と言う。日本書紀の一書では、大国主自身の幸魂・奇魂とされ、大三輪の神（大物主）につながる。",
+      src:"古事記 上巻／日本書紀 神代上 一書第六"},
+    {id:"yagami", nm:"八上比売", y:"やかみひめ", rl:"因幡の姫", g:"wife", x:285, yy:235, r:42,
+      d:"兄たちの求婚を断り、大国主を選んだ因幡の姫。白兎の予言どおりに結ばれ、最初の妻になる。子を産むが、正妻の須勢理毘売を恐れ、子を木の股にはさんで因幡へ帰る。",
+      src:"古事記 上巻"},
+    {id:"konomata", nm:"木俣神", y:"きのまたのかみ", rl:"八上比売の子", g:"child", x:100, yy:165, r:32,
+      d:"八上比売が木の股にはさんで置いていった子。またの名を御井神（みいのかみ）。井戸の神とされる。",
+      src:"古事記 上巻"},
+    {id:"nunakawa", nm:"沼河比売", y:"ぬなかわひめ", rl:"越の姫", g:"wife", x:560, yy:625, r:42,
+      d:"越の国（新潟・糸魚川のあたり）の姫。大国主は遠く越まで求婚に行き、歌をかけ合う。翡翠（ひすい）の産地の女神とされる。",
+      src:"古事記 上巻（神語）"},
+    {id:"takiri", nm:"多紀理毘売命", y:"たきりびめ", rl:"宗像の女神", g:"wife", x:150, yy:440, r:42,
+      d:"宗像（胸形）の奥津宮にまつられる女神。天照とスサノオの誓約（うけい）で生まれた宗像三女神の一柱。大国主との間に二人の子をもうける。",
+      src:"古事記 上巻"},
+    {id:"kamuya", nm:"神屋楯比売命", y:"かむやたてひめ", rl:"事代主の母", g:"wife", x:375, yy:690, r:38,
+      d:"事代主神の母。出自は古事記に書かれていない。",
+      src:"古事記 上巻"},
+    {id:"ajisuki", nm:"阿遅鉏高日子根神", y:"あぢすきたかひこね", rl:"多紀理毘売の子", g:"child", x:75, yy:640, r:38,
+      d:"多紀理毘売の子。天若日子の葬式に来たとき、天若日子にそっくりだったため、親族に「生きていた」と抱きつかれる。死人と間違えられて怒り、喪屋を切り倒して蹴り飛ばす。",
+      src:"古事記 上巻（天若日子）"},
+    {id:"shitateru", nm:"下照比売", y:"したてるひめ", rl:"多紀理毘売の娘", g:"child", x:230, yy:740, r:38,
+      d:"多紀理毘売の娘（高比売、下光比売とも）。高天原から使者として来た天若日子の妻になる。夫が死ぬと、その泣く声が風に乗って天まで届いた。",
+      src:"古事記 上巻（天若日子）"},
+    {id:"amewaka", nm:"天若日子", y:"あめのわかひこ", rl:"高天原の使者 → 娘婿", g:"mix", x:110, yy:880, r:36,
+      d:"国を譲らせるために高天原から送られた使者。ところが下照比売と結婚し、国を自分のものにしようとして8年帰らなかった。様子を見に来た雉を射た矢が、高天原から投げ返されて死ぬ。",
+      src:"古事記 上巻"},
+    {id:"kotoshiro", nm:"事代主神", y:"ことしろぬし", rl:"国を譲った子", g:"child", x:440, yy:895, r:44,
+      d:"神屋楯比売の子。美保の岬で釣りをしていたところ、建御雷に問われ、「この国は天つ神の御子に差し上げましょう」と答える。そして天の逆手を打ち、青柴垣に隠れる。",
+      src:"古事記 上巻（国譲り）"},
+    {id:"minakata", nm:"建御名方神", y:"たけみなかた", rl:"最後まで抵抗した子", g:"child", x:705, yy:785, r:44,
+      d:"国譲りに反対し、建御雷に力くらべを挑む。手をつかまれると、手が氷柱や剣に変わって投げ飛ばされ、諏訪の湖まで逃げて降参する。古事記の系譜には名前がなく、母を越の沼河比売とするのは『先代旧事本紀』。",
+      src:"古事記 上巻（国譲り）／先代旧事本紀"},
+    {id:"amaterasu", nm:"天照大御神", y:"あまてらす", rl:"国を譲れと命じた", g:"takama", x:920, yy:720, r:44, img:"img/chara-amaterasu-face.webp",
+      d:"「葦原中国は、わが子が治める国だ」と言い、使者を次々と送る。天菩比神（3年帰らず）、天若日子（8年帰らず）のあと、建御雷を送る。",
+      src:"古事記 上巻（国譲り）"},
+    {id:"mikazuchi", nm:"建御雷神", y:"たけみかづち", rl:"国譲りの交渉役", g:"takama", x:875, yy:880, r:44,
+      d:"天鳥船神と出雲の稲佐の浜に降り、剣を逆さに立てて、その切っ先にあぐらをかいて大国主に迫る。事代主を承知させ、建御名方を力くらべで負かす。日本書紀では経津主神と二柱で来る。鹿島神宮の神。",
+      src:"古事記 上巻（国譲り）／日本書紀 神代下"}
+  ];
+  var EDGES = [
+    ["susanoo","suseri","kin","父と娘"],
+    ["suseri","okuni","love","正妻"],
+    ["susanoo","okuni","kin","試練",0.62],
+    ["mother","okuni","kin","母",0.3],
+    ["hinata","okuni","help","救われ、八上比売との縁を予言"],
+    ["yaso","okuni","foe","二度殺す"],
+    ["sukuna","okuni","help","国作りの相棒"],
+    ["miwa","okuni","help","三輪山にまつれ"],
+    ["yagami","okuni","love","最初の妻"],
+    ["yagami","konomata","kin","木の股に置いた子"],
+    ["suseri","yagami","mix","恐れられる"],
+    ["nunakawa","okuni","love","越まで求婚"],
+    ["takiri","okuni","love","妻"],
+    ["kamuya","okuni","love","妻"],
+    ["takiri","ajisuki","kin","子"],
+    ["takiri","shitateru","kin","娘"],
+    ["kamuya","kotoshiro","kin","子"],
+    ["nunakawa","minakata","kin","子（旧事本紀）",0.62],
+    ["shitateru","amewaka","love","夫婦"],
+    ["ajisuki","amewaka","mix","そっくり"],
+    ["amaterasu","okuni","takama","国を譲れ"],
+    ["amaterasu","mikazuchi","takama","交渉に送る"],
+    ["mikazuchi","okuni","takama","剣の上で迫る"],
+    ["mikazuchi","kotoshiro","takama","問う → 承知"],
+    ["mikazuchi","minakata","foe","力くらべ"]
+  ];
+  var by={}; NODES.forEach(function(n){ by[n.id]=n; });
+  var NS="http://www.w3.org/2000/svg", svg=document.getElementById("sk");
+  function el(t,a,p){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); (p||svg).appendChild(e); return e; }
+  var defs=el("defs",{});
+  var gE=el("g",{}), gL=el("g",{}), gN=el("g",{});
+  /* 線（少しだけ曲げる） */
+  EDGES.forEach(function(e,i){
+    var a=by[e[0]], b=by[e[1]], t=E[e[2]];
+    var mx=(a.x+b.x)/2, my=(a.yy+b.yy)/2, dx=b.x-a.x, dy=b.yy-a.yy, L=Math.hypot(dx,dy)||1, k=(i%2?1:-1)*Math.min(40,L*.08);
+    var cx=mx-dy/L*k, cy=my+dx/L*k;
+    var p=el("path",{d:"M"+a.x+","+a.yy+" Q"+cx+","+cy+" "+b.x+","+b.yy,class:"sk-edge","stroke":t.c},gE);
+    if(t.d) p.setAttribute("stroke-dasharray",t.d);
+    p.dataset.a=e[0]; p.dataset.b=e[1];
+    if(e[3]){
+      var t2=e[4]||0.5, u=1-t2, lx=u*u*a.x+2*u*t2*cx+t2*t2*b.x, ly=u*u*a.yy+2*u*t2*cy+t2*t2*b.yy;
+      var g=el("g",{class:"sk-lb"},gL); g.dataset.a=e[0]; g.dataset.b=e[1];
+      var w=e[3].length*13+16;
+      el("rect",{x:lx-w/2,y:ly-12,width:w,height:24,rx:12,stroke:t.c,"stroke-width":1.5},g);
+      var tx=el("text",{x:lx,y:ly,fill:t.c},g); tx.textContent=e[3];
+    }
+  });
+  /* 丸 */
+  NODES.forEach(function(n){
+    var g=el("g",{class:"sk-node",tabindex:0,role:"button","aria-label":n.nm},gN); g.dataset.id=n.id;
+    var col=G[n.g]? G[n.g].c : E.mix.c;
+    el("circle",{cx:n.x,cy:n.yy,r:n.r,fill:col,opacity:.18},g);
+    if(n.img){
+      var cp=el("clipPath",{id:"cp-"+n.id},defs); el("circle",{cx:n.x,cy:n.yy,r:n.r-3},cp);
+      el("image",{href:n.img,x:n.x-n.r,y:n.yy-n.r,width:n.r*2,height:n.r*2,"clip-path":"url(#cp-"+n.id+")",preserveAspectRatio:"xMidYMid slice"},g);
+    } else {
+      el("circle",{cx:n.x,cy:n.yy,r:n.r-3,fill:col,opacity:.85},g);
+      var t=el("text",{x:n.x,y:n.yy,class:"ini"},g); t.textContent=n.nm.charAt(0);
+    }
+    el("circle",{cx:n.x,cy:n.yy,r:n.r,fill:"none",stroke:col,"stroke-width":4,class:"ring"},g);
+    var nm=el("text",{x:n.x,y:n.yy+n.r+19,class:"nm"},g); nm.textContent=n.nm;
+    var rl=el("text",{x:n.x,y:n.yy+n.r+35,class:"rl"},g); rl.textContent=n.rl;
+  });
+  /* 凡例 */
+  var lg=document.getElementById("skLegend"), h="";
+  ["center","family","wife","child","ally","foe","takama"].forEach(function(k){ h+='<span><b style="border-color:'+G[k].c+'"></b>'+G[k].n+'</span>'; });
+  Object.keys(E).forEach(function(k){ var t=E[k]; h+='<span><i style="background:'+(t.d?'repeating-linear-gradient(90deg,'+t.c+' 0 6px,transparent 6px 10px)':t.c)+'"></i>'+t.n+'</span>'; });
+  lg.innerHTML=h;
+  /* 押したとき */
+  var panel=document.getElementById("skPanel"), cur=null;
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+  function pick(id){
+    if(cur===id){ id=null; }
+    cur=id;
+    svg.classList.toggle("sk-dim",!!id);
+    [].forEach.call(svg.querySelectorAll(".sk-node"),function(g){ g.classList.toggle("on",g.dataset.id===id); g.classList.remove("lit"); });
+    [].forEach.call(svg.querySelectorAll(".sk-edge,.sk-lb"),function(e){ e.classList.remove("lit"); });
+    if(!id){ panel.innerHTML='<p class="sk-hint">気になる神さまの丸を押してみてね。（ひなた）</p>'; return; }
+    var rel=[];
+    [].forEach.call(svg.querySelectorAll(".sk-edge,.sk-lb"),function(e){
+      if(e.dataset.a===id||e.dataset.b===id){ e.classList.add("lit"); svg.querySelector('.sk-node[data-id="'+(e.dataset.a===id?e.dataset.b:e.dataset.a)+'"]').classList.add("lit"); }
+    });
+    svg.querySelector('.sk-node[data-id="'+id+'"]').classList.add("lit");
+    EDGES.forEach(function(e){ if(e[0]===id||e[1]===id){ var o=by[e[0]===id?e[1]:e[0]]; rel.push('<li><strong>'+esc(o.nm)+'</strong>'+(e[3]?'：'+esc(e[3]):'')+'</li>'); } });
+    var n=by[id], gg=G[n.g]||{c:E.mix.c,n:"ねじれた関係"};
+    panel.innerHTML='<h3>'+esc(n.nm)+'<span class="yomi">'+esc(n.y)+'</span></h3>'+
+      '<p><span class="tag" style="background:'+gg.c+'">'+esc(gg.n)+'</span>'+esc(n.rl)+'</p>'+
+      '<p>'+esc(n.d)+'</p><ul>'+rel.join("")+'</ul><p class="src">出典：'+esc(n.src)+'</p>';
+    if(window.Hinata && Hinata.say && id==="hinata") Hinata.say("これ、ぼくだよ！ 大国主様に助けてもらったんだ。");
+  }
+  svg.addEventListener("click",function(ev){ var g=ev.target.closest(".sk-node"); if(g) pick(g.dataset.id); });
+  svg.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ var g=ev.target.closest(".sk-node"); if(g){ ev.preventDefault(); pick(g.dataset.id); } } });
+})();
+</script>
+<script src="articles.js"></script>
+<script src="iwato-site.js"></script>
+</body>
+</html>
