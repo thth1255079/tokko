@@ -29,6 +29,18 @@ EPISODES = [
 # 各回の冒頭に足すカトウさんの決まり文句（台本には無い演出。add=True で印を付ける）
 OPENING = "どうも、藤原の一味、カトウです。今日も歴史の裏側をのぞいていきましょう。"
 
+# あいさつの二言目（熊楠派の口癖）。回の中身に合うものを選ぶ。これも台本に無い演出。
+KUMAGUSU = {
+    "fujiwara": "僕、藤原の一味なんですけど、思想的には熊楠派なんですよね。",
+    "jinja": "神社って、建物だけじゃないんですよ。森も地形も、そこに暮らしてきた人たちの記憶も含めて神社なんです。",
+    "sensei": "熊楠先生だったら、これをどう考えただろう。そんなことを思いながら、今日も調べてきました。",
+}
+SECOND = {
+    "bukkyo": "sensei", "tsukuyomi": "sensei", "tenki": "sensei", "fuin": "sensei", "ise": "sensei",
+    "sado": "fujiwara", "inoue": "fujiwara", "shinno": "fujiwara",
+    "ane": "jinja", "hoshi": "jinja", "magata": "jinja", "tsurugi": "jinja",
+}
+
 PRONOUN = {"kato": "僕", "gozu": "俺", "bikuni": "わたし", "biwa": "私", "kitsune": "わらわ"}
 
 
@@ -75,6 +87,8 @@ def convert(path, guest):
             chap = {"time": h.group(1), "title": h.group(2).strip(), "lines": []}
             if not ep["chapters"]:
                 chap["lines"].append({"k": "line", "who": "kato", "t": OPENING, "e": "joy", "add": True})
+                if SECOND.get(path.stem):
+                    chap["lines"].append({"k": "line", "who": "kato", "t": KUMAGUSU[SECOND[path.stem]], "e": "explain", "add": True})
             ep["chapters"].append(chap)
             last = None
             continue

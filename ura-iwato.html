@@ -67,7 +67,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gate-txt p{margin:.6em 0 0;color:#e2d6c6;max-width:34em}
 .cast{display:flex;gap:10px;padding:18px max(5vw,18px) 4px;overflow-x:auto}
 .cast figure{margin:0;flex:none;width:96px;text-align:center;font-size:13px;color:var(--dim)}
-.cast .pk img{width:96px;height:96px;object-fit:cover;border:2px solid var(--kin);border-radius:8px;image-rendering:pixelated;margin-bottom:14px}
 .cast img{height:110px;width:96px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 8px #000)}
 .cast b{display:block;color:var(--kin2);font-weight:700;font-size:14px}
 .list{padding:18px max(5vw,18px) 40px;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));max-width:1240px}
@@ -78,6 +77,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ep h3{font-size:17px;color:var(--washi)}
 .ep span{display:block;font-size:13px;color:var(--dim);line-height:1.45;margin-top:3px}
 .ep em{font-style:normal;color:var(--kin)}
+.prof{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:end;margin:20px max(5vw,18px) 0;max-width:860px;padding:18px;border:1px solid #3d2a4c;border-radius:14px;background:linear-gradient(135deg,#231530,#140d1a)}
+.prof img{width:120px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 6px 10px #000)}
+.prof h2{font-size:22px;color:var(--kin2)}
+.prof .tag{color:var(--kin);font-size:14px;margin:4px 0 8px}
+.prof p{margin:0 0 8px;font-size:15px;color:#e2d6c6}
+.prof q{display:block;quotes:"「" "」";color:var(--washi);font-size:14px;margin:4px 0}
+@media(max-width:600px){.prof{grid-template-columns:84px 1fr;gap:12px}.prof img{width:84px}}
 .foot{padding:0 max(5vw,18px) 40px;color:var(--dim);font-size:13px;max-width:760px}
 .home{position:absolute;top:12px;left:max(5vw,18px);z-index:2;color:var(--kin2);font-size:14px;text-decoration:none;background:rgba(15,11,20,.6);padding:8px 14px;border-radius:999px;border:1px solid rgba(217,180,106,.5)}
 </style>
@@ -90,9 +96,20 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p>藤原宮の門の奥に、歴史オタクのカトウさんの部屋がある。今宵も、歴史の裏を見てきた者たちを招いて、書かれなかったことを語りあう。</p>
     </div>
   </div>
+  <section class="prof" aria-label="カトウさんの紹介">
+    <img src="ura/img/kato-explain.webp" alt="カトウさん">
+    <div>
+      <h2>カトウさん</h2>
+      <div class="tag">歴史・地図・神話オタク／自称「藤原の一味」／憧れは南方熊楠</div>
+      <p>名字の加藤が「加賀の藤原」に由来する系統だと聞いて、ルーツを調べ始めたら古代史の沼にはまった歴史考察系YouTuber。本当に藤原氏の末裔かは、本人にもわかっていない。</p>
+      <p>学問の垣根を越えて神社と森と伝承を守ろうとした南方熊楠に憧れ、消えた神社や祭神、失われた鎮守の森を、自分の足で歩いて調べるフィールドワーク派。</p>
+      <q>僕、藤原の一味なんですけど、思想的には熊楠派なんですよね。</q>
+      <q>神社って、建物だけじゃないんですよ。森も地形も、そこに暮らしてきた人たちの記憶も含めて神社なんです。</q>
+    </div>
+  </section>
   <div class="cast" id="cast"></div>
   <div class="list" id="list"><h2>今宵の演目</h2></div>
-  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と表情だけを付けています。カトウさんは創作の人物で、「藤原の一味」は本人の自称です。聞き手たちも伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。各回の冒頭のあいさつは台本に無い演出として足しています。方位の計算は十湖によるものです。　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
+  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と表情だけを付けています。カトウさんは創作の人物で、「藤原の一味」は本人の自称です。聞き手たちも伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。各回の冒頭のあいさつ（二言目の熊楠派の口癖を含む）は、台本に無い演出として足しています。方位の計算は十湖によるものです。　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
 </section>
 
 <style>
@@ -106,9 +123,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 select.ib{max-width:9em}
 .chara{position:absolute;bottom:clamp(150px,30vh,230px);height:min(46vh,430px);transition:filter .3s,transform .3s,opacity .3s;filter:brightness(.5) saturate(.7);transform:scale(.92);transform-origin:bottom center;z-index:2}
 .chara img{height:100%;width:auto;max-width:56vw;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7))}
-#L{left:max(3vw,8px);height:auto;width:min(30vh,34vw,280px);aspect-ratio:1;bottom:calc(clamp(150px,30vh,230px) + 8px)}
-#L img{width:100%;height:100%;max-width:none;object-fit:cover;border:3px solid var(--kin);border-radius:10px;image-rendering:pixelated;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7))}
-#R{right:max(2vw,4px)}
+#L{left:max(2vw,4px)} #R{right:max(2vw,4px)}
 .chara.act{filter:none;transform:scale(1);z-index:3}
 .chara.talk img{animation:bob .42s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-5px)}}
@@ -128,7 +143,7 @@ select.ib{max-width:9em}
 .card h2{font-size:clamp(28px,6vw,48px);color:var(--washi);margin:.3em 0}
 .card p{color:var(--dim);margin:0;max-width:30em}
 .card .go{margin-top:18px;font-size:13px;color:var(--kin2)}
-@media(max-width:600px){#L{width:min(26vh,40vw)}.chara{height:33vh;bottom:calc(clamp(150px,30vh,230px) - 10px)}#txt{font-size:16px}.top .t{font-size:12px}}
+@media(max-width:600px){.chara{height:33vh;bottom:calc(clamp(150px,30vh,230px) - 10px)}#txt{font-size:16px}.top .t{font-size:12px}}
 </style>
 <section id="play" aria-label="再生">
   <div class="top">
@@ -153,7 +168,7 @@ select.ib{max-width:9em}
 {
 const EP = window.URA_EPISODES || [];
 const CH = {
-  kato:   {name:"カトウ", e:{normal:"explain",explain:"explain",think:"think",surprise:"excited",smile:"excited",joy:"excited"}, pitch:1.0, rate:1.05, role:"現代の語り部。自称・藤原の一味"},
+  kato:   {name:"カトウ", e:{normal:"explain",explain:"explain",think:"think",surprise:"surprise",smile:"excited",joy:"excited"}, pitch:1.0, rate:1.05, role:"現代の語り部。自称・藤原の一味"},
   gozu:   {name:"牛頭天王", e:{normal:"normal",explain:"smile",think:"think",surprise:"joy",smile:"smile",joy:"joy"}, pitch:.6, rate:1.0, role:"消された神"},
   bikuni: {name:"八百比丘尼", e:{normal:"smile",explain:"think",think:"think",surprise:"surprise",smile:"smile",joy:"joy"}, pitch:1.25, rate:1.0, role:"海と土地の記憶"},
   biwa:   {name:"琵琶法師", e:{normal:"normal",explain:"explain",think:"think",surprise:"surprise",smile:"normal",joy:"explain"}, pitch:.9, rate:.95, role:"敗者の物語"},
@@ -167,8 +182,8 @@ const $ = id => document.getElementById(id);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 // 目録
-$("cast").innerHTML = ["kato","kitsune","bikuni","biwa","gozu"].map(k =>
-  `<figure${k === "kato" ? ' class="pk"' : ""}><img src="${img(k,"joy")}" alt="${CH[k].name}"><b>${CH[k].name}${k === "kato" ? "さん" : ""}</b>${CH[k].role}</figure>`).join("");
+$("cast").innerHTML = ["kitsune","bikuni","biwa","gozu"].map(k =>
+  `<figure><img src="${img(k,"joy")}" alt="${CH[k].name}"><b>${CH[k].name}${k === "kato" ? "さん" : ""}</b>${CH[k].role}</figure>`).join("");
 $("list").insertAdjacentHTML("beforeend", EP.map(ep =>
   `<button class="ep" data-id="${esc(ep.id)}"><img src="${img(ep.guest,"normal")}" alt=""><div><h3>${esc(ep.title)}</h3><span>${esc(ep.sub)}</span><span>語り：カトウ　<em>聞き手：${CH[ep.guest].name}</em>　${esc(ep.length)}</span></div></button>`).join(""));
 

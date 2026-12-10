@@ -7,7 +7,7 @@
 
 なし
 
-## yomi.yaml で読んだ語  538語
+## yomi.yaml で読んだ語  539語
 
 | 語 | 読み | 回数 | 回 |
 |---|---|---:|---|
@@ -15,10 +15,10 @@
 | 将門 | マサカド | 46 | fuin hoshi inoue ise shinno tsurugi |
 | 長屋王 | ナガヤオウ | 38 | bukkyo hoshi inoue ise sado shinno tenki tsukuyomi tsurugi |
 | 鹿島 | カシマ | 33 | ane fuin hoshi magata tsurugi |
+| 藤原 | フジワラ | 31 | ane bukkyo fuin hoshi inoue ise magata sado shinno tenki tsukuyomi tsurugi |
 | 日本書紀 | ニホンショキ | 30 | ane bukkyo fuin hoshi ise tenki tsukuyomi tsurugi |
 | 香取 | カトリ | 30 | ane fuin hoshi magata tsurugi |
 | 道真 | ミチザネ | 29 | inoue ise shinno tsurugi |
-| 藤原 | フジワラ | 28 | ane bukkyo fuin hoshi inoue ise magata sado shinno tenki tsukuyomi tsurugi |
 | 対馬 | ツシマ | 20 | hoshi ise sado shinno tsukuyomi |
 | 壱岐 | イキ | 20 | hoshi ise sado shinno tsukuyomi |
 | 井上内親王 | イノエナイシンノウ | 20 | ane inoue ise |
@@ -43,6 +43,7 @@
 | 建葉槌命 | タケハヅチノミコト | 9 | hoshi |
 | 斎王 | サイオウ | 9 | inoue ise |
 | 豊玉姫 | トヨタマヒメ | 9 | ane |
+| 熊楠 | クマグス | 8 | bukkyo fuin inoue ise sado shinno tenki tsukuyomi |
 | 御霊会 | ゴリョウエ | 8 | bukkyo inoue sado tenki |
 | 京都 | キョウト | 8 | fuin inoue tenki tsukuyomi |
 | 格を | カクヲ | 8 | ane hoshi ise magata sado shinno tsukuyomi |
