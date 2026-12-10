@@ -140,9 +140,9 @@
         <g class="jt-pt" style="--d:.5s"><circle cx="53.6" cy="359.6" r="8" fill="#e0675c"/><text x="23.6" y="389.6">普賢岳（剣）</text></g>
         <g class="jt-pt" style="--d:.8s"><circle cx="234.6" cy="305.4" r="8" fill="#6fd1a8"/><text x="244.6" y="333.4">天城（勾玉）</text></g>
         <g class="jt-pt jt-c" style="--d:1.9s"><circle cx="204.9" cy="246.9" r="6.5" fill="#f07aa0"/><text x="192.9" y="234.9" text-anchor="end">重心＝能登沖</text></g>
-        <g class="jt-ura"><line x1="167" y1="316" x2="167" y2="420"/><circle cx="167" cy="316" r="11"/><path d="M160.5 312.5h13M161.8 310.2l5.2-2.6 5.2 2.6M162.6 312.5v8.5M171.4 312.5v8.5M165.2 315h3.6" /></g>
+        <g class="jt-ura"><line x1="167" y1="316" x2="167" y2="420"/><circle cx="167" cy="316" r="5.5"/></g>
       </svg>
-      <a class="ura-go" href="ura-iwato.html"><i aria-hidden="true"></i>門に入ってみる</a>
+      <a class="ura-go" href="ura-iwato.html"><img src="ura/img/gate-icon.webp" alt="" width="120" height="74"><span>入ってみる</span></a>
       </div>
     </div>
   </section>
@@ -161,20 +161,18 @@
 .mashu-go:hover,.mashu-go:focus-visible{background:linear-gradient(135deg,#176b91,#2a8fb8);outline:none}
 @keyframes mashuPulse{0%,100%{box-shadow:0 0 0 0 rgba(159,224,240,.5),0 6px 16px rgba(8,44,73,.45)}50%{box-shadow:0 0 0 8px rgba(159,224,240,0),0 6px 16px rgba(8,44,73,.45)}}
 @media (prefers-reduced-motion:reduce){.mashu-go{animation:none}}
-/* 裏岩戸への入口（地図の下、藤原宮の点から） */
-.jt-wrap{padding-bottom:58px}
+/* 裏岩戸への入口（地図の下、藤原宮の点から門の絵へ） */
+.jt-wrap{padding-bottom:118px}
 .jt-ura line{stroke:#d9b46a;stroke-width:1.2;stroke-dasharray:3 3;opacity:.85}
-.jt-ura circle{fill:#2a1838;stroke:#d9b46a;stroke-width:1.5}
-.jt-ura path{fill:none;stroke:#f3dca2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ura-go{position:absolute;bottom:0;left:41.75%;transform:translateX(-24px);z-index:2;display:inline-flex;align-items:center;gap:8px;
-  padding:9px 16px 9px 12px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.06em;white-space:nowrap;
-  color:#f3dca2;background:linear-gradient(135deg,#2a1838,#4a2a5e);border:1px solid rgba(217,180,106,.85);
-  box-shadow:0 6px 16px rgba(30,12,40,.45);animation:uraPulse 3.4s ease-in-out infinite}
-.ura-go i{width:20px;height:18px;flex-shrink:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18' fill='none' stroke='%23f3dca2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h18M3 3.5 10 1l7 2.5M4 6v11M16 6v11M7.5 10h5M7.5 10v7M12.5 10v7'/%3E%3C/svg%3E")}
-.ura-go::before{content:"";position:absolute;left:23px;bottom:100%;width:1px;height:22px;background:linear-gradient(rgba(217,180,106,.2),#d9b46a)}
-.ura-go:hover,.ura-go:focus-visible{background:linear-gradient(135deg,#4a2a5e,#6a3d80);outline:none}
-@keyframes uraPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,180,106,.45),0 6px 16px rgba(30,12,40,.45)}50%{box-shadow:0 0 0 8px rgba(217,180,106,0),0 6px 16px rgba(30,12,40,.45)}}
-@media (prefers-reduced-motion:reduce){.ura-go{animation:none}}
+.jt-ura circle{fill:#f3dca2;stroke:#4a2a5e;stroke-width:1.5}
+.ura-go{position:absolute;bottom:0;left:41.75%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.ura-go img{width:120px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(20,8,30,.6));transition:transform .3s}
+.ura-go span{margin-top:-6px;padding:6px 16px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.08em;white-space:nowrap;
+  color:#f3dca2;background:linear-gradient(135deg,#2a1838,#4a2a5e);border:1px solid rgba(217,180,106,.85);animation:uraPulse 3.4s ease-in-out infinite}
+.ura-go:hover img,.ura-go:focus-visible img{transform:scale(1.06)}
+.ura-go:focus-visible{outline:2px solid #f3dca2;outline-offset:4px;border-radius:8px}
+@keyframes uraPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,180,106,.45)}50%{box-shadow:0 0 0 8px rgba(217,180,106,0)}}
+@media (prefers-reduced-motion:reduce){.ura-go span{animation:none}}
 /* 出発点の三角形（日本地図） */
 .jp-tri{width:100%;height:auto;max-width:440px;justify-self:center;overflow:visible}
 .jp-tri text{fill:#fff;font-size:14px;font-weight:800;paint-order:stroke;stroke:rgba(30,20,70,.75);stroke-width:4px}

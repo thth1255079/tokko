@@ -26,8 +26,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
+#intro{position:fixed;inset:0;z-index:20;background:#07040a;overflow:hidden;display:none}
+#intro.on{display:block}
+#intro .sc{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease}
+#intro .sc1{background-image:url(ura/img/bg-gate.webp)}
+#intro .sc2{background-image:url(ura/img/bg-rite.webp)}
+#intro .sc3{background-image:url(ura/img/bg-threshold.webp);background-position:68% center}
+#intro.s1 .sc1,#intro.s2 .sc2,#intro.s3 .sc3{opacity:1}
+#intro.s1 .sc1{animation:push 3s ease-in forwards}
+#intro.s2 .sc2{animation:drift 3s ease-out forwards}
+#intro.s3 .sc3{animation:push2 3s ease-out forwards}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.35)}}
+@keyframes drift{from{transform:scale(1.15) translateY(2%)}to{transform:scale(1.02) translateY(0)}}
+@keyframes push2{from{transform:scale(1.2) translateX(-4%)}to{transform:scale(1) translateX(0)}}
+#intro .flash{position:absolute;inset:0;background:#e9ddff;opacity:0;pointer-events:none}
+#intro.s2 .flash{animation:flash 2.6s .5s}
+@keyframes flash{0%,100%{opacity:0}4%{opacity:.75}8%{opacity:.1}12%{opacity:.5}20%{opacity:0}}
+#intro .cap{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(20px,4.6vw,34px);color:#f4ecdc;text-shadow:0 2px 14px #000,0 0 30px rgba(0,0,0,.8);opacity:0;transition:opacity .8s;padding:0 20px}
+#intro .cap.on{opacity:1}
+#intro .veil{position:absolute;inset:0;background:#07040a;opacity:0;transition:opacity .9s;pointer-events:none}
+#intro.out .veil{opacity:1}
+#skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:2;min-width:44px;height:44px;border-radius:22px;border:1px solid rgba(217,180,106,.6);background:rgba(15,11,20,.7);color:#f3dca2;padding:0 16px;font-size:14px}
+.replay{color:var(--kin2)}
+</style>
+<div id="intro" aria-label="門をくぐる演出">
+  <div class="sc sc1"></div><div class="sc sc2"></div><div class="sc sc3"></div>
+  <div class="flash"></div>
+  <p class="cap" id="cap"></p>
+  <div class="veil"></div>
+  <button id="skip" type="button">とばす</button>
+</div>
+
+<style>
 #gate{min-height:100%;position:relative}
-.gate-hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:url(ura/img/bg-gate.webp) center/cover}
+.gate-hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:url(ura/img/bg-threshold.webp) 68% center/cover}
 .gate-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,20,.15) 30%,rgba(15,11,20,.96))}
 .gate-txt{position:relative;z-index:1;padding:0 max(5vw,18px) 28px;max-width:760px}
 .gate-txt small{color:var(--kin);letter-spacing:.2em;font-size:14px}
@@ -59,7 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="cast" id="cast"></div>
   <div class="list" id="list"><h2>今宵の演目</h2></div>
-  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と一人称と表情だけを付けています。語り部はすべて伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。方位の計算は十湖によるものです。</p>
+  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と一人称と表情だけを付けています。語り部はすべて伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。方位の計算は十湖によるものです。　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
 </section>
 
 <style>
@@ -245,6 +277,25 @@ document.addEventListener("keydown", e => {
   if(!$("play").classList.contains("on") || e.target.tagName === "SELECT") return;
   if(e.key === "ArrowRight") next(); else if(e.key === "ArrowLeft") prev(); else if(e.key === "Escape") close();
 });
+
+// 門をくぐる演出（3場面）
+function intro(force){
+  const el = $("intro"), cap = $("cap");
+  let seen = false; try{ seen = sessionStorage.getItem("ura-entered") === "1" }catch(e){}
+  if((!force && seen) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  ["bg-rite","bg-threshold"].forEach(n => { const im = new Image(); im.src = `ura/img/${n}.webp`; });
+  const lines = ["藤原宮の門が、ひらく。","雷雨の庭で、祈りの火が燃えている。","その奥に、語り部たちの部屋がある。"];
+  const ts = [];
+  const end = () => { ts.forEach(clearTimeout); el.classList.add("out"); setTimeout(() => { el.className = ""; }, 900);
+    try{ sessionStorage.setItem("ura-entered","1") }catch(e){} };
+  const scene = (k) => { el.className = "on s" + k; cap.classList.remove("on");
+    ts.push(setTimeout(() => { cap.textContent = lines[k-1]; cap.classList.add("on"); }, 350)); };
+  el.classList.add("on"); scene(1);
+  ts.push(setTimeout(() => scene(2), 2600), setTimeout(() => scene(3), 5200), setTimeout(end, 7800));
+  $("skip").onclick = end;
+}
+$("replay").addEventListener("click", e => { e.preventDefault(); intro(true); });
+if(!location.hash.startsWith("#ep-")) intro(false);
 function route(){ const m = location.hash.match(/^#ep-([a-z]+)$/); if(m) open(m[1]); }
 window.addEventListener("hashchange", route); route();
 }
