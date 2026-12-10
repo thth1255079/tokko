@@ -247,7 +247,7 @@ function done(s){
 }
 function speak(s){
   try{
-    const u = new SpeechSynthesisUtterance(plain(s.t));
+    const u = new SpeechSynthesisUtterance(s.y || plain(s.t));
     u.lang = "ja-JP"; u.pitch = CH[s.who].pitch; u.rate = CH[s.who].rate;
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ja")); if(v) u.voice = v;
     u.onend = () => { if(steps[i] === s){ document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk")); if(auto) timer = setTimeout(next, 350); } };

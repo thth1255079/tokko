@@ -1,0 +1,1717 @@
+# ============================================================
+# 事実台帳 (facts.yaml)
+# ------------------------------------------------------------
+# 台本に登場してよい固有名詞・年号は、すべてここに登録する。
+# 台帳にない固有名詞が台本に現れたら validate.py が検出する。
+#
+# confidence:
+#   fact       史料に明記。断定してよい。
+#   scholarly  学説として存在。「~という見方がある」で語る。
+#   hypothesis 自分の仮説。「~と読める」で語る。断定禁止。
+#   disputed   異説あり／史料に不整合。要注意。
+# ============================================================
+
+meta:
+  series: "古代史シリーズ"
+  maintainer: "十湖"
+
+# ------------------------------------------------------------
+# 人物
+# ------------------------------------------------------------
+people:
+  - name: 長屋王
+    reading: ながやおう
+    note: 天武天皇の孫。高市皇子の長男。左大臣正二位。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 中臣宮処東人
+    reading: なかとみのみやこのあずまひと
+    note: 長屋王を密告。無位から外従五位下。738年に大伴子虫に斬殺される。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 漆部造君足
+    reading: ぬりべのみやつこきみたり
+    note: 東人とともに密告。従七位下。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 大伴子虫
+    reading: おおとものこむし
+    note: 左兵庫少属。長屋王に仕え恩遇を受けた。囲碁の席で東人を斬殺。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 藤原宇合
+    note: 式部卿従三位。六衛府の兵を率いて長屋王邸を包囲。737年没。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 藤原武智麻呂
+    note: 中納言正三位。長屋王邸で訊問にあたる。737年没。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 藤原房前
+    note: 737年没。
+    confidence: fact
+
+  - name: 藤原麻呂
+    note: 737年没。
+    confidence: fact
+
+  - name: 吉備内親王
+    note: 長屋王の妻。二品。長屋王とともに自死。勅で「罪無し」とされた。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 膳夫王
+    note: 長屋王の子。従四位下。
+    confidence: fact
+    source: 続日本紀
+
+  - name: 光明子
+    note: 藤原不比等の娘。729年8月に立后。臣下の娘としては史上初。
+    confidence: fact
+
+  - name: 聖武天皇
+    confidence: fact
+
+  - name: 阿閉臣事代
+    reading: あへのおみことしろ
+    note: 顕宗3年に任那へ派遣。月神・日神双方の託宣を受けたとされる。
+    confidence: fact
+    source: 日本書紀 顕宗紀三年
+
+  - name: 押見宿禰
+    reading: おしみのすくね
+    note: 壱岐県主の先祖。山背国葛野の月神の祠に仕えた。
+    confidence: fact
+    source: 日本書紀 顕宗紀三年二月
+
+  - name: 対馬下県直
+    reading: つしまのしもつあがたのあたい
+    note: 日神を祀った。亀卜を職とする氏族。
+    confidence: fact
+    source: 日本書紀 顕宗紀三年四月
+
+  - name: 大中臣清麻呂
+    note: 神祇伯。月読神の祟りを鎮めるため山城・壱岐・伊勢に遣わされたと壱岐月讀神社の由緒に伝わる。
+    confidence: disputed
+    source: 壱岐月讀神社由緒
+    caution: 由緒書きの年号表記に不整合あり(宝亀は11年まで)。「奈良時代の終わりごろ」と幅を持たせる。
+
+  - name: 天道法師
+    note: 対馬の天道信仰の中心人物。太陽感精により生まれたとされる。
+    confidence: fact
+    source: 対馬の伝承
+
+  - name: 早良親王
+    note: 785年の藤原種継暗殺事件で首謀者とされ、配流途上に没。のち崇道天皇と追号。
+    confidence: fact
+
+  - name: 物部守屋
+    note: 585年、疫病流行時に仏像を難波の堀江に流し寺を焼いた。
+    confidence: fact
+    source: 日本書紀
+
+  - name: 聖明王
+    note: 百済王。仏像・経論を倭に送る。
+    confidence: fact
+
+# ------------------------------------------------------------
+# 神名
+# ------------------------------------------------------------
+deities:
+  - name: ツクヨミ
+    variants: [月読, 月讀, 月夜見尊, 月読命]
+    note: 三貴子の一。古事記では夜之食国を委任されて以降ほぼ登場しない。
+    confidence: fact
+
+  - name: アマテラス
+    variants: [天照大神, 天照]
+    confidence: fact
+
+  - name: スサノオ
+    variants: [素戔嗚, 須佐之男]
+    confidence: fact
+
+  - name: 高皇産霊
+    variants: [高御産巣日, タカミムスビ, 高御魂]
+    note: 顕宗紀で壱岐の月神・対馬の日神がともに「我が祖」と名乗る。
+    confidence: fact
+    source: 日本書紀 顕宗紀三年
+
+  - name: 神産巣日
+    variants: [カミムスビ, 神御魂]
+    confidence: fact
+
+  - name: 天日神命
+    reading: あめのひのかみのみこと
+    note: 対馬県主等の祖。阿麻氐留神社の祭神とされる。
+    confidence: scholarly
+    source: 先代旧事本紀
+
+  - name: 多久頭魂神
+    reading: たくづだまのかみ
+    note: 対馬固有の神。天道法師と同一とする伝承がある。
+    confidence: fact
+
+  - name: ウケモチ
+    variants: [保食神]
+    note: 日本書紀一書でツクヨミに斬られる。古事記では同型の話をスサノオがオオゲツヒメに対して行う。
+    confidence: fact
+
+  - name: オオゲツヒメ
+    variants: [大宜都比売]
+    confidence: fact
+
+  - name: 天児屋命
+    note: 中臣連の祖神。
+    confidence: fact
+
+# ------------------------------------------------------------
+# 場所・神社
+# ------------------------------------------------------------
+places:
+  - name: 阿麻氐留神社
+    reading: あまてるじんじゃ
+    location: 対馬・下県
+    confidence: fact
+    caution: 名の一致以上に伊勢との系譜関係を主張しないこと。
+
+  - name: 多久頭魂神社
+    location: 対馬・厳原町豆酘
+    confidence: fact
+
+  - name: 天神多久頭魂神社
+    location: 対馬・上県町佐護
+    confidence: fact
+
+  - name: 高御魂神社
+    location: 対馬・豆酘
+    note: 天道法師の母神を祀る。
+    confidence: fact
+
+  - name: 神御魂神社
+    location: 対馬・佐護
+    note: 天道法師の母神を祀る。
+    confidence: fact
+
+  - name: 八丁郭
+    variants: [八丁角]
+    location: 対馬・浅藻／龍良山中
+    note: 高さ3メートルほどの石積み。天道法師とその母の墓所とされる。
+    confidence: fact
+
+  - name: 不入坪
+    reading: いらぬつぼ
+    location: 多久頭魂神社境内
+    confidence: fact
+
+  - name: オソロシドコロ
+    note: 八丁郭・裏八丁郭・不入坪の三か所を指す禁足地。
+    confidence: fact
+    caution: 平泉澄のアジール説を前提にしない。近年の現地研究が再検討している。
+
+  - name: 龍良山
+    reading: たてらさん
+    location: 対馬
+    note: 原始照葉樹林が残る神体山。
+    confidence: fact
+
+  - name: 月讀神社
+    location: 壱岐・芦辺町国分東触
+    note: 「神道発祥の地」を称する。
+    confidence: fact
+
+  - name: 歌荒樔田
+    reading: うたあらすだ
+    location: 山背国葛野郡
+    note: 月神に献上された土地。のちの松尾大社摂社月読神社。
+    confidence: fact
+    source: 日本書紀 顕宗紀三年二月
+
+  - name: 神泉苑
+    note: 863年に御霊会が行われた。
+    confidence: fact
+
+  - name: 元興寺
+    note: 729年2月8日に大法会。日本霊異記の長屋王説話の舞台。
+    confidence: fact
+    source: 日本霊異記
+
+  - name: 三関
+    note: 不破関・鈴鹿関・愛発関。長屋王の変で密告当夜に固守された。
+    confidence: fact
+    source: 続日本紀
+
+# ------------------------------------------------------------
+# 年表
+# ------------------------------------------------------------
+timeline:
+  - year: 487
+    label: 顕宗3年 壱岐の月神・対馬の日神が託宣
+    detail: 二月に月神、四月に日神。ともに「我が祖高皇産霊」と名乗る。
+    confidence: fact
+    source: 日本書紀
+
+  - year: 538
+    label: 仏教公伝(戊午説)
+    confidence: scholarly
+    source: 上宮聖徳法王帝説／元興寺縁起
+
+  - year: 552
+    label: 仏教公伝(日本書紀の記載)
+    confidence: disputed
+    caution: 末法初年からの逆算という見方がある。断定しない。
+
+  - year: 585
+    label: 物部守屋が仏像を難波の堀江に流し寺を焼く
+    confidence: fact
+    source: 日本書紀
+
+  - year: 596
+    label: 飛鳥寺完成
+    confidence: fact
+
+  - year: 646
+    label: 薄葬令
+    confidence: fact
+
+  - year: 712
+    label: 古事記成立
+    confidence: fact
+
+  - year: 720
+    label: 日本書紀成立
+    confidence: fact
+
+  - year: 724
+    label: 聖武天皇即位／辛巳事件(藤原宮子の尊称をめぐる長屋王の奏上)
+    confidence: fact
+
+  - year: 728
+    label: 基皇子夭折／安積親王誕生
+    confidence: fact
+
+  - year: 729
+    label: 長屋王の変(2月10日密告・12日自尽)／8月 光明子立后
+    confidence: fact
+    source: 続日本紀
+
+  - year: 737
+    label: 天然痘流行 藤原四子全員死去
+    confidence: fact
+    source: 続日本紀
+
+  - year: 738
+    label: 大伴子虫が中臣宮処東人を斬殺。続日本紀は東人の密告を「誣告」と記す
+    confidence: fact
+    source: 続日本紀
+
+  - year: 741
+    label: 国分寺建立の詔
+    confidence: fact
+
+  - year: 743
+    label: 大仏造立の詔
+    confidence: fact
+
+  - year: 785
+    label: 藤原種継暗殺／早良親王が首謀者とされ配流途上に没
+    confidence: fact
+
+  - year: 794
+    label: 平安京遷都
+    confidence: fact
+    caution: 早良親王の祟りを直接原因と断定しない。諸説あり。
+
+  - year: 797
+    label: 続日本紀成立
+    confidence: fact
+
+  - year: 863
+    label: 神泉苑御霊会。僧が経を講じる
+    confidence: fact
+
+  - year: 1988
+    label: 平城京左京三条二坊で長屋王家木簡が出土
+    detail: 三万点超。同じ坪内の井戸から「長屋皇宮」と記す木簡3点。
+    confidence: fact
+    source: 奈良文化財研究所
+
+# ------------------------------------------------------------
+# 用語
+# ------------------------------------------------------------
+terms:
+  - name: 左道
+    note: 律令で禁じられた術の総称。厭魅・蠱毒など。長屋王の罪状。具体的内容は史料に記されない。
+    confidence: fact
+
+  - name: 亀卜
+    note: 亀甲を焼いて占う。神祇官の卜部が担当。卜部は壱岐・対馬・伊豆から採用。
+    confidence: fact
+
+  - name: 御霊会
+    confidence: fact
+
+  - name: 天道信仰
+    note: 対馬固有。太陽感精により生まれた子を天道と呼び、母神を山麓・子神を山上に祀る。
+    confidence: fact
+
+  - name: 三貴子
+    confidence: fact
+
+  - name: 誣告
+    note: 嘘の告発。続日本紀が中臣宮処東人の密告に対して用いた語。
+    confidence: fact
+
+# ------------------------------------------------------------
+# 仮説 — 断定禁止。語り口を指定する。
+# ------------------------------------------------------------
+hypotheses:
+  - id: H1
+    claim: 皇祖神はもともと高皇産霊であり、後にアマテラスに置き換わった
+    confidence: scholarly
+    keywords: [高皇産霊, タカミムスビ, 皇祖神]
+    phrasing: "~という説がある / ~という見方が前からあります"
+
+  - id: H2
+    claim: 朝廷が壱岐と対馬に日と月を割り振った
+    confidence: hypothesis
+    keywords: [割り振, 棲み分け, 日と月]
+    phrasing: "~とも読める / 逆の可能性も残ります"
+
+  - id: H3
+    claim: 中臣氏が月祭祀を掌握し、他者の使用を左道として排除した
+    confidence: hypothesis
+    keywords: [中臣, 左道, 掌握]
+    phrasing: "構図としてはあり得る / 吸収の事実と意図的な独占は別の話"
+
+  - id: H4
+    claim: 日本霊異記の長屋王説話は祟りの向きを反転させる操作である
+    confidence: hypothesis
+    keywords: [日本霊異記, 沙弥, 仏罰]
+    phrasing: "そう読める / そういう話になっている"
+
+  - id: H5
+    claim: 仏教が国家の鎮魂装置になったのは、神祇では同格の相手を封じられなかったため
+    confidence: hypothesis
+    keywords: [鎮魂, 御霊, 神祇では]
+    phrasing: "~と考えると筋が通る"
+
+# ------------------------------------------------------------
+# 追記(validate.py の指摘により補充)
+# ------------------------------------------------------------
+people_extra:
+  - name: 舎人親王
+    note: 長屋王邸で訊問にあたった六人の一人。一品。
+    confidence: fact
+    source: 続日本紀
+  - name: 新田部親王
+    confidence: fact
+    source: 続日本紀
+  - name: 多治比池守
+    note: 大納言従二位。
+    confidence: fact
+    source: 続日本紀
+  - name: 桑田王
+    confidence: fact
+    source: 続日本紀
+  - name: 葛木王
+    confidence: fact
+    source: 続日本紀
+  - name: 藤原宮子
+    note: 聖武天皇の生母。尊称をめぐり辛巳事件が起きる。
+    confidence: fact
+  - name: 安積親王
+    note: 728年、県犬養広刀自との間に誕生。
+    confidence: fact
+  - name: 天武天皇
+    confidence: fact
+  - name: 藤原種継
+    note: 785年に暗殺される。
+    confidence: fact
+  - name: 桓武天皇
+    confidence: fact
+  - name: 崇道天皇
+    note: 早良親王への追号。
+    confidence: fact
+  - name: 平将門
+    variants: [将門, 平親王]
+    note: 桓武天皇五代の子孫。高望王の孫。939年に新皇を称し、940年2月14日に討たれる。
+    confidence: fact
+    source: 将門記
+  - name: 菅原道真
+    variants: [道真, 菅原朝臣]
+    note: 901年大宰府左遷、903年没。生前は右大臣。923年に右大臣へ復し正二位を追贈。993年に左大臣正一位を追贈。
+    confidence: fact
+
+places_extra:
+  - name: 不破関
+    confidence: fact
+  - name: 鈴鹿関
+    confidence: fact
+  - name: 愛発関
+    confidence: fact
+  - name: 国分寺
+    confidence: fact
+  - name: 左京
+    confidence: fact
+
+terms_extra:
+  - name: 日本霊異記
+    note: 平安初期の仏教説話集。長屋王が沙弥を打擲した説話を載せる。
+    confidence: fact
+  - name: 卜部
+    note: 亀卜を担当。壱岐・対馬・伊豆から採用され、中臣氏の統括下に入る。
+    confidence: fact
+  - name: 中臣宮処連東人
+    note: 「中臣宮処東人」の姓(かばね)込みの表記。
+    confidence: fact
+
+timeline_extra:
+  - year: 727
+    label: 基皇子誕生。生後二か月で皇太子に立てられる
+    confidence: fact
+
+# ------------------------------------------------------------
+# 追記 第四回(将門編)
+# ------------------------------------------------------------
+people_ep4:
+  - name: 高望王
+    note: 将門の祖父。臣籍降下して平姓。
+    confidence: fact
+  - name: 平国香
+    note: 将門の伯父。935年の合戦で死去。
+    confidence: fact
+    source: 将門記
+  - name: 興世王
+    note: 常陸国府攻略後、坂東制圧を進言。
+    confidence: fact
+    source: 将門記
+  - name: 藤原忠平
+    note: 将門の旧主。時平の弟。
+    confidence: fact
+  - name: 藤原時平
+    note: 左大臣。道真左遷を主導したとされる。909年没。
+    confidence: fact
+  - name: 保明親王
+    note: 醍醐天皇の皇太子。923年没。
+    confidence: fact
+  - name: 醍醐天皇
+    note: 930年、清涼殿落雷の約三か月後に崩御。
+    confidence: fact
+  - name: 朱雀天皇
+    confidence: fact
+  - name: 応神天皇
+    note: 八幡神と同一視される。
+    confidence: fact
+  - name: 平貞盛
+    note: 国香の子。940年に将門を討つ。
+    confidence: fact
+  - name: 藤原秀郷
+    note: 940年に将門を討つ。
+    confidence: fact
+  - name: 寛朝
+    note: 将門調伏のため下総で不動明王の護摩を修したとされる。
+    confidence: fact
+    caution: 新勝寺開山と満願日の一致は寺伝。史実として断定しない。
+  - name: 真教
+    note: 時宗の僧。将門の霊を供養したと神田明神に伝わる。
+    confidence: scholarly
+    caution: 供養の年次は嘉元年間と延慶二年で資料が揺れる。神田明神公式由緒に合わせる。
+  - name: 徳川光圀
+    variants: [水戸黄門, 光圀]
+    note: 元禄年間に大甕神社を宿魂石上へ遷座。
+    confidence: fact
+
+deities_ep4:
+  - name: 八幡大菩薩
+    variants: [八幡, 八幡神, 大菩薩]
+    note: 将門記で「昌伎」に憑き、将門に皇位を授ける託宣を下す。
+    confidence: fact
+    source: 将門記
+  - name: 不動明王
+    confidence: fact
+
+places_ep4:
+  - name: 常陸
+    confidence: fact
+  - name: 下総
+    confidence: fact
+  - name: 下野
+    confidence: fact
+  - name: 上野国府
+    variants: [上野]
+    note: 939年12月、将門が新皇を称した場所。
+    confidence: fact
+    source: 将門記
+  - name: 坂東
+    confidence: fact
+  - name: 関東
+    confidence: fact
+  - name: 大宰府
+    confidence: fact
+  - name: 清涼殿
+    note: 930年に落雷。
+    confidence: fact
+  - name: 北野天満宮
+    variants: [北野]
+    note: 942年に多治比文子の託宣、947年に社殿。
+    confidence: fact
+  - name: 石清水八幡宮
+    note: 承平天慶の乱の鎮圧を祈願。
+    confidence: fact
+  - name: 成田山新勝寺
+    variants: [成田山, 新勝寺]
+    note: 940年開山と寺伝。
+    confidence: scholarly
+    caution: 開山の経緯・満願日の一致は寺伝として語る。
+  - name: 神田明神
+    variants: [神田神社, 神田]
+    note: 1309年に将門を奉祀、1616年に表鬼門の現在地へ遷座。1874年に祭神から外され1984年に本殿復帰。
+    confidence: fact
+    source: 神田明神由緒
+  - name: 将門塚
+    variants: [首塚]
+    location: 東京都千代田区大手町
+    caution: 首が飛来した話は将門記に無い。後世の伝説として語る。
+    confidence: fact
+  - name: 大手町
+    confidence: fact
+  - name: 江戸城
+    variants: [江戸]
+    confidence: fact
+  - name: 筑波山
+    variants: [筑波]
+    confidence: fact
+  - name: 茨城県
+    variants: [茨城]
+    confidence: fact
+  - name: つくば市
+    confidence: fact
+  - name: 樋の沢月読神社
+    variants: [樋の沢]
+    location: 茨城県つくば市樋の沢
+    note: 稲敷郡志(大正5)に「神體は平親王の守護神たりしと云ふ」。
+    confidence: fact
+    source: 稲敷郡志 八六頁
+    caution: 「と云ふ」の伝聞。将門の信仰を事実として語らない。
+  - name: 壱岐
+    confidence: fact
+
+terms_ep4:
+  - name: 将門記
+    note: 将門の乱を記す最古の軍記。成立年次・作者とも諸説。
+    confidence: fact
+    caution: 託宣の「左大臣正二位菅原朝臣」は史実の道真の官位と合わない。解釈を断定しない。写本で表記を確認。
+  - name: 新皇
+    confidence: fact
+    source: 将門記
+  - name: 位記
+    note: 位階を授ける際の文書。
+    confidence: fact
+  - name: 昌伎
+    note: 将門記で託宣を下す女性。かんなぎ。
+    confidence: fact
+  - name: 三十二相
+    note: 仏の身体に備わる三十二の特徴。託宣中の語。
+    confidence: fact
+  - name: 調伏
+    confidence: fact
+  - name: 正一位
+    confidence: fact
+  - name: 時宗
+    confidence: fact
+  - name: 江戸総鎮守
+    confidence: fact
+  - name: 表鬼門
+    confidence: fact
+  - name: 稲敷郡志
+    variants: [稲敷郡]
+    note: 大正5年刊の郡誌。
+    confidence: fact
+  - name: 平安時代
+    confidence: fact
+  - name: 鎌倉時代
+    confidence: fact
+  - name: 江戸時代
+    confidence: fact
+  - name: 江戸幕府
+    variants: [徳川]
+    confidence: fact
+
+timeline_ep4:
+  - {year: 901, label: 菅原道真 大宰府へ左遷, confidence: fact}
+  - {year: 903, label: 菅原道真 大宰府で没, confidence: fact}
+  - {year: 909, label: 藤原時平没, confidence: fact}
+  - {year: 923, label: 保明親王没／道真を右大臣に復し正二位追贈、左遷の詔を破棄, confidence: fact}
+  - {year: 930, label: 清涼殿落雷／醍醐天皇崩御, confidence: fact}
+  - {year: 935, label: 将門、伯父平国香らと合戦。国香死去, confidence: fact, source: 将門記}
+  - {year: 939, label: 将門 常陸・下野・上野の国府を攻略。上野国府で八幡大菩薩の託宣、新皇を称す, confidence: fact, source: 将門記}
+  - {year: 940, label: 2月14日 将門討死(平貞盛・藤原秀郷)／新勝寺開山(寺伝), confidence: fact}
+  - {year: 942, label: 多治比文子の託宣, confidence: fact}
+  - {year: 947, label: 北野に道真の社殿, confidence: fact}
+  - {year: 993, label: 道真に左大臣正一位追贈(のち太政大臣), confidence: fact}
+  - {year: 1309, label: 神田明神に将門を奉祀, confidence: scholarly, caution: 真教の供養年次は資料で揺れる}
+  - {year: 1616, label: 神田明神 江戸城表鬼門の現在地へ遷座, confidence: fact}
+  - {year: 1874, label: 明治天皇参拝に際し将門を祭神から外す, confidence: fact}
+  - {year: 1984, label: 将門 神田明神本殿の祭神に復帰, confidence: fact}
+
+# ------------------------------------------------------------
+# 追記 第五回(星・大甕編)
+# ------------------------------------------------------------
+people_ep5:
+  - name: 佐々宗淳
+    note: 彰考館の史臣。史料採訪で各地を歩く。侍塚古墳の発掘を担当。助さんのモデル。
+    confidence: fact
+
+deities_ep5:
+  - name: 天津甕星
+    variants: [天香香背男, 甕星香香背男, 香香背男, 甕星]
+    note: 日本書紀で唯一名のある星の神。一書第二で「天に悪しき神あり」。本文注で「唯星の神香香背男のみ服はず」。古事記には不在。
+    confidence: fact
+    source: 日本書紀 神代下 第九段
+  - name: 建葉槌命
+    variants: [倭文神, 武葉槌命, 倭文]
+    note: 倭文(織物)の神。香香背男を服させた。大甕神社・静神社の祭神。
+    confidence: fact
+    source: 日本書紀 神代下 第九段
+  - name: 経津主神
+    variants: [経津主]
+    note: 香取神宮の祭神。日本書紀で国譲りの主役の一柱。古事記には登場しない。
+    confidence: fact
+  - name: 武甕槌神
+    variants: [タケミカヅチ, 武甕槌]
+    note: 鹿島神宮の祭神。
+    confidence: fact
+
+places_ep5:
+  - name: 大甕神社
+    location: 茨城県日立市大みか町
+    note: 元は大甕山上。光圀の命で宿魂石の上へ遷座。本殿は山頂(建葉槌命)、甕星香香背男社は岩山の北西側。
+    confidence: fact
+    source: 日立市
+    caution: 遷座年は1695年(日立市)と1689年とする紹介がある。1693年の建葉槌命勧請は原典未確認。
+  - name: 宿魂石
+    note: 境内の岩山全体を指す。約5億年前のカンブリア紀の地層(日立市)。
+    confidence: fact
+    source: 日立市
+  - name: 静神社
+    variants: [静]
+    location: 茨城県那珂市
+    note: 常陸国二宮。建葉槌命を祀る。修造時に「静神宮印」銅印が見つかったと伝わる。
+    confidence: fact
+    caution: 銅印発見は「社に伝わる」の形で語る。
+  - name: 御岩神社
+    location: 茨城県日立市
+    confidence: fact
+    caution: 大甕・静との方位関係は計算中。数値を台本に出さない。
+  - name: 侍塚古墳
+    location: 栃木県大田原市湯津上
+    note: 1692年に光圀の命で発掘。出土品を記録し埋め戻し、松を植える。
+    confidence: fact
+  - name: 那須国造碑
+    confidence: fact
+  - name: 鹿島神宮
+    variants: [鹿島]
+    confidence: fact
+  - name: 香取神宮
+    variants: [香取, 楫取]
+    confidence: fact
+  - name: 要石
+    location: 鹿島神宮
+    confidence: fact
+    caution: 光圀が掘らせた話は伝説。
+  - name: 八幡の藪知らず
+    location: 千葉県市川市
+    confidence: fact
+    caution: 光圀の立ち入り、将門にまつわる由来はいずれも伝説。
+  - name: 石神
+    confidence: fact
+    caution: 宿魂石のかけらの飛来地という伝承。
+  - name: 石塚
+    confidence: fact
+  - name: 石井
+    confidence: fact
+  - name: 日立市
+    variants: [日立]
+    confidence: fact
+  - name: 栃木県
+    variants: [那須]
+    confidence: fact
+  - name: 市川
+    confidence: fact
+  - name: 千葉
+    confidence: fact
+  - name: 出雲
+    confidence: fact
+
+terms_ep5:
+  - name: 日本書紀
+    confidence: fact
+  - name: 北極星
+    confidence: fact
+
+timeline_ep5:
+  - {year: 1692, label: 光圀の命で侍塚古墳を発掘(佐々宗淳), confidence: fact}
+  - {year: 1693, label: 大甕に建葉槌命を勧請(茨城県神社誌による紹介), confidence: disputed, caution: 原典未確認}
+  - {year: 1695, label: 光圀の命で大甕神社を宿魂石の上へ遷座, confidence: fact, source: 日立市}
+
+# ------------------------------------------------------------
+# 追記 第六回(経津主・香取鹿島編)
+# ------------------------------------------------------------
+people_ep6:
+  - name: 神武天皇
+    confidence: fact
+
+deities_ep6:
+  - name: 布都御魂
+    variants: [韴霊]
+    note: 古事記神武記で天から下される剣。石上神宮の祭神。
+    confidence: fact
+    source: 古事記
+  - name: 布都怒志命
+    variants: [布都怒, 布都努志命]
+    note: 出雲国風土記に地元の神として登場。
+    confidence: fact
+    source: 出雲国風土記
+    caution: 経津主との同一性は議論あり。断定しない。
+  - name: 天鳥船神
+    variants: [天鳥船, 天鳥]
+    note: 古事記で建御雷とともに国譲りに派遣される。
+    confidence: fact
+    source: 古事記
+
+places_ep6:
+  - name: 伊勢神宮
+    variants: [伊勢]
+    note: 延喜式神名帳で「神宮」とされる三社の一。
+    confidence: fact
+  - name: 石上神宮
+    variants: [石上]
+    note: 物部氏が管理。布都御魂を祀る。
+    confidence: fact
+  - name: 春日大社
+    variants: [春日]
+    note: 藤原氏の氏神。第一殿武甕槌命、第二殿経津主命、第三殿天児屋根命、第四殿比売神。
+    confidence: fact
+  - name: 加藤洲
+    location: 千葉県香取市
+    note: 御船祭で香取神宮が鹿島の御座船を迎える御迎祭の場。
+    confidence: fact
+  - name: 利根川
+    confidence: fact
+  - name: 霞ヶ浦
+    confidence: fact
+  - name: 熊野
+    confidence: fact
+  - name: 奈良
+    confidence: fact
+
+terms_ep6:
+  - name: 出雲国風土記
+    confidence: fact
+  - name: 常陸国風土記
+    confidence: fact
+  - name: 延喜式
+    note: 神名帳で「神宮」は伊勢・鹿島・香取の三社。
+    confidence: fact
+  - name: 御船祭
+    note: 鹿島神宮の式年大祭。明治20年に午年式年化(鹿嶋市資料)。2026年は9月1〜3日、9月2日に水上渡御と加藤洲の御迎祭。
+    confidence: fact
+    caution: 午年を選んだ明治の理由は未確認。鹿島神宮の公式説明(南・正午・陽の極み)の紹介に留める。
+  - name: 式年神幸祭
+    note: 香取神宮。午年に斎行。2026年4月15日に御座船の水上渡御。
+    confidence: fact
+  - name: 香取の海
+    confidence: fact
+  - name: 奈良時代
+    confidence: fact
+
+timeline_ep6:
+  - {year: 733, label: 出雲国風土記成立, confidence: fact}
+
+# ------------------------------------------------------------
+# 追記 第七回(伊勢・月読祟り編)
+# ------------------------------------------------------------
+people_ep7:
+  - name: 井上内親王
+    variants: [井上]
+    note: 聖武天皇の皇女。母は県犬養広刀自、安積親王の同母姉。721年に5歳で斎王に卜定、11歳から約20年伊勢に仕える。光仁天皇皇后。772年に巫蠱・厭魅の罪で廃后。775年、他戸親王と同日に没。
+    confidence: fact
+    source: 続日本紀
+    caution: 月読の祟り(772年8月)との関係を正史は語らない。並置の指摘に留める。竜となって祟った話は水鏡・愚管抄などの後世の伝承。
+  - name: 他戸親王
+    note: 井上内親王の子。772年5月に廃太子。
+    confidence: fact
+  - name: 難波内親王
+    variants: [難波]
+    note: 光仁天皇の同母姉。772年8月6日に天皇が邸宅へ行幸。翌年没、井上内親王の厭魅によるとされた。
+    confidence: fact
+    source: 続日本紀
+  - name: 光仁天皇
+    confidence: fact
+  - name: 県犬養広刀自
+    note: 聖武天皇夫人。井上内親王・安積親王の母。
+    confidence: fact
+  - name: 垂仁天皇
+    confidence: fact
+  - name: 倭姫命
+    confidence: fact
+  - name: 大海人皇子
+    note: のちの天武天皇。672年、壬申の乱の途上で天照大神を望拝。
+    confidence: fact
+    source: 日本書紀
+  - name: 大来皇女
+    note: 天武天皇の皇女。斎王。
+    confidence: fact
+  - name: 持統天皇
+    variants: [持統]
+    note: 690年、内宮の第一回式年遷宮。
+    confidence: fact
+
+deities_ep7:
+  - name: イザナギ
+    variants: [伊佐奈伎命, 伊弉諾尊]
+    confidence: fact
+  - name: イザナミ
+    variants: [伊佐奈美命, 伊弉冉尊]
+    confidence: fact
+  - name: 荒祭神
+    note: 天照大神の荒御魂。
+    confidence: fact
+
+places_ep7:
+  - name: 荒祭宮
+    note: 内宮の別宮で最も格が高い。天照大神の荒御魂。
+    confidence: fact
+  - name: 月読宮
+    location: 伊勢・内宮別宮
+    note: 皇太神宮儀式帳(804)に「月讀宮一院 正殿四区」。現在の四宮並列は明治6年から。
+    confidence: fact
+    caution: 荒祭宮との方位の一致を意図として語らない。
+  - name: 月夜見宮
+    location: 伊勢・外宮別宮
+    confidence: fact
+  - name: 度会郡
+    confidence: fact
+  - name: 飯高郡
+    confidence: fact
+  - name: 度瀬山房
+    note: 772年、度会郡の神宮寺の移転先。
+    confidence: fact
+    source: 続日本紀
+  - name: 宇智郡
+    note: 井上内親王・他戸親王の幽閉地。
+    confidence: fact
+  - name: 大和
+    confidence: fact
+  - name: 山城
+    confidence: fact
+  - name: 畿内
+    confidence: fact
+
+terms_ep7:
+  - name: 別宮
+    confidence: fact
+  - name: 斎王
+    confidence: fact
+  - name: 神宮寺
+    confidence: fact
+
+timeline_ep7:
+  - {year: 672, label: 壬申の乱。大海人皇子が天照大神を望拝, confidence: fact, source: 日本書紀}
+  - {year: 690, label: 内宮第一回式年遷宮(持統天皇), confidence: fact}
+  - year: 772
+    label: 3月 井上内親王廃后／5月 他戸親王廃太子／8月6日 異常風雨、卜して伊勢月読神の祟り。荒祭神に准じ毎年9月に奉馬、荒御玉命・伊佐奈伎命・伊佐奈美命を官社に、度会郡の神宮寺を飯高郡度瀬山房へ移す
+    confidence: fact
+    source: 続日本紀 宝亀三年八月甲寅条
+  - {year: 775, label: 井上内親王・他戸親王 同日に没, confidence: fact}
+  - {year: 804, label: 皇太神宮儀式帳, confidence: fact}
+
+# ------------------------------------------------------------
+# 追記 第八回(井上内親王編)
+# ------------------------------------------------------------
+people_ep8:
+  - name: 藤原百川
+    note: 天武系の井上・他戸を排し天智系の光仁-桓武の皇位継承を確立した中心人物とする見方が有力。
+    confidence: scholarly
+    caution: 策謀説は直接の記録がない。「有力な見方」に留める。
+  - name: 山部親王
+    note: 光仁天皇の皇子。母は高野新笠。781年に即位して桓武天皇。
+    confidence: fact
+  - name: 高野新笠
+    confidence: fact
+  - name: 天智天皇
+    variants: [天智]
+    confidence: fact
+  - name: 伊予親王
+    note: 桓武天皇の皇子。807年に謀反の嫌疑で母藤原吉子とともに自死。863年の御霊会で祀られる。
+    confidence: fact
+  - name: 藤原夫人
+    note: 伊予親王の母、藤原吉子。御霊会六座の一。
+    confidence: fact
+  - name: 橘逸勢
+    note: 承和の変で配流、護送途中に没。御霊会六座の一。
+    confidence: fact
+  - name: 文室宮田麻呂
+    note: 御霊会六座の一。
+    confidence: fact
+  - name: 瀬織津姫
+    note: 大祓詞に見える水の女神。記紀神話には登場しない。荒祭宮の祭神とする中世神道書がある。
+    confidence: disputed
+    caution: 荒祭宮＝瀬織津姫は中世神道書の説。伊勢神宮の公式見解ではない。
+
+places_ep8:
+  - name: 御霊神社
+    variants: [御霊神社本宮, 霊安寺町]
+    location: 奈良県五條市霊安寺町
+    note: 井上内親王・他戸親王・早良親王を祀る。宇智郡一円の御霊神社の本宮。別宮に火雷神。
+    confidence: fact
+    caution: 社数は22社・23社と資料で揺れる。「二十社以上」で通す。火雷神＝配流途中に生まれた子は神社の伝承。
+  - name: 霊安寺
+    note: 井上内親王の霊を弔うため建立と伝わる。
+    confidence: fact
+  - name: 五條市
+    variants: [五條]
+    note: 旧宇智郡。
+    confidence: fact
+  - name: 上御霊神社
+    confidence: fact
+  - name: 下御霊神社
+    confidence: fact
+  - name: 京都
+    confidence: fact
+
+deities_ep8:
+  - name: 火雷神
+    note: 五條の御霊神社の別宮。井上内親王が配流の途中に産んだ子とする伝承。
+    confidence: scholarly
+    caution: 伝承。史料で確かめられる話ではない。
+
+terms_ep8:
+  - name: 巫蠱
+    note: 呪詛の罪。厭魅とともに律令で重罪。井上内親王の罪状。
+    confidence: fact
+  - name: 厭魅
+    confidence: fact
+  - name: 御霊信仰
+    confidence: fact
+  - name: 山陵
+    confidence: fact
+  - name: 吉野皇太后
+    note: 井上内親王への追称と伝わる。
+    confidence: scholarly
+  - name: 水鏡
+    note: 中世の歴史物語。井上内親王が竜となって祟る話を載せる。
+    confidence: fact
+  - name: 愚管抄
+    confidence: fact
+  - name: 大祓詞
+    confidence: fact
+
+timeline_ep8:
+  - {year: 717, label: 井上内親王 誕生, confidence: fact}
+  - {year: 770, label: 白壁王が光仁天皇として即位。井上内親王が皇后に, confidence: fact}
+  - {year: 773, label: 難波内親王没。井上内親王の厭魅によるとされ母子を宇智郡に幽閉, confidence: fact}
+  - {year: 776, label: 六百人の僧に読経させ母子の霊を慰める, confidence: scholarly}
+  - {year: 777, label: 勅使を宇智郡に遣わし墓を改葬、「御墓」と称し墓守を置く, confidence: scholarly}
+  - {year: 781, label: 桓武天皇即位, confidence: fact}
+  - year: 800
+    label: 井上内親王を皇后に復し、墓を山陵とする。霊安寺・御霊神社の創建につながる
+    confidence: fact
+    caution: 吉野皇太后の追称は伝承を含む。典拠は日本後紀の範囲で確認。
+
+# ------------------------------------------------------------
+# 追記 「姉は海へ帰った」回
+# ------------------------------------------------------------
+# ============================================================
+# 追記: 番外編「姉は海へ帰った」(玉前の姉妹と欠史八代の玉)
+# 既存の facts.yaml の同名セクションに追記してください
+# ============================================================
+people_tamasaki:
+  - {name: 神武天皇, confidence: fact}
+  - {name: 綏靖天皇, variants: [綏靖, 神渟名川耳], note: 書紀の国風諡号 神渟名川耳尊, confidence: fact, source: 日本書紀}
+  - {name: 安寧天皇, variants: [安寧, 磯城津彦玉手看, 師木津日子玉手見], note: 書紀 磯城津彦玉手看尊／記 師木津日子玉手見命, confidence: fact, source: 日本書紀／古事記}
+  - {name: 懿徳天皇, variants: [懿徳, 大日本彦耜友], confidence: fact, source: 日本書紀}
+  - {name: 孝昭天皇, variants: [孝昭, 観松彦香殖稲], confidence: fact, source: 日本書紀}
+  - {name: 孝安天皇, variants: [孝安, 日本足彦国押人], confidence: fact, source: 日本書紀}
+  - {name: 孝霊天皇, variants: [孝霊, 大日本根子彦太瓊, 賦斗邇], note: 書紀 大日本根子彦太瓊尊／記 大倭根子日子賦斗邇命, confidence: fact, source: 日本書紀／古事記}
+  - {name: 孝元天皇, variants: [孝元, 大日本根子彦国牽], confidence: fact, source: 日本書紀}
+  - {name: 開化天皇, variants: [開化, 稚日本根子彦大日日], confidence: fact, source: 日本書紀}
+  - {name: 敏達天皇, variants: [敏達, 渟中倉太珠敷], confidence: fact, source: 日本書紀}
+  - {name: 天武天皇, variants: [天武, 天渟中原瀛真人], note: 記紀編纂を命じた, confidence: fact}
+  - {name: 持統天皇, variants: [持統], confidence: fact}
+  - {name: 文武天皇, variants: [文武], confidence: fact}
+  - {name: 元明天皇, variants: [元明], confidence: fact}
+  - {name: 元正天皇, variants: [元正], confidence: fact}
+  - name: 渟名底仲媛
+    note: 安寧の皇后。書紀では事代主神の孫・鴨王の娘。
+    confidence: disputed
+    source: 日本書紀 安寧紀
+    caution: 古事記では師木県主波延の娘・阿久斗比売とされ、出自が記紀で食い違う。書紀の記述として紹介する。
+  - {name: 鴨王, confidence: fact, source: 日本書紀}
+  - {name: 賀茂真淵, note: 萬葉考で沼名河を綏靖・天武の諡号と結びつけた, confidence: fact}
+  - {name: 山幸彦, variants: [火遠理, 彦火火出見], confidence: fact}
+
+deities_tamasaki:
+  - name: 豊玉姫
+    variants: [豊玉毘売, 豊玉姫命, トヨタマヒメ]
+    note: 海神の娘。出産の姿(記=八尋わに／書紀=竜)を見られ海へ帰る。神武の父方の祖母。
+    confidence: fact
+    source: 古事記／日本書紀
+  - name: 玉依姫
+    variants: [玉依毘売, 玉依姫命, 玉依媛]
+    note: 豊玉姫の妹。鵜葺草葺不合を養育し、のち妻となり神武を産む。
+    confidence: fact
+    caution: 下鴨神社の玉依媛(賀茂建角身の娘)とは別の神。同名を同一視しない。
+  - {name: 鵜葺草葺不合, variants: [鵜茅葺不合, ウガヤフキアエズ], confidence: fact}
+  - {name: 事代主神, variants: [事代主], confidence: fact}
+  - {name: 前玉命, note: 大日本国一宮記が玉前神社の祭神とする名, confidence: scholarly}
+  - {name: 瓊瓊杵尊, variants: [瓊瓊杵], confidence: fact}
+  - {name: 天の瓊矛, variants: [天瓊矛], confidence: fact}
+  - {name: 海神, confidence: fact}
+
+places_tamasaki:
+  - name: 玉前神社
+    variants: [一宮玉前神社]
+    location: 千葉県長生郡一宮町一宮
+    note: 上総国一宮。延喜式名神大社。祭神 玉依姫命。文献上は一座。古社記に鵜葺草葺不合の名を併記。永禄年間の戦火で記録焼失。
+    confidence: fact
+    source: 延喜式神名帳／社伝
+  - name: 椎木玉前神社
+    variants: [椎木]
+    location: 千葉県いすみ市岬町椎木
+    note: 村社。主祭神 豊玉姫命。上総十二社の一。
+    confidence: fact
+  - name: 玉崎神社
+    variants: [中原玉崎神社, 中原]
+    location: 千葉県いすみ市岬町中原
+    note: 豊玉姫命・鵜葺草葺不合命。1707年に旧地から椎木と二か所に分かれたと伝わる。
+    confidence: disputed
+    caution: 「一宮の本宮」「物部一族の創建」「房総三大神社」はいずれも伝承・出典不詳。「そう伝わる」で語る。
+  - {name: 南宮神社, location: 千葉県長生郡一宮町宮原, confidence: fact}
+  - {name: 太東崎, note: 玉依姫上陸の地と伝わる, confidence: fact}
+  - {name: 一宮町, confidence: fact}
+  - {name: いすみ市, confidence: fact}
+  - {name: 岬町, confidence: fact}
+  - {name: 上総, variants: [上総国], confidence: fact}
+  - {name: 千葉, confidence: fact}
+  - {name: 外房, confidence: fact}
+  - {name: 越後, confidence: fact}
+  - {name: 沼河, confidence: scholarly}
+  - {name: 糸魚川, confidence: fact}
+  - {name: 伊勢, confidence: fact}
+
+terms_tamasaki:
+  - {name: 欠史八代, note: 綏靖〜開化。系譜・宮・陵のみで事績がほとんどない, confidence: fact}
+  - {name: 国風諡号, confidence: fact}
+  - name: 上総十二社祭り
+    variants: [十二社祭り, 十二社]
+    note: 玉依姫上陸の伝承に基づき一族の神々が年に一度集う浜降り神事。9月13日例大祭。
+    confidence: fact
+    caution: 807年(大同2年)創始は伝承。「といわれる」で語る。
+  - name: 沼名河の底なる玉
+    variants: [沼名河, ぬな川]
+    note: 万葉集巻十三。賀茂真淵は綏靖・天武の諡号の「ぬな」と結ぶ。越後国沼河郷の川とする説もある。
+    confidence: scholarly
+    source: 萬葉集 巻13・3247
+  - {name: 萬葉考, confidence: fact}
+  - {name: 万葉集, confidence: fact}
+  - {name: 大日本国一宮記, confidence: fact}
+  - {name: 延喜式, confidence: fact}
+  - {name: 名神大社, confidence: fact}
+  - {name: 翡翠, confidence: fact}
+  - name: 大日本根子彦
+    variants: [ヤマトネコ, やまとねこひこ]
+    note: 孝霊・孝元・開化の諡号に共通。持統・文武・元明・元正の諡号にも「ヤマトネコ」がある。
+    confidence: scholarly
+    caution: 欠史八代の諡号が記紀編纂期に整えられたとする見方の根拠。「見方がある」で語る。
+  - {name: 古事記, confidence: fact}
+  - {name: 日本書紀, confidence: fact}
+  - {name: 物部氏, variants: [物部], confidence: fact}
+
+timeline_tamasaki:
+  - year: 807
+    label: 上総十二社祭りの始まりと伝わる(大同2年)
+    confidence: scholarly
+    caution: 伝承上の始まり。断定しない。
+  - year: 1707
+    label: 中原玉崎神社・椎木玉前神社が旧地から二か所に遷座したと伝わる
+    confidence: disputed
+    caution: 現地の由緒書きで年と経緯を要確認。
+
+hypotheses_tamasaki:
+  - id: H-T1
+    claim: 玉前の姉妹で、姉(豊玉姫)は記録の外に置かれ、妹だけが一座として残った
+    confidence: hypothesis
+    keywords: [村社, 一座, 格を下げて]
+    phrasing: "構図としては同じ / 意図の記録はない"
+  - id: H-T2
+    claim: 欠史八代の諡号の玉・瓊・渟名は、神武の母方(海神の娘)の玉を皇統の名に通したものである
+    confidence: hypothesis
+    keywords: [玉手看, 太瓊, 渟名, 玉の天皇]
+    phrasing: "そう読むこともできる / 並んでいる、まで"
+
+# --- validate.py の指摘により補充(既存台帳に同名があれば不要) ---
+people_tamasaki2:
+  - {name: 井上内親王, note: 次回予告。後世、竜となって祟ったと語られる, confidence: fact}
+deities_tamasaki2:
+  - {name: イザナギ, variants: [伊佐奈伎命, 伊弉諾], confidence: fact}
+  - {name: イザナミ, variants: [伊佐奈美命, 伊弉冉], confidence: fact}
+  - {name: 浦島太郎, note: 昔話。山幸彦説話との類似が指摘される, confidence: scholarly}
+places_tamasaki2:
+  - {name: 関東, confidence: fact}
+  - {name: 香取, variants: [香取神宮], confidence: fact}
+  - {name: 鹿島, variants: [鹿島神宮], confidence: fact}
+
+# ------------------------------------------------------------
+# 追記 「天気を操る呪術」回
+# ------------------------------------------------------------
+# ============================================================
+# 第四回「天気を操る呪術」用 facts.yaml 追記案
+# validate.py の指摘(52件)をもとに起こした下書き。
+# 各 *_extra セクションの末尾に貼り付けて使う。
+# hypotheses は運用ルールどおり書いていない(末尾のメモ参照)。
+# ============================================================
+
+people_tenki:
+  - name: 空海
+    variants: [弘法大師]
+    note: 東寺。824年、神泉苑で請雨を修したと伝わる。
+    confidence: fact
+    caution: 守敏との雨乞い対決は伝説。史実として語らない。
+  - name: 守敏
+    note: 西寺の僧。空海との祈雨対決の相手として説話に登場。
+    confidence: disputed
+    caution: 対決譚は後世の説話。実像は不明な点が多い。
+  - name: 安倍晴明
+    note: 陰陽師。五龍祭で雨を降らせたと伝わる。
+    confidence: fact
+  - name: 亀山上皇
+    note: 元寇に際し伊勢などに異国降伏を祈願。後醍醐天皇の祖父(亀山→後宇多→後醍醐)。
+    confidence: fact
+    caution: 「身を以て国難に代わらん」の願文は伝承。「と伝えられる」で語る。
+  - name: 叡尊
+    note: 西大寺を中興した律僧。弘安の役中、石清水八幡宮で異国降伏の祈祷。
+    confidence: fact
+  - name: 後醍醐天皇
+    variants: [後醍醐]
+    confidence: fact
+  - name: 文観
+    note: 後醍醐天皇の護持僧。西大寺流の律僧から出る。
+    confidence: fact
+  - name: 神功皇后
+    confidence: fact
+
+deities_tenki:   # ※validate.py は deities_extra を読まない。deities に入れるか、validate.py の section 一覧に追加
+  - name: 善女龍王
+    note: 空海が天竺の無熱池から勧請したと伝わる龍。
+    confidence: fact
+  - name: 八幡神
+    confidence: fact
+  - name: 級長津彦
+    variants: [級長戸辺, シナツヒコ]
+    note: 風の神。龍田の天御柱命・国御柱命と同神とされ、伊勢の風日祈宮にも祀られる。
+    confidence: scholarly
+    caution: 龍田との同一視は社伝・通説ベース。収録前に原典確認。
+
+places_tenki:
+  - name: 丹生川上神社
+    variants: [丹生川上]
+    location: 奈良県吉野郡
+    note: 祈雨に黒馬、止雨に白馬・赤馬を奉献。
+    confidence: fact
+  - name: 貴船神社
+    variants: [貴船]
+    location: 京都市左京区
+    confidence: fact
+  - name: 東寺
+    confidence: fact
+  - name: 西大寺
+    confidence: fact
+  - name: 龍田大社
+    variants: [龍田]
+    location: 奈良県生駒郡三郷町
+    note: 風神。675年、天武天皇が広瀬とともに祭祀を始めさせる。
+    confidence: fact
+  - name: 広瀬
+    note: 広瀬大社(水神)。龍田と対で祀られる。
+    confidence: fact
+  - name: 伊勢神宮
+    confidence: fact
+  - name: 風日祈宮
+    location: 伊勢神宮内宮
+    note: 級長津彦・級長戸辺を祀る。元寇の神風の功により1293年に宮号。
+    confidence: fact
+    caution: 元記事に無い補強。昇格年と経緯を原典で確認してから収録。
+  - name: 石清水八幡宮
+    variants: [石清水八幡]
+    confidence: fact
+  - name: 八尾
+    note: 富山市。おわら風の盆(9月1〜3日)。
+    confidence: fact
+  - name: 諏訪
+    note: 薙鎌の習俗。
+    confidence: fact
+
+terms_tenki:
+  - name: 請雨経法
+    confidence: fact
+  - name: 五龍祭
+    confidence: fact
+  - name: 延喜式
+    note: 龍田風神祭祝詞を収める。
+    confidence: fact
+  - name: 八幡愚童訓
+    note: 八幡神の霊験を説く。神功皇后の干珠・満珠説話を含む。
+    confidence: fact
+  - name: 干珠
+    variants: [満珠]
+    confidence: fact
+  - name: 神風
+    confidence: fact
+  - name: 蒙古襲来
+    variants: [元寇]
+    confidence: fact
+  - name: 異国降伏
+    confidence: fact
+  - name: 祇園祭
+    confidence: fact
+  - name: おわら風の盆
+    confidence: fact
+    caution: 風鎮めの意味づけは「と言われる」に留める。
+  - name: 薙鎌
+    confidence: fact
+    caution: 風を切る道具との解釈は「とも言われる」に留める。
+  - name: 日本書紀
+    confidence: fact
+
+timeline_tenki:
+  - year: 675
+    label: 天武天皇、龍田の風神・広瀬の大忌神の祭祀を始めさせる
+    confidence: fact
+    source: 日本書紀
+  - year: 763
+    label: 丹生川上の神に黒毛馬を奉る(旱)
+    confidence: fact
+    source: 続日本紀 天平宝字七年
+  - year: 824
+    label: 神泉苑で空海が請雨を修したと伝わる(守敏との対決譚)
+    confidence: disputed
+    caution: 対決は伝説。
+  - year: 1274
+    label: 文永の役
+    confidence: fact
+    caution: 撤退理由を嵐と断定しない。研究者間で見解が分かれる。
+  - year: 1281
+    label: 弘安の役。閏7月1日の暴風雨で元軍の船団が壊滅
+    confidence: fact
+
+# ------------------------------------------------------------
+# stoplist.txt に入れる候補(一般地名・時代名で台帳管理が不要なもの)
+#   京都 奈良 九州 吉野 二条 三郷町 富山 長野 中国 モンゴル 平安時代
+#   弘安 文永   ← 「弘安の役」「文永の役」の分割片。terms に「弘安の役」を足す手もある
+#
+# hypotheses に手で登録してほしい二点(文言は十湖さんの判断で)
+#   - 起こす祈りと鎮める祈りは同一神・同一技術の表裏
+#   - 後醍醐・文観の呪詛は元寇の異国降伏祈祷の延長にある
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+# 追記 「日月神示を書いたのは誰か」回
+# ------------------------------------------------------------
+# ============================================================
+# facts.yaml 追記分 — 「日月神示を書いたのは誰か」回
+# ------------------------------------------------------------
+# 既存の facts.yaml の各セクション末尾にマージしてください。
+# confidence の運用は既存と同じ。
+#   fact       史料・記録に明記。断定してよい。
+#   scholarly  学説として存在。「~という見方がある」。
+#   hypothesis 自分の仮説。「~と読める」。断定禁止。
+#   disputed   異説あり／記録に不整合。要注意。
+# ============================================================
+
+people_magata:
+  - name: 岡本天明
+    reading: おかもとてんめい
+    note: 画家。1944年6月10日、麻賀多神社摂社で自動書記を始めたとされる。大本の周辺にいた。
+    confidence: fact
+    caution: 生没年・経歴の細部は資料によって差がある。人物評価には踏み込まない。
+
+  - name: 出口なお
+    note: 大本の開祖。1892年に神がかりし「お筆先」を書き始めたとされる。
+    confidence: fact
+    caution: 神がかりの年齢表記は数え／満で一歳ずれる。台本では年齢を出さない。
+
+  - name: 出口王仁三郎
+    note: 出口なおの娘婿。仮名書きのお筆先に漢字を当てて『大本神諭』として編纂。
+    confidence: fact
+
+deities_magata:
+  - name: 天之日津久神
+    variants: [天之日月神, 天日津久]
+    note: 日月神示で語ったとされる神。麻賀多神社摂社の祭神。「一柱ではない」「一柱でもある」と自ら名乗る。
+    confidence: disputed
+    caution: 「宇宙根源の神」という通説を肯定も全否定もしない。系譜上の位置の話に留める。表記に「天之日月神」の異同あり。
+
+  - name: 国之常立神
+    variants: [国常立尊, 国之常立尊]
+    note: 神世七代の最初。名に初めて「国」の字が現れる神。大本・日月神示の中心的神格。
+    confidence: fact
+
+  - name: 天之御中主神
+    variants: [天御中主, アメノミナカヌシ]
+    note: 造化三神の首座。延喜式神名帳に祀る社の記載がなく、近世の妙見習合以降に顕現。
+    confidence: fact
+    caution: 「記録が無い」ことを「信仰が無かった」と言い換えないこと。
+
+  - name: 意富加牟豆美命
+    variants: [オホカムツミ, オホカムツミノ神, 意富加牟豆美神]
+    note: 黄泉比良坂で追手を退けた桃の実に与えられた神名。単独で祀る社はほぼ無い。
+    confidence: fact
+    source: 古事記
+    caution: 「後付けの神」と断じない。「事後的に名が与えられた」と記述する。
+
+  - name: 北辰妙見尊星王
+    note: 千葉神社の主祭神。天之御中主神と同一視される。近世の妙見習合による。
+    confidence: fact
+
+  - name: 稚産霊命
+    reading: わくむすひのみこと
+    note: 麻賀多神社(台方)の主祭神とされる。
+    confidence: disputed
+    caution: 社伝・比定に議論がある。収録前に由緒書きで確認すること。
+
+places_magata2:
+  - name: 麻賀多神社
+    location: 千葉県成田市台方
+    note: 印旛沼周辺に同名社が集中する。本殿裏手に摂社・天之日津久神社。
+    confidence: fact
+    caution: 式内社比定・印旛国造伝承は「伝わる」に留める。同名社の数を言うなら出典必須。
+
+  - name: 天之日津久神社
+    location: 麻賀多神社(台方)境内
+    note: 1944年6月10日の自動書記の現場とされる摂社。
+    confidence: fact
+
+  - name: 千葉神社
+    location: 千葉市中央区
+    note: 北辰妙見尊星王を主祭神とする。天之御中主神と同一視。
+    confidence: fact
+
+  - name: 桃川神社
+    location: 新潟県村上市
+    note: 意富加牟豆美命を単独で祀る数少ない例。
+    confidence: fact
+    caution: 「桃」への信仰が先行し記紀神名が後から当てられた可能性がある、は仮説。
+
+  - name: 等彌神社
+    reading: とみじんじゃ
+    location: 奈良県桜井市
+    note: 天照大神を主祭神とし、境内の桃神池にオホカムツミを祀る。
+    confidence: fact
+
+  - name: 黄泉比良坂
+    note: 古事記で伊邪那岐命が桃の実を投げ追手を退けた場所。
+    confidence: fact
+    source: 古事記
+
+  - name: 印旛沼
+    location: 千葉県
+    confidence: fact
+
+terms_magata2:
+  - name: 日月神示
+    variants: [ひふみ神示]
+    note: 1944年から約17年にわたる自動書記の記録。漢数字と記号で綴られる。
+    confidence: disputed
+    caution: 巻数の数え方に異同あり(三十九巻／三十七巻＋補巻など)。数を断定せず「三十巻を超える」と幅を持たせる。
+
+  - name: 扶乩
+    reading: ふけい
+    note: 中国由来の自動書記的な占術。
+    confidence: fact
+
+  - name: 審神者
+    reading: さにわ
+    note: 神託の真偽を見極める役。天明は扶乩の実演会でこれを務めたとされる。
+    confidence: fact
+
+  - name: お筆先
+    note: 出口なおによる自動書記。仮名主体。約27年、半紙約20万枚と伝わる。
+    confidence: fact
+    caution: 枚数は伝承値。「と伝わる」を外さない。
+
+  - name: 大本
+    note: 出口なおを開祖とする教団。日月神示の書き手はこの周辺にいた。
+    confidence: fact
+    caution: 教団の評価・弾圧史には踏み込まない。
+
+  - name: 自動書記
+    confidence: fact
+
+  - name: 妙見菩薩
+    note: 北極星を神格化した仏。近世に天之御中主神と習合。
+    confidence: fact
+
+timeline_magata2:
+  - year: 1892
+    label: 出口なおが神がかりし「お筆先」を書き始めたとされる
+    confidence: fact
+    caution: 年齢表記は数え／満で差が出る。
+
+  - year: 1944
+    label: 6月10日、麻賀多神社摂社での自動書記。日月神示の始まりとされる
+    detail: 同年4月の扶乩実演会で神名のみが先に示され、後に社が特定されたと伝わる。
+    confidence: disputed
+    caution: 4月の実演会の日付・神名表記は要確認。
+
+hypotheses_magata:
+  - id: H6
+    claim: 天之日津久神が名乗った神格は、いずれも単独の社を持たない「寄り添う神」であり、語り口と祭祀実態が一致している
+    confidence: hypothesis
+    keywords: [オホカムツミ, 単独, 間借り, 一柱ではない]
+    phrasing: "一致している / そう読める"
+
+  - id: H7
+    claim: 天之日津久神は宇宙根源神ではなく、天から地への回路が開く結節点に位置する
+    confidence: hypothesis
+    keywords: [宇宙根源, 国之常立, 結節点, 回路]
+    phrasing: "系譜に照らすと位置が一段違う / 通説を誤りとは言わない"
+
+  - id: H8
+    claim: 根源神(天之御中主)は常に代理や習合を通してしか顕現していない
+    confidence: hypothesis
+    keywords: [天之御中主, 妙見, 代理, 名で語っていない]
+    phrasing: "記録上そうなっている / 信仰が無かったとは言わない"
+
+  - id: H9
+    claim: 1944年の自動書記の現場は、月の最北出方位に沿う社の軸の帯上にある
+    confidence: hypothesis
+    keywords: [天城, 五十度, 五十四度, 月の出, 方位角]
+    phrasing: "配置の事実であって意図の証明ではない"
+
+# ------------------------------------------------------------
+# 追記 「封印が解けつつある」回
+# ------------------------------------------------------------
+# ============================================================
+# facts.yaml 追記候補 — 番外編「封印が解けつつある」
+# ------------------------------------------------------------
+# 既存 facts.yaml の同名セクションの末尾に貼ってください。
+# hypotheses は README の方針どおり入れていません。人間が書く。
+# caution の付いたものは、登録前に出典を確認してください。
+# ============================================================
+
+people_fuin:
+  - name: 応神天皇
+    note: 八幡神とされる。宇佐神宮一之御殿。
+    confidence: fact
+  - name: 神功皇后
+    note: 宇佐神宮三之御殿。
+    confidence: fact
+  - name: 神武天皇
+    confidence: fact
+  - name: 菟狹津彦
+    variants: [菟狹津媛, 菟狹]
+    note: 日本書紀神武紀。菟狹国造の祖。
+    confidence: fact
+    source: 日本書紀 神武紀
+  - name: 卑弥呼
+    note: 比売大神の比定説の一つとしてのみ登場。
+    confidence: fact
+  - name: 水戸光圀
+    note: 八幡の藪知らずに入って迷ったという伝承。
+    confidence: fact
+    caution: 藪知らずの逸話は伝承。事実として語らない。
+  - name: 天海
+    note: 家康の宗教顧問。寛永寺を開く。
+    confidence: fact
+  - name: 滝沢馬琴
+    note: 『兎園小説』にうつろ舟の話を収める。
+    confidence: fact
+  - name: ジャック・パーソンズ
+    variants: [ジャック, パーソンズ]
+    note: JPL創設メンバーの一人。OTOのアガペー・ロッジを率いる。1952年、自宅の爆発事故で死去。
+    confidence: fact
+  - name: 藤原四兄弟
+    note: 藤原四子と同じ。737年に全員死去。
+    confidence: fact
+  - name: 浦島太郎
+    note: 山幸彦説話との同型性は学説。
+    confidence: fact
+  - name: 源氏
+    confidence: fact
+
+deities_fuin:
+  - name: 比売大神
+    note: 宇佐神宮二之御殿(中央)。神社公式は宗像三女神。卑弥呼説・地主神説など諸説。
+    confidence: disputed
+    caution: 正体を断定しない。「名前だけ消した」は仮説として語る。
+  - name: 宗像三女神
+    confidence: fact
+  - name: 牛頭天王
+    note: 祇園社の祭神。明治の神仏分離でスサノオに一本化。インド・中国での信仰記録はほぼ確認されない。
+    confidence: scholarly
+    caution: 「日本にしか存在しない」と断定せず、「日本で組み上げられたという見方が強い」に留める。
+  - name: バアル
+    variants: [ベルゼブブ, バアル・ゼブブ]
+    note: ウガリット神話の嵐神。バアル・ゼブブ(列王記)がベルゼブブの語源。
+    confidence: fact
+    caution: 牛頭天王との接続はL3。図像一致を事実として言わない。
+  - name: タケミカヅチ
+    variants: [武甕槌]
+    confidence: fact
+  - name: フツヌシ
+    variants: [経津主]
+    confidence: fact
+  - name: ディオニュソス
+    confidence: fact
+
+places_fuin:
+  - name: 宇佐神宮
+    variants: [宇佐]
+    note: 八幡の総本宮。日本書紀に社としての記載なし。正史初出は続日本紀天平九年の奉幣。
+    confidence: fact
+    caution: 737年奉幣は新羅への報告目的。四子の死と結びつけない。
+  - name: 一之御殿
+    variants: [二之御殿, 三之御殿]
+    confidence: fact
+  - name: 八幡の藪知らず
+    variants: [市川市八幡, 八幡]
+    location: 千葉県市川市八幡
+    note: 禁足地。約18m四方とされる。
+    confidence: fact
+    caution: 寸法の出典を確認。光圀・将門の由来は伝承として語る。
+  - name: 八坂神社
+    variants: [祇園社, 祇園]
+    confidence: fact
+  - name: 祇園精舎
+    confidence: fact
+  - name: 寛永寺
+    variants: [寛永]
+    location: 東京都台東区上野
+    confidence: fact
+  - name: 天城山
+    variants: [天城]
+    note: 天城モデルの原点(34.920N, 139.018E)。
+    confidence: fact
+  - name: 鹿島神宮
+    variants: [鹿島, 大鳥居]
+    note: 2011年3月11日に石の大鳥居が倒壊。境内の杉で再建。
+    confidence: fact
+    caution: 再建資金の内訳は要確認。
+  - name: 香取神宮
+    variants: [香取]
+    confidence: fact
+  - name: 筑波山
+    variants: [筑波, つくば]
+    confidence: fact
+  - name: 筑波大学
+    confidence: fact
+  - name: 産総研
+    confidence: fact
+  - name: 筑波宇宙センター
+    confidence: fact
+  - name: 神栖市
+    note: 舎利浜がうつろ舟漂着地の候補。
+    confidence: disputed
+    caution: 漂着地の比定は一文書の地名による候補。距離の数字は座標確定後に。
+  - name: 大湯環状列石
+    location: 秋田県鹿角市
+    confidence: fact
+  - name: 利根川
+    confidence: fact
+  - name: 住吉
+    confidence: fact
+  - name: 伊勢
+    confidence: fact
+  - name: 江戸
+    variants: [東京, 上野, 茨城, 常陸, 千葉, 京都, 九州, 伊豆, 秋田]
+    note: 一般地名(まとめて登録)。
+    confidence: fact
+  - name: 中国
+    variants: [インド, シリア, アメリカ, 新羅]
+    note: 一般地名・国名(まとめて登録)。
+    confidence: fact
+
+terms_fuin:
+  - name: 日本書紀
+    confidence: fact
+  - name: 隼人
+    note: 720年に大反乱。宇佐の放生会はその霊を慰めるためと伝わる。
+    confidence: fact
+  - name: 祇園祭
+    note: 869年、神泉苑に矛66本を立てたのが起源と伝わる。
+    confidence: scholarly
+    caution: 起源は社伝。863年の神泉苑御霊会(台帳既存)と混同しない。
+  - name: 土星
+    note: 魔方陣では3×3(合計45)。6×6(合計666)は太陽。
+    confidence: fact
+  - name: アルデバラン
+    note: 赤緯約+16.5°。すばるは約+24°。
+    confidence: fact
+  - name: パリ五輪
+    note: 2024年開会式にディオニュソスを思わせる演出。議論を呼ぶ。
+    confidence: fact
+  - name: 明治二十年
+    note: 鹿島御船祭が午年の式年祭となる。
+    confidence: fact
+    source: 鹿嶋市資料
+  - name: 兎園小説
+    confidence: fact
+  - name: 平安初期
+    confidence: fact
+  - name: 日本地図
+    confidence: fact
+  - name: 火星移住
+    confidence: fact
+  - name: 昭和
+    confidence: fact
+
+timeline_fuin:
+  - year: 723
+    label: 月Major Standstill極大(計算値)
+    confidence: fact
+    source: 18.61年周期の逆算
+  - year: 812
+    label: 日本後紀 住吉・香取・鹿島の二十年一度の改作
+    confidence: fact
+    source: 日本後紀 弘仁三年
+  - year: 816
+    label: 月Major Standstill極大(計算値)
+    confidence: fact
+    source: 18.61年周期の逆算
+  - year: 869
+    label: 祇園御霊会の起源とされる年(社伝)
+    confidence: scholarly
+    caution: 社伝。断定しない。
+  - year: 1803
+    label: 常陸国うつろ舟漂着(享和三年)
+    confidence: fact
+    caution: 記録の存在は事実。出来事の実在は語らない。
+  - year: 1952
+    label: ジャック・パーソンズ死去
+    confidence: fact
+  - year: 2011
+    label: 東日本大震災 鹿島神宮大鳥居倒壊
+    confidence: fact
+  - year: 2024
+    label: パリ五輪
+    confidence: fact
+  - year: 2025
+    label: 月Major Standstill極大期
+    confidence: fact
+  - year: 2026
+    label: 午年 香取式年神幸祭(4月)・鹿島御船祭(9月)
+    confidence: fact
+
+# --- stoplist.txt に追加(形態素の分割ミス) ---
+# 四章宇佐
+# 六章天海
+# 将門編
+# アメリカ支部
