@@ -1,6 +1,61 @@
 {
-  "generated_at": "2026-12-08T23:14:36",
+  "generated_at": "2026-12-10T02:34:22",
   "quakes": [
+    {
+      "time": "2026/12/10 10:00:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 2.8,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 252.37,
+      "dir16": "WSW",
+      "distance_km": 849.2,
+      "matches": []
+    },
+    {
+      "time": "2026/12/10 00:12:00",
+      "place": "石川県能登地方",
+      "mag": 2.6,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 324.9,
+      "dir16": "NW",
+      "distance_km": 325.9,
+      "matches": []
+    },
+    {
+      "time": "2026/12/09 23:12:00",
+      "place": "宮古島近海",
+      "mag": 3.4,
+      "depth": 40.0,
+      "max_scale": "1",
+      "bearing": 233.16,
+      "dir16": "SW",
+      "distance_km": 1763.5,
+      "matches": []
+    },
+    {
+      "time": "2026/12/09 20:34:00",
+      "place": "石川県能登地方",
+      "mag": 3.1,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 323.71,
+      "dir16": "NW",
+      "distance_km": 317.0,
+      "matches": []
+    },
+    {
+      "time": "2026/12/09 18:10:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 2.6,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 252.83,
+      "dir16": "WSW",
+      "distance_km": 836.3,
+      "matches": []
+    },
     {
       "time": "2026/12/09 05:42:00",
       "place": "岩手県沖",
@@ -1111,67 +1166,6 @@
           "note": ""
         }
       ]
-    },
-    {
-      "time": "2026/11/25 01:40:00",
-      "place": "大隅半島東方沖",
-      "mag": 3.9,
-      "depth": 30.0,
-      "max_scale": "1",
-      "bearing": 240.88,
-      "dir16": "WSW",
-      "distance_km": 819.3,
-      "matches": []
-    },
-    {
-      "time": "2026/11/25 00:17:00",
-      "place": "薩摩半島西方沖",
-      "mag": 1.8,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 247.95,
-      "dir16": "WSW",
-      "distance_km": 890.3,
-      "matches": []
-    },
-    {
-      "time": "2026/11/24 21:07:00",
-      "place": "福島県沖",
-      "mag": 4.0,
-      "depth": 20.0,
-      "max_scale": "1",
-      "bearing": 38.41,
-      "dir16": "NE",
-      "distance_km": 297.7,
-      "matches": [
-        {
-          "name": "布施弁天",
-          "diff": 0.72,
-          "note": ""
-        }
-      ]
-    },
-    {
-      "time": "2026/11/24 20:58:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 3.4,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 252.37,
-      "dir16": "WSW",
-      "distance_km": 849.2,
-      "matches": []
-    },
-    {
-      "time": "2026/11/24 17:21:00",
-      "place": "徳島県北部",
-      "mag": 3.1,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 259.15,
-      "dir16": "W",
-      "distance_km": 432.8,
-      "matches": []
     }
   ]
 }
