@@ -123,6 +123,8 @@
           <span>摩周湖＝鏡</span><span>普賢岳＝剣</span><span>天城＝勾玉</span>
         </div>
       </div>
+      <div class="jt-wrap">
+      <a class="mashu-go" href="https://iwato-oku.pages.dev/" rel="nofollow noopener"><i aria-hidden="true"></i>摩周湖に行ってみる</a>
       <svg class="jp-tri" viewBox="0 0 400 420" role="img" aria-label="日本地図の上に、摩周湖（鏡）・普賢岳（剣）・天城（勾玉）を結ぶ三角形と、その重心（能登沖）を示した図">
         <defs>
           <radialGradient id="jtFade" cx="62%" cy="52%" r="62%"><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -139,10 +141,24 @@
         <g class="jt-pt" style="--d:.8s"><circle cx="234.6" cy="305.4" r="8" fill="#6fd1a8"/><text x="244.6" y="333.4">天城（勾玉）</text></g>
         <g class="jt-pt jt-c" style="--d:1.9s"><circle cx="204.9" cy="246.9" r="6.5" fill="#f07aa0"/><text x="192.9" y="234.9" text-anchor="end">重心＝能登沖</text></g>
       </svg>
+      </div>
     </div>
   </section>
 
   <style>
+/* 摩周湖への入口（地図の右上） */
+.jt-wrap{position:relative;justify-self:center;width:100%;max-width:440px;padding-top:54px}
+.mashu-go{position:absolute;top:0;right:0;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px 9px 12px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.06em;
+  color:#fff0c8;background:linear-gradient(135deg,#0b3557,#176b91);border:1px solid rgba(220,198,154,.8);
+  box-shadow:0 0 0 0 rgba(159,224,240,.55),0 6px 16px rgba(8,44,73,.45);animation:mashuPulse 3s ease-in-out infinite}
+.mashu-go i{width:18px;height:18px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle,#fff0c8 0 20%,rgba(220,198,154,.95) 21% 30%,transparent 31% 50%,rgba(159,224,240,.8) 51% 58%,transparent 59%)}
+.mashu-go::after{content:"";position:absolute;right:38px;top:100%;width:1px;height:46px;
+  background:linear-gradient(#dcc69a,rgba(159,224,240,0))}
+.mashu-go:hover,.mashu-go:focus-visible{background:linear-gradient(135deg,#176b91,#2a8fb8);outline:none}
+@keyframes mashuPulse{0%,100%{box-shadow:0 0 0 0 rgba(159,224,240,.5),0 6px 16px rgba(8,44,73,.45)}50%{box-shadow:0 0 0 8px rgba(159,224,240,0),0 6px 16px rgba(8,44,73,.45)}}
+@media (prefers-reduced-motion:reduce){.mashu-go{animation:none}}
 /* 出発点の三角形（日本地図） */
 .jp-tri{width:100%;height:auto;max-width:440px;justify-self:center;overflow:visible}
 .jp-tri text{fill:#fff;font-size:14px;font-weight:800;paint-order:stroke;stroke:rgba(30,20,70,.75);stroke-width:4px}
