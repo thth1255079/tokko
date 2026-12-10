@@ -1,0 +1,1 @@
+window.URA_VOICE = {};

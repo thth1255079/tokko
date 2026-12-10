@@ -31,3 +31,13 @@ python3 ura/tools/convert.py      # episodes.js と facts/yomi_check.md を作�
   （試したところ「日本書紀＝ニッポンショキ」「経津主＝キョウツヌシ」「天之御中主神＝…ノシン」と外れた）
 - 同じ字で読みが変わる所は文ごと登録する（例：`上野の寛永寺: うえののかんえいじ` と `上野: こうずけ`）
 - `# 要確認` の読みは、現地の表記や由緒で確かめてから印を外す
+
+## AIの声（ElevenLabs）
+
+1. ElevenLabs のサイトで声を作り（Voice Design）、気に入った声を保存して「Voice ID」を控える
+2. GitHub の Settings → Secrets and variables → Actions に `ELEVENLABS_API_KEY` を登録する（キーはここだけに置く）
+3. Actions → 「裏岩戸の声を作る」→ Run workflow。Voice ID・回（bukkyo＝第1話）・話者（kato）・上限（試しは10）を入れて実行
+4. できた MP3 は `ura/voice/` に保存され、ページの「声：AI」で流れる。同じ文は二度作らない
+5. 読み上げる文は読み辞書を通した「読み上げ用」の文。台詞を直すと、その台詞だけ古い音声は使われなくなる
+
+ページの「声」ボタンは「切 → AI → 端末」の順に切り替わる。AIの声が無い台詞は端末の声で読む（比べられるように端末の声も残してある）。

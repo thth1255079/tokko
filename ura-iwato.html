@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </section>
   <div class="cast" id="cast"></div>
   <div class="list" id="list"><h2>今宵の演目</h2></div>
-  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と表情だけを付けています。カトウさんは創作の人物で、「藤原の一味」は本人の自称です。聞き手たちも伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。各回の冒頭のあいさつ（二言目の熊楠派の口癖を含む）は、台本に無い演出として足しています。方位の計算は十湖によるものです。　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
+  <p class="foot">試作版です。十湖さんの台本12本を自動で変換し、台詞の言葉はそのまま、話し手と表情だけを付けています。カトウさんは創作の人物で、「藤原の一味」は本人の自称です。聞き手たちも伝承や信仰をもとにした創作の登場人物で、台詞には演出が含まれます。各回の冒頭のあいさつ（二言目の熊楠派の口癖を含む）は、台本に無い演出として足しています。方位の計算は十湖によるものです。「声：AI」で流れる声は、ElevenLabsで作ったAIの合成音声です（まだ用意できた台詞だけ。ない所は端末の声で読みます）。「声：端末」は、お使いの端末の読み上げ機能です。　<a class="replay" href="#" id="replay">もう一度、門をくぐる</a></p>
 </section>
 
 <style>
@@ -135,6 +135,7 @@ select.ib{max-width:9em}
 .l1{display:inline-block;font-size:12px;background:#3a5a7a;color:#fff;border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:2px}
 .ctl{position:absolute;bottom:8px;right:10px;left:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
 .ctl .nv{display:flex;gap:6px}
+.aiv{margin-left:8px;font-size:11px;border:1px solid var(--dim);border-radius:4px;padding:0 5px}
 .ctl .nv .ib{height:34px;min-width:44px;font-size:13px}
 .card{position:absolute;inset:0;z-index:6;display:none;place-items:center;text-align:center;background:rgba(10,6,14,.82);padding:24px;cursor:pointer}
 .card.on{display:grid;animation:fade .5s}
@@ -150,7 +151,7 @@ select.ib{max-width:9em}
     <button class="ib" id="back" aria-label="目録へ戻る">目録</button>
     <div class="t" id="eptitle"></div>
     <select class="ib" id="chap" aria-label="章を選ぶ"></select>
-    <button class="ib" id="voice" aria-pressed="false" title="読み上げ">声</button>
+    <button class="ib" id="voice" aria-pressed="false" title="声：切 → AI → 端末">声：切</button>
     <button class="ib" id="auto" aria-pressed="false" title="自動で進む">自動</button>
   </div>
   <div class="chara" id="L"><img alt=""></div>
@@ -158,12 +159,13 @@ select.ib{max-width:9em}
   <div class="box" id="box" role="button" tabindex="0" aria-label="次の台詞へ">
     <div class="name" id="name"></div>
     <div id="txt" aria-live="polite"></div>
-    <div class="ctl"><span id="pos"></span><span class="nv"><button class="ib" id="prev" aria-label="前へ">◀</button><button class="ib" id="next" aria-label="次へ">▶</button></span></div>
+    <div class="ctl"><span><span id="pos"></span> <span id="aiv" class="aiv" hidden>AI音声</span></span><span class="nv"><button class="ib" id="prev" aria-label="前へ">◀</button><button class="ib" id="next" aria-label="次へ">▶</button></span></div>
   </div>
   <div class="card" id="card"></div>
 </section>
 
 <script src="ura/episodes.js"></script>
+<script src="ura/voice/manifest.js" onerror="window.URA_VOICE={}"></script>
 <script>
 {
 const EP = window.URA_EPISODES || [];
@@ -187,13 +189,14 @@ $("cast").innerHTML = ["kitsune","bikuni","biwa","gozu"].map(k =>
 $("list").insertAdjacentHTML("beforeend", EP.map(ep =>
   `<button class="ep" data-id="${esc(ep.id)}"><img src="${img(ep.guest,"normal")}" alt=""><div><h3>${esc(ep.title)}</h3><span>${esc(ep.sub)}</span><span>語り：カトウ　<em>聞き手：${CH[ep.guest].name}</em>　${esc(ep.length)}</span></div></button>`).join(""));
 
-let ep = null, steps = [], i = 0, typing = null, timer = null, auto = false, voice = false;
+let ep = null, steps = [], i = 0, typing = null, timer = null, auto = false, voice = false, vmode = 0, audio = null;
+const VMODES = ["声：切", "声：AI", "声：端末"];
 
 function build(e){
-  const s = [];
+  const s = []; let li = 0;
   e.chapters.forEach((c, ci) => {
     s.push({k:"chap", ci, c});
-    c.lines.forEach(l => s.push({...l, ci}));
+    c.lines.forEach(l => s.push(l.k === "line" ? {...l, ci, li: li++} : {...l, ci}));
   });
   return s;
 }
@@ -216,6 +219,8 @@ function close(){
 function stop(){
   clearTimeout(timer); clearInterval(typing); typing = null;
   try{ speechSynthesis.cancel() }catch(e){}
+  if(audio){ audio.onended = null; audio.pause(); audio = null; }
+  $("aiv").hidden = true;
   document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk"));
 }
 function show(){
@@ -265,7 +270,23 @@ function done(s){
   document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk"));
   if(auto) timer = setTimeout(next, 700 + plain(s.t).length * 70);
 }
+function aiFile(s){
+  const m = (window.URA_VOICE || {})[ep.id] || {}, v = m[s.li];
+  return v && v.h === s.t.slice(0, 16) ? "ura/voice/" + v.f : null;
+}
 function speak(s){
+  const f = vmode === 1 && aiFile(s);
+  if(f){
+    audio = new Audio(f); $("aiv").hidden = false;
+    const end = () => { if(steps[i] === s){ document.querySelectorAll(".chara").forEach(c => c.classList.remove("talk")); if(auto) timer = setTimeout(next, 350); } };
+    audio.onended = end;
+    audio.onerror = () => { audio = null; $("aiv").hidden = true; deviceSpeak(s); };
+    audio.play().catch(() => { audio = null; $("aiv").hidden = true; deviceSpeak(s); });
+    return;
+  }
+  deviceSpeak(s);
+}
+function deviceSpeak(s){
   try{
     const u = new SpeechSynthesisUtterance(s.y || plain(s.t));
     u.lang = "ja-JP"; u.pitch = CH[s.who].pitch; u.rate = CH[s.who].rate;
@@ -289,8 +310,8 @@ $("back").addEventListener("click", close);
 $("chap").addEventListener("change", e => { i = steps.findIndex(s => s.k === "chap" && s.ci === +e.target.value); show(); });
 $("auto").addEventListener("click", e => { auto = !auto; e.currentTarget.setAttribute("aria-pressed", auto); if(auto && !typing) next(); });
 $("voice").addEventListener("click", e => {
-  voice = !voice; e.currentTarget.setAttribute("aria-pressed", voice);
-  if(!("speechSynthesis" in window)){ voice = false; e.currentTarget.textContent = "声×"; return; }
+  vmode = (vmode + 1) % 3; voice = vmode > 0;
+  e.currentTarget.textContent = VMODES[vmode]; e.currentTarget.setAttribute("aria-pressed", voice);
   show();
 });
 document.addEventListener("keydown", e => {
