@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8e2a1f">
+<title>御霊転生 〜悩み神格化メーカー〜</title>
+<meta name="claude:search" content="日常の悩みを神様に転生させて祀り、毎日のお参りで育てる和風の箱庭育成ゲーム。お札に悩みを書くと神様と御由緒書が生まれ、My神社で参拝するたびに荒れた祠が黄金の社へ育つ。御霊信仰と貧乏神の伝えがモチーフの、悩み神格化メーカー。">
+<meta name="description" content="嫌なこと、厄介ごと、貧乏神。追い払わずに、神様として祀ってしまおう。悩みを神様に転生させて育てる、御霊信仰の箱庭育成アプリ。">
+<!-- OGP：公開するURLに合わせて SITE を書き換えてください -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="御霊転生 〜悩み神格化メーカー〜">
+<meta property="og:description" content="嫌なこと、厄介ごと、貧乏神。追い払わずに、神様として祀ってしまおう。">
+<meta property="og:url" content="https://thth1255079.github.io/tokko/mitama-tensei/mitama-tensei.html">
+<meta property="og:image" content="https://thth1255079.github.io/tokko/mitama-tensei/assets/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thth1255079.github.io/tokko/mitama-tensei/assets/ogp.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ほのぼの、温かい、ちょっと笑える神社の箱庭
+   IDEA: 雨の祠から黄金の社まで、自分だけの境内を毎日お世話する
+   PICTURE: 位ごとの境内の絵と、その真ん中に立つ神様（タップで話す）
+   COLOUR/TYPE: 和紙の生成り、朱、金、墨。見出しは筆文字 Yuji Syuku、本文は Shippori Mincho
+   LAYOUT: スマホ1カラム。箱庭は画面幅いっぱい、その下に今日のお祀りと奉納棚 */
+:root{
+  --shu:#c0392b; --shu-d:#8e2a1f; --kin:#c9a227; --kin-l:#f3d77a;
+  --sumi:#2a2420; --sumi-l:#5a504a; --washi:#f5eedd; --washi-d:#e6d9bd; --paper:#fffdf6;
+  --mincho:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','YuMincho',serif;
+  --fude:'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--mincho); color:var(--sumi); line-height:1.75; font-size:16px;
+  background-color:var(--washi);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  min-height:100vh; padding-bottom:calc(76px + env(safe-area-inset-bottom)); overflow-x:clip;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+img{-webkit-user-drag:none;user-select:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- ヘッダー ---------- */
+.hd{text-align:center;padding:calc(14px + env(safe-area-inset-top)) 0 6px;position:relative}
+.hd svg{width:52px;height:39px;display:block;margin:0 auto}
+.hd h1{font-family:var(--fude);font-weight:400;font-size:34px;letter-spacing:.12em;line-height:1.2}
+.hd .sub{font-size:12px;color:var(--shu-d);letter-spacing:.2em}
+.sound{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));border:1px solid var(--washi-d);background:#fff8;border-radius:20px;padding:6px 12px;font-size:13px;color:var(--sumi-l);min-height:36px}
+
+/* ---------- ビュー ---------- */
+.view{display:none;animation:fadeUp .45s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lead{text-align:center;font-size:15px;margin:8px 0 14px}
+.lead b{color:var(--shu)}
+details.yurai{background:#fff6;border:1px solid var(--washi-d);border-radius:8px;padding:8px 14px;margin-bottom:18px;font-size:13px}
+details.yurai summary{cursor:pointer;color:var(--shu-d);font-weight:700}
+details.yurai p{margin-top:6px;color:var(--sumi-l)}
+
+/* ---------- お札 ---------- */
+.ofuda{position:relative;background:var(--paper);border:2px solid var(--shu);outline:1px solid var(--shu);outline-offset:-8px;border-radius:4px;padding:26px 22px 22px;box-shadow:0 6px 20px #6a4a2a22}
+.ofuda::before{content:"";position:absolute;left:50%;top:-10px;width:14px;height:14px;border-radius:50%;background:var(--washi);border:2px solid var(--sumi-l);transform:translateX(-50%)}
+.ofuda-top{text-align:center;font-family:var(--fude);font-size:26px;color:var(--shu);letter-spacing:.6em;padding-left:.6em}
+.ofuda-label{text-align:center;font-size:13px;color:var(--sumi-l);margin:2px 0 10px}
+.ofuda textarea{width:100%;min-height:130px;resize:vertical;border:none;border-top:1px dashed var(--washi-d);border-bottom:1px dashed var(--washi-d);background:repeating-linear-gradient(#0000 0 35px,#c0392b14 35px 36px);font-family:var(--fude);font-size:20px;line-height:36px;padding:2px 4px;color:var(--sumi);outline:none}
+.count{text-align:right;font-size:11px;color:var(--sumi-l)}
+.ofuda-seal{position:absolute;right:14px;bottom:12px;width:40px;height:40px;border:2px solid var(--shu);color:var(--shu);border-radius:4px;display:grid;place-items:center;font-family:var(--fude);font-size:22px;transform:rotate(-8deg);opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 18px}
+.chip{border:1px solid var(--shu);background:#fff8;color:var(--shu-d);border-radius:20px;padding:7px 13px;font-size:13px;min-height:36px}
+.chip:active{background:var(--shu);color:#fff}
+
+/* ---------- ボタン ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;border:1px solid var(--sumi);background:#fff;color:var(--sumi);min-height:46px}
+.btn.primary{background:linear-gradient(180deg,#d24a36,var(--shu-d));border-color:var(--shu-d);color:#fff;box-shadow:0 4px 0 #5e1b13}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #5e1b13}
+.btn.gold{background:linear-gradient(180deg,var(--kin-l),var(--kin));border-color:#8a6d12;color:#3b2c00;box-shadow:0 4px 0 #7a5f0e}
+.btn.gold:active{transform:translateY(3px);box-shadow:0 1px 0 #7a5f0e}
+.btn.big{width:100%;font-size:18px;padding:16px;letter-spacing:.08em}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none}
+.btn.ghost{background:transparent;border-color:var(--washi-d);color:var(--sumi-l);font-weight:500;font-size:13px;padding:8px 12px;min-height:40px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+
+/* ---------- 御由緒書 ---------- */
+.yuisho{background:var(--paper);border:1px solid var(--washi-d);border-radius:8px;padding:22px 20px;box-shadow:0 6px 20px #6a4a2a22}
+.yuisho-h{text-align:center;font-family:var(--fude);font-size:22px;color:var(--shu);letter-spacing:.4em;padding-left:.4em;border-bottom:2px solid var(--shu);padding-bottom:4px;margin-bottom:14px}
+.kousin{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.kousin img{width:104px;flex:none;filter:drop-shadow(0 4px 4px #0003)}
+.shingo{font-family:var(--fude);font-size:25px;line-height:1.35}
+.yomi{font-size:12px;color:var(--sumi-l)}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--sumi);color:var(--washi);margin-bottom:4px}
+.item{margin-top:14px}
+.item h4{font-size:14px;color:var(--shu-d);display:flex;align-items:center;gap:6px}
+.item h4::before{content:"";width:8px;height:8px;background:var(--shu);transform:rotate(45deg)}
+.item p,.item ul{font-size:15px;margin-top:2px}
+.item ul{padding-left:1.2em}
+.norito{font-family:var(--fude);font-size:19px;background:#c0392b0d;border-left:3px solid var(--shu);padding:8px 12px;margin-top:4px}
+.note{font-size:12px;color:var(--sumi-l)}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <svg viewBox="0 0 64 48" aria-hidden="true">
+    <path d="M2 8 Q32 2 62 8 L60 13 Q32 8 4 13Z" fill="#2a2420"/>
+    <rect x="6" y="13" width="52" height="4" fill="#c0392b"/>
+    <rect x="8" y="21" width="48" height="4" fill="#c0392b"/>
+    <rect x="13" y="13" width="5" height="35" fill="#c0392b"/>
+    <rect x="46" y="13" width="5" height="35" fill="#c0392b"/>
+    <rect x="29.5" y="17" width="5" height="4" fill="#c0392b"/>
+  </svg>
+  <h1>御霊転生</h1>
+  <p class="sub">〜悩み神格化メーカー〜</p>
+  <button class="sound" id="btnSound" aria-label="音のオンオフ">🔔 音あり</button>
+</header>
+
+<main class="wrap">
+  <!-- 1. 封印の儀 -->
+  <section id="view-seal" class="view active">
+    <p class="lead">嫌なこと、厄介ごと、貧乏神。<br>追い払わずに、<b>神様として祀って</b>しまいましょう。</p>
+    <details class="yurai">
+      <summary>御霊信仰（ごりょうしんこう）とは？</summary>
+      <p>平安の昔、人々は菅原道真公のような強い怨霊を天満宮の神として丁寧に祀り、鎮め、やがて学問の神として味方につけました。恐ろしいものほど敬って祀れば、頼もしい守り神になる——その知恵を、日々の小さな悩みに応用するのがこのアプリです。</p>
+    </details>
+    <div class="ofuda">
+      <div class="ofuda-top">奉納</div>
+      <div class="ofuda-label">いま、あなたに取り憑いている厄介ごと</div>
+      <textarea id="worry" maxlength="200" placeholder="例：お金がぜんぜん貯まらない"></textarea>
+      <div class="count"><span id="cnt">0</span>/200</div>
+      <div class="ofuda-seal">封</div>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip">お金が貯まらない</button>
+      <button class="chip">子どもが勉強しない</button>
+      <button class="chip">上司にイライラする</button>
+      <button class="chip">スマホを見すぎてしまう</button>
+      <button class="chip">やる気が出なくて先延ばし</button>
+      <button class="chip">部屋が片付かない</button>
+    </div>
+    <button class="btn primary big" id="btnTensei">🔔 転生の儀をはじめる</button>
+  </section>
+
+  <!-- 2. 御由緒書 -->
+  <section id="view-result" class="view">
+    <div class="yuisho" id="resultCard"></div>
+    <div class="btn-row">
+      <button class="btn gold" id="btnEnshrine">⛩ My神社に祀る</button>
+      <button class="btn" id="btnResultGoshuin">🖌 御朱印をいただく</button>
+    </div>
+    <button class="btn ghost" id="btnAgain" style="width:100%;margin-top:10px">別の悩みを封印する</button>
+  </section>
+
+  <!-- 3. My神社（箱庭） -->
+  <style>
+  .ktabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .ktabs::-webkit-scrollbar{display:none}
+  .ktab{flex:none;width:60px;background:none;border:0;text-align:center;position:relative}
+  .ktab .av{width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--paper);border:2px solid var(--washi-d);overflow:hidden;display:grid;place-items:center}
+  .ktab .av img{width:118%;margin-top:14%}
+  .ktab.on .av{border-color:var(--shu);box-shadow:0 0 0 3px #c0392b33}
+  .ktab .nm{display:block;font-size:10px;color:var(--sumi-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ktab .dot{position:absolute;right:4px;top:0;width:12px;height:12px;border-radius:50%;background:var(--shu);border:2px solid var(--washi)}
+  .garden{position:relative;aspect-ratio:3/2;margin:0 -18px;overflow:hidden;background:#b9ab8c;user-select:none;-webkit-user-select:none}
+  @media (min-width:560px){.garden{margin:0;border-radius:14px;box-shadow:0 8px 24px #4a32182e}}
+  .garden .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+  .mote{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff3b0 35%,#f3d77a00 70%);animation:rise var(--d) ease-out var(--dl) forwards;opacity:0}
+  .mote.loop{animation:drift var(--d) linear var(--dl) infinite}
+  @keyframes rise{0%{transform:translate(0,0) scale(var(--s));opacity:0}12%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+  @keyframes drift{0%{transform:translate(0,0) scale(var(--s));opacity:0}20%{opacity:.9}80%{opacity:.7}100%{transform:translate(var(--x),var(--y)) scale(var(--s));opacity:0}}
+  .feet img{position:absolute;filter:drop-shadow(0 3px 3px #0006);z-index:4;transform:translateX(-50%);pointer-events:none}
+  .kami-btn{position:absolute;left:50%;bottom:4%;width:32%;transform:translateX(-50%);background:none;border:0;padding:0;z-index:3;outline:none}
+  .kami-btn::before{content:"";position:absolute;left:16%;right:16%;bottom:0;height:10%;border-radius:50%;background:radial-gradient(closest-side,#0000006b,#0000)}
+  .kami-btn img{position:relative;width:100%;display:block;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
+  .garden.r0 .kami-btn img{animation-duration:5s}
+  .garden.r4 .kami-btn img,.garden.r5 .kami-btn img{filter:drop-shadow(0 0 10px #fff3b0aa)}
+  .kami-btn.hop img{animation:hop .55s ease}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2.5%) scale(1.01,.99)}}
+  @keyframes hop{0%{transform:none}30%{transform:translateY(-16%) scale(.97,1.05)}60%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+  .bubble{position:absolute;left:50%;bottom:57%;transform:translate(-50%,10px);width:max-content;max-width:82%;background:var(--paper);border:2px solid var(--sumi);border-radius:18px;padding:7px 14px;font-family:var(--fude);font-size:16px;line-height:1.5;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:5;box-shadow:0 3px 0 #2a242033}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--paper);border-right:2px solid var(--sumi);border-bottom:2px solid var(--sumi);transform:translateX(-50%) rotate(45deg)}
+  .bubble.show{opacity:1;transform:translate(-50%,0)}
+  .tag{position:absolute;top:8px;z-index:5;font-size:12px;border-radius:12px;padding:3px 10px;line-height:1.5}
+  .tag.torii{left:8px;display:flex;align-items:center;gap:4px;background:#fffdf6e6;color:var(--sumi);padding:2px 8px 2px 4px}
+  .tag.torii img{height:24px}
+  .tag.streak{right:8px;background:#2a2420cc;color:#fff}
+  .tap-hint{font-size:12px;color:var(--sumi-l);transition:opacity .4s;margin-bottom:2px}
+  .g-head{text-align:center;margin-top:12px}
+  .g-rank{font-size:13px;color:var(--shu-d);font-weight:700}
+  .g-name{font-family:var(--fude);font-size:25px;line-height:1.3;text-wrap:balance}
+  .bar{height:10px;background:var(--washi-d);border-radius:6px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--shu),var(--kin));transition:width .8s}
+  .next{font-size:12px;color:var(--sumi-l);text-align:right;margin-top:2px}
+  .panel{background:var(--paper);border:1px solid var(--washi-d);border-radius:12px;padding:12px 14px;margin-top:14px}
+  .panel-h{font-size:14px;font-weight:700;color:var(--shu-d);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .panel-h small{font-weight:500;color:var(--sumi-l);font-size:12px}
+  .sahou label{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:7px 0;border-bottom:1px dashed var(--washi-d)}
+  .sahou label:last-child{border-bottom:0}
+  .sahou input{margin-top:5px;accent-color:var(--shu);width:20px;height:20px;flex:none}
+  .offer-btn{margin-top:10px}
+  .tana{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+  .tile{background:#fff;border:1px solid var(--washi-d);border-radius:10px;padding:6px 4px 4px;text-align:center;font-size:11px;line-height:1.3}
+  .tile img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+  .tile.lock img{filter:brightness(0) opacity(.16)}
+  .tile.lock{color:#9a8f84;background:#0000000a;border-style:dashed}
+  .tile.new{border-color:var(--kin);box-shadow:0 0 0 3px #f3d77a88}
+  .torii-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+  .torii-grid button{background:#fff;border:2px solid var(--washi-d);border-radius:10px;padding:4px 2px;font-size:10px;line-height:1.3;min-height:64px}
+  .torii-grid button img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+  .torii-grid button.on{border-color:var(--shu);background:#fff4ef}
+  .torii-grid button:disabled{opacity:.5}
+  .torii-grid button:disabled img{filter:grayscale(1)}
+  .torii-desc{font-size:12px;color:var(--sumi-l);margin-top:6px}
+  .shrine details summary{cursor:pointer;color:var(--shu-d);font-size:14px;font-weight:700;list-style:none}
+  .shrine details summary::before{content:"▸ "}
+  .shrine details[open] summary::before{content:"▾ "}
+  .shrine details p{font-size:14px;margin-top:4px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+  .row3 .btn{padding:10px 4px;font-size:14px}
+  .empty{text-align:center;padding:36px 14px;color:var(--sumi-l);border:2px dashed var(--washi-d);border-radius:12px}
+  .empty img{width:120px;opacity:.85;margin-bottom:6px}
+  .testmode{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--sumi-l);margin-top:18px}
+  </style>
+  <section id="view-shrine" class="view shrine">
+    <div class="ktabs" id="ktabs"></div>
+    <div id="garden"></div>
+    <label class="testmode"><input type="checkbox" id="testMode"> 試験参拝モード（1日1回の制限を外す）</label>
+  </section>
+
+  <!-- 4. 縁起 -->
+  <style>
+  .engi-card{background:var(--paper);border:1px solid var(--washi-d);border-left:4px solid var(--shu);border-radius:6px;padding:12px 14px;margin-bottom:12px}
+  .engi-card h3{font-size:16px;color:var(--shu-d)}
+  .engi-card .era{font-size:11px;color:var(--sumi-l)}
+  .engi-card p{font-size:14px;margin-top:4px}
+  .engi-card.hl{border-left-color:var(--kin);background:linear-gradient(180deg,var(--paper),#fff6dc)}
+  .h2{text-align:center;margin:6px 0 4px;font-family:var(--fude);font-size:28px;font-weight:400}
+  .h2-lead{text-align:center;font-size:13px;color:var(--sumi-l);margin-bottom:12px}
+  .dev{margin:20px 0 10px;font-size:13px;background:#fff6;border:1px dashed var(--washi-d);border-radius:8px;padding:8px 12px}
+  .dev summary{cursor:pointer;color:var(--sumi-l)}
+  .dev input{width:100%;padding:10px;border:1px solid var(--washi-d);border-radius:6px;font-size:16px;margin:6px 0;font-family:inherit}
+  .dev .btn{padding:8px 12px;font-size:13px;min-height:40px}
+  </style>
+  <section id="view-engi" class="view">
+    <h2 class="h2">縁起（えんぎ）</h2>
+    <p class="h2-lead">なぜ、悩みを神様にするのか。<br>日本人は昔から、恐ろしいものほど丁寧に祀ってきました。</p>
+    <div class="engi-card hl">
+      <div class="era">江戸・小石川　太田神社の伝え</div>
+      <h3>貧乏神を祀って、福を得た旗本</h3>
+      <p>貧しい旗本の夢に貧乏神が現れ「居心地がよくて長居したが、そろそろよそへ移る。赤飯と油揚げを供えて祀ってくれたら、礼に福を授けよう」と告げた。言われた通りにすると、暮らしは見る見る豊かになったといいます。牛天神北野神社（東京都文京区）の境内社に伝わる話で、このアプリのいちばんのお手本です。</p>
+    </div>
+    <div class="engi-card">
+      <div class="era">平安時代・貞観5年（863）</div>
+      <h3>御霊会（ごりょうえ）のはじまり</h3>
+      <p>疫病が続いた平安京で、朝廷は神泉苑に、非業の死を遂げた人々の霊を慰める祭りを営みました。祟る力の強い霊を「追い払う」のではなく「慰めて鎮める」——御霊信仰の出発点です。</p>
+    </div>
+    <div class="engi-card">
+      <div class="era">菅原道真公 → 天満宮</div>
+      <h3>祟り神から、学問の神様へ</h3>
+      <p>大宰府で亡くなった道真公。その後の都の落雷や凶事は祟りと恐れられ、北野の地に天神として祀られました。いまでは受験生のいちばんの味方です。</p>
+    </div>
+    <div class="engi-card">
+      <div class="era">平将門公 → 神田明神</div>
+      <h3>恐れられた御霊が、町の守り神に</h3>
+      <p>討たれた後も、その御霊は長く畏れられてきました。神田明神に祀られた将門公は、やがて江戸の総鎮守として町と人々を守る神様になりました。</p>
+    </div>
+    <div class="engi-card">
+      <div class="era">崇徳院 → 白峯神宮</div>
+      <h3>日本一の大怨霊を、都へお迎えする</h3>
+      <p>讃岐の地で崩御し、大怨霊として語り継がれた崇徳院。明治元年（1868）、京都に創建された白峯神宮へ、その御霊が迎えられました。</p>
+    </div>
+    <div class="engi-card">
+      <div class="era">神道の考え方</div>
+      <h3>荒魂・和魂・幸魂・奇魂</h3>
+      <p>神様の御霊には、荒々しく祟る「荒魂（あらみたま）」、穏やかな「和魂（にぎみたま）」、幸せをもたらす「幸魂（さきみたま）」、不思議な力で導く「奇魂（くしみたま）」の働きがある、とする考え方があります。My神社の位の名前はここから借りました（福御霊と黄金福徳大明神は、このアプリのオリジナルです）。</p>
+    </div>
+    <details class="dev">
+      <summary>⚙ 開発者設定（AI接続）</summary>
+      <p>中継サーバーのURLを入れると、ダミーではなくAIが神様を生成します。</p>
+      <input id="apiInput" type="url" placeholder="https://mitama.xxxx.workers.dev">
+      <button class="btn" id="apiSave">保存</button>
+      <span id="apiStatus" style="margin-left:8px"></span>
+    </details>
+  </section>
+
+  <footer style="text-align:center;font-size:11px;color:var(--sumi-l);margin:30px 0 10px">御霊転生 ／ 深刻な悩みは専門の窓口へ</footer>
+</main>
+
+<!-- 下部ナビ -->
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sumi);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.nav button{flex:1;border:none;background:none;color:#cfc6b6;padding:12px 0 10px;font-size:14px;letter-spacing:.08em;position:relative;min-height:52px}
+.nav button.on{color:#fff;background:linear-gradient(180deg,#0000,#c0392b55);border-top:3px solid var(--shu)}
+.nav .num{display:inline-block;min-width:18px;font-size:11px;background:var(--shu);color:#fff;border-radius:9px;margin-left:4px;padding:0 5px}
+.nav .num.wait{background:var(--kin);color:#3b2c00}
+</style>
+<nav class="nav">
+  <button id="navSeal" class="on">✍️ 封印の儀</button>
+  <button id="navShrine">⛩ My神社<span class="num" id="navNum">0</span></button>
+  <button id="navEngi">📜 縁起</button>
+</nav>
+
+<!-- 転生の儀・各種モーダル -->
+<style>
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+#ritual{background:radial-gradient(circle at 50% 45%,#3a1410,#0d0807 70%);flex-direction:column;overflow:hidden}
+.r-ofuda{width:150px;min-height:330px;background:var(--paper);border:2px solid var(--shu);outline:1px solid var(--shu);outline-offset:-7px;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;animation:shake .5s ease-in-out infinite}
+.r-ofuda .t{font-family:var(--fude);color:var(--shu);font-size:22px}
+.r-ofuda .w{writing-mode:vertical-rl;font-family:var(--fude);font-size:18px;color:var(--sumi);max-height:240px;overflow:hidden;letter-spacing:.08em}
+@keyframes shake{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+#ritual.glow .r-ofuda{box-shadow:0 0 30px #f3d77a,0 0 80px #c9a227;animation:shake .18s infinite}
+#ritual.burn .r-ofuda{animation:burnaway 1s forwards}
+@keyframes burnaway{to{opacity:0;transform:scale(1.25) translateY(-30px);filter:blur(6px) brightness(3)}}
+.r-kami{position:absolute;left:50%;top:40%;width:min(56vw,240px);transform:translate(-50%,-50%) scale(.6);opacity:0;filter:drop-shadow(0 0 24px #f3d77a)}
+#ritual.born .r-kami{animation:born 1.4s ease-out forwards}
+@keyframes born{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.r-msg{color:#f3e3c0;font-family:var(--fude);font-size:22px;margin-top:26px;text-align:center;min-height:2.4em;letter-spacing:.15em;text-shadow:0 0 10px #c9a227;position:relative;z-index:2}
+#ritual.born .r-msg{position:absolute;bottom:14%;left:0;right:0}
+.flash{position:absolute;inset:0;background:radial-gradient(circle,#fff,#f3d77a 40%,#0000 70%);opacity:0;pointer-events:none}
+#ritual.flashing .flash{animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.spark{position:absolute;left:50%;top:45%;width:6px;height:6px;border-radius:50%;background:var(--kin-l);box-shadow:0 0 8px var(--kin);animation:spark 1.2s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.suzu{font-size:34px;animation:ring .3s infinite alternate;margin-bottom:14px}
+@keyframes ring{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.modal{background:#0009;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal-box{background:var(--washi);border-radius:14px;padding:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 10px 40px #0006}
+.modal-box h3{font-family:var(--fude);font-weight:400;font-size:22px;text-align:center;color:var(--shu-d);margin-bottom:8px}
+.modal-box img.shot{width:100%;border-radius:6px;box-shadow:0 4px 14px #0003;display:block}
+.modal-box p{font-size:14px;margin-bottom:8px}
+.modal-box .btn{width:100%;margin-top:8px}
+#celebrate{background:radial-gradient(circle at 50% 40%,#5a3a10f7,#140c06fa 75%);flex-direction:column;overflow:hidden}
+#celebrate .fx{position:fixed;z-index:0}
+.cel-box{position:relative;z-index:1;text-align:center;color:#fbf1d8;max-width:400px;width:100%}
+.cel-title{font-family:var(--fude);font-size:28px;color:var(--kin-l);text-shadow:0 0 14px #c9a227;line-height:1.3}
+.cel-kami{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0 6px}
+.cel-kami img{filter:drop-shadow(0 0 16px #f3d77aaa)}
+.cel-kami .before{width:28%;opacity:.55;filter:grayscale(.4)}
+.cel-kami .after{width:48%;animation:pop 1.2s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+.cel-kami .arrow{color:var(--kin-l);font-size:22px;padding-bottom:20%}
+.cel-text{font-size:15px;line-height:1.7}
+.cel-text b{color:var(--kin-l);font-family:var(--fude);font-size:20px;font-weight:400}
+.cel-gains{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 0}
+.cel-gains div{width:84px;background:#fffdf61a;border:1px solid #f3d77a66;border-radius:10px;padding:6px;font-size:12px;line-height:1.3}
+.cel-gains img{width:100%;aspect-ratio:1;object-fit:contain}
+.cel-box .btn{width:100%;margin-top:10px}
+.tel{display:block;font-weight:700;color:var(--shu-d);margin:2px 0}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--sumi);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:all .3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+<div class="overlay" id="ritual">
+  <div class="suzu">🔔</div>
+  <div class="r-ofuda"><div class="t">封</div><div class="w" id="rText"></div></div>
+  <img class="r-kami" id="rKami" alt="">
+  <div class="r-msg" id="rMsg"></div>
+  <div class="flash"></div>
+</div>
+
+<div class="overlay" id="celebrate">
+  <div class="fx" id="celFx"></div>
+  <div class="cel-box">
+    <div class="cel-title" id="celTitle"></div>
+    <div class="cel-kami" id="celKami"></div>
+    <div class="cel-text" id="celText"></div>
+    <div class="cel-gains" id="celGains"></div>
+    <button class="btn gold" data-close>ありがたや</button>
+  </div>
+</div>
+
+<div class="overlay modal" id="imgModal">
+  <div class="modal-box">
+    <h3 id="imgTitle">御朱印</h3>
+    <img class="shot" id="imgView" alt="生成した画像">
+    <button class="btn primary" id="btnShare">📤 シェアする</button>
+    <button class="btn" id="btnSave">💾 画像を保存</button>
+    <button class="btn" id="btnX">𝕏 にポスト</button>
+    <button class="btn ghost" data-close>閉じる</button>
+  </div>
+</div>
+
+<div class="overlay modal" id="safetyModal">
+  <div class="modal-box">
+    <h3>神様にする前に</h3>
+    <div id="safetyBody"></div>
+    <button class="btn ghost" data-close>閉じる</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+{
+/* =========================================================
+   設定
+   ・API_ENDPOINT：AI生成を使うときの中継サーバーURL（空ならダミー生成）
+   ・ASSET：イラスト素材のフォルダ
+   ========================================================= */
+const CONFIG = {
+  API_ENDPOINT: '',
+  STORAGE_KEY: 'mitama-tensei-v1',
+  ASSET: 'assets/'
+};
+const A = n => CONFIG.ASSET + n;
+
+/* ---------- 位（参拝 0/1/3/6/10/15 回で成長） ---------- */
+const RANKS = [
+  {need:0,  title:'荒御霊',         yomi:'あらみたま',  mood:'……ふん。どうせワシなど、厄介者じゃ。'},
+  {need:1,  title:'和御霊',         yomi:'にぎみたま',  mood:'お供え、か……悪くはないのう。'},
+  {need:3,  title:'幸御霊',         yomi:'さきみたま',  mood:'そなたが来ると、境内が明るくなるのう。'},
+  {need:6,  title:'奇御霊',         yomi:'くしみたま',  mood:'共に歩もうぞ。ワシはそなたの守り神じゃ。'},
+  {need:10, title:'福御霊',         yomi:'ふくみたま',  mood:'ほっほっ、福を呼んでしんぜよう！'},
+  {need:15, title:'黄金福徳大明神', yomi:'おうごんふくとくだいみょうじん', mood:'そなたのおかげで、ワシも幸せじゃ。'}
+];
+function rankOf(n){let r=0;RANKS.forEach((k,i)=>{if(n>=k.need)r=i});return r}
+
+/* ---------- セリフ（タップで話す） ---------- */
+const LINES = [
+  ['……ふん。どうせワシなど、厄介者じゃ','雨ばかりじゃのう……','どうせ、また追い出すんじゃろ？','……腹がへったのう','ワシに構うとは、変わったやつじゃ'],
+  ['お供え、か……悪くはないのう','この茶碗か？ ワシの宝物じゃ','少し、雨が上がってきたのう','そなた、また来たのか。……まあ、よい','茶でも飲んでいくか？'],
+  ['おにぎり、うまいのう','そなたが来ると、境内が明るくなる','今日はどんな一日じゃった？','ワシ、ここが気に入ってきたぞ','紫陽花がきれいに咲いたのう'],
+  ['共に歩もうぞ','小さな一歩こそ、尊いのじゃ','そなたの頑張り、ちゃんと見ておるぞ','福の匂いがしてきたのう','ワシも、ちと役に立てるようになった'],
+  ['ほっほっ、福を呼んでしんぜよう！','そなたのおかげで、毎日が祭りじゃ','打ち出の小槌、振ってみるか？','紅葉がきれいじゃのう','今日もよう来てくれた'],
+  ['我、黄金に輝く福の神なり','そなたのおかげで、ワシも幸せじゃ','あの雨の日を、覚えておるか？','これからも、ずっと一緒じゃ','ありがとう。本当に、ありがとう']
+];
+
+/* ---------- お祀りアイテム・鳥居 ---------- */
+const ITEMS=[
+  {k:'shio',   name:'盛り塩',       need:1,  note:'場を清め、神様をお迎えする'},
+  {k:'sakaki', name:'榊',           need:2,  note:'神様が宿る常緑の木'},
+  {k:'sekihan',name:'赤飯と油揚げ', need:3,  note:'太田神社の伝えで、貧乏神が所望したお供え'},
+  {k:'shime',  name:'注連縄',       need:4,  note:'ここから先は神域、というしるし'},
+  {k:'miki',   name:'お神酒',       need:5,  note:'神様に捧げるお酒'},
+  {k:'saisen', name:'賽銭箱',       need:6,  note:'参拝者が増えてきた証'},
+  {k:'toro',   name:'石灯籠',       need:8,  note:'社を照らす明かり'},
+  {k:'koma',   name:'狛犬',         need:10, note:'社を守る一対の霊獣'},
+  {k:'chochin',name:'提灯',         need:12, note:'お祭りの夜のにぎわい'},
+  {k:'chawan', name:'貧乏神の茶碗', need:13, note:'映画『鎌倉ものがたり』で、貧乏神がもてなしのお礼に託した茶碗。いざという時、あなたを救う'},
+  {k:'senryo', name:'千両箱',       need:15, note:'福の神の証'}
+];
+/* 神様の足もとに置くお供え（背景の灯籠・鳥居と重ならない小物だけ） */
+const FEET=[
+  {k:'sekihan',x:16,b:3, w:14},
+  {k:'shio',   x:29,b:4, w:7},
+  {k:'shio',   x:71,b:4, w:7},
+  {k:'miki',   x:84,b:3, w:9},
+  {k:'chawan', x:41,b:0, w:7},
+  {k:'senryo', x:61,b:-1,w:12}
+];
+const TORII=[
+  {k:'myojin', name:'明神鳥居', need:0,  desc:'反りのある笠木と島木をもつ、いちばんよく見かける形。'},
+  {k:'shinmei',name:'神明鳥居', need:0,  desc:'まっすぐな材だけで組む素朴な形。伊勢神宮などに見られます。'},
+  {k:'ryobu',  name:'両部鳥居', need:3,  desc:'柱の前後に稚児柱（控柱）を添えた形。厳島神社の大鳥居が有名です。'},
+  {k:'sanno',  name:'山王鳥居', need:7,  desc:'笠木の上に三角の合掌をのせた形。日吉大社・日枝神社に見られます。'},
+  {k:'miwa',   name:'三輪鳥居', need:11, desc:'鳥居の左右に小さな鳥居を組み合わせた形。大神神社の三ツ鳥居が知られます。'}
+];
+
+/* ---------- ユーティリティ ---------- */
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dstr=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const today=()=>dstr(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function openModal(s){$(s).classList.add('show')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const o=b.closest('.overlay');o.classList.remove('show');const fx=o.querySelector('.fx');if(fx)fx.innerHTML=''});
+
+/* ---------- 状態と保存 ---------- */
+let deities=load(), current=null, soundOn=true, selId=null;
+function load(){try{return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY))||[]}catch(e){return[]}}
+function save(){try{localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(deities))}catch(e){}}
+try{selId=localStorage.getItem('mitama-sel')}catch(e){}
+function streakOf(d){return (d.lastOffer===today()||d.lastOffer===yesterday())?(d.streak||1):0}
+
+/* ---------- 画像の先読み ---------- */
+const preload=srcs=>srcs.forEach(s=>{const i=new Image();i.src=s});
+preload([0,1,2,3,4,5].map(i=>A(`kami-${i}.png`)));
+
+/* ---------- 光の粒 ---------- */
+function burst(host,n,o={}){
+  const W=host.clientWidth||300,H=host.clientHeight||200;
+  for(let i=0;i<n;i++){
+    const m=document.createElement('i'); m.className='mote'+(o.loop?' loop':'');
+    const x=(o.x??50)+(Math.random()-.5)*(o.spread??30), y=(o.y??70)+(Math.random()-.5)*(o.spreadY??10);
+    m.style.left=x+'%'; m.style.top=y+'%';
+    m.style.setProperty('--x',((Math.random()-.5)*W*(o.dx??.35))+'px');
+    m.style.setProperty('--y',(-(H*(o.rise??.5))*(.5+Math.random()*.7))+'px');
+    m.style.setProperty('--s',(.6+Math.random()*1.4).toFixed(2));
+    m.style.setProperty('--d',((o.dur??1.6)*(.7+Math.random()*.6)).toFixed(2)+'s');
+    m.style.setProperty('--dl',(Math.random()*(o.delay??.4)).toFixed(2)+'s');
+    host.appendChild(m);
+    if(!o.loop) setTimeout(()=>m.remove(),((o.dur??1.6)*1.3+(o.delay??.4))*1000+200);
+  }
+}
+
+const PATTERNS = [
+  { id:'money', kw:['お金','金欠','貯まら','貯金','貧乏','浪費','散財','給料','節約','出費','買い物','ローン','カード'],
+    names:[['厄落とし循環・豊穣の命','やくおとしじゅんかん・ほうじょうのみこと'],['銭巡り福招きの大神','ぜにめぐり・ふくまねきのおおかみ']],
+    emblem:'巡', short:'金運循環・浪費封じ',
+    goriyaku:'お金が出ていくのは、あなたの暮らしに「流れ」がある証。この神様は滞りを嫌い、本当に大切なものへお金を巡らせる力を授けに来られました。「貯まらない」という嘆きは、「何に使えば私は満たされるのか」を見つめ直すための御神託なのです。',
+    nigate:['レシートでパンパンの財布','「なんとなく」のコンビニ寄り道','残高を見ないふり'],
+    sahou:['財布からレシートを3枚捨てる','今日使ったお金を1行だけメモする','買う前に「これは本当に欲しい？」と1回だけ問う'],
+    norito:'巡り巡りて 福となれ。出ていく銭に感謝して、戻る縁を待ちまする。' },
+  { id:'study', kw:['勉強','宿題','子ども','子供','息子','娘','成績','テスト','受験','塾','ゲームばかり'],
+    names:[['休息と遊び心・守護の命','きゅうそくとあそびごころ・しゅごのみこと'],['学び芽吹き・時待ちの命','まなびめぶき・ときまちのみこと']],
+    emblem:'芽', short:'学び芽吹き・親子和合',
+    goriyaku:'机に向かわないのは、心と体が「いまは充電中」と訴えている証。この神様は、子どもの好奇心が自ら芽吹く瞬間を守るためにやって来られました。急かす声が減るほど、学びの芽はぐんと伸びると告げておられます。',
+    nigate:['「早くやりなさい」の連呼','散らかった机','終わりの見えない勉強時間'],
+    sahou:['30分だけ思い切り遊んでから机に向かう約束をする','机の上を一緒に1分だけ片付ける','できたことを1つだけ具体的にほめる'],
+    norito:'遊びも学びも 神の恵み。芽吹く時を 共に待ちまする。' },
+  { id:'phone', kw:['スマホ','SNS','ＳＮＳ','YouTube','ユーチューブ','動画','ネット','見すぎ','見過ぎ','インスタ','TikTok','通知'],
+    names:[['一時停止・天眼休めの命','いちじていし・てんがんやすめのみこと'],['画面離れ・今此処の大神','がめんばなれ・いまここのおおかみ']],
+    emblem:'眼', short:'眼福休息・今此処招来',
+    goriyaku:'スマホを手放せないのは、あなたが世界とつながりたい好奇心の強い人だから。この神様はその好奇心を「いま、ここ」へ向け直すために降臨されました。画面の外にも、あなたを待つ景色があると告げておられます。',
+    nigate:['枕元のスマホ','鳴りっぱなしの通知','「あと1本だけ」の動画'],
+    sahou:['寝る前30分はスマホを別の部屋に置く','通知を1つだけオフにする','スマホを置いて、窓の外を1分眺める'],
+    norito:'天の眼を いま休め。手のひらの外にも 福あり。' },
+  { id:'relation', kw:['上司','同僚','部下','人間関係','イライラ','いらいら','ムカ','腹が立','夫','妻','旦那','嫁','姑','義母','友達','友人','ママ友','近所','親'],
+    names:[['境界線結び・和合の命','きょうかいせんむすび・わごうのみこと'],['怒り鎮め・心守りの大神','いかりしずめ・こころまもりのおおかみ']],
+    emblem:'和', short:'心守護・良縁調和',
+    goriyaku:'イライラが湧くのは、あなたの中に「大切にしたいもの」がある証拠。この神様は、あなたと相手の間に見えない注連縄（しめなわ）を張り、守るべき心の領域を教えに来られました。怒りは、あなたの価値観を照らす灯（ともしび）です。相手に合わせすぎなくてよい、とも告げておられます。',
+    nigate:['相手の言葉を夜中に何度も思い返すこと','「〜すべき」の押しつけ合い','疲れたままの会話'],
+    sahou:['イライラした場面を紙に書き「本当は大切にしたかったこと」を1行添える','返事の前に深呼吸を3回する','今日は相手と距離をとる時間を10分つくる'],
+    norito:'心の注連縄 しかと張り、我も人も 和やかに。' },
+  { id:'procrast', kw:['先延ばし','後回し','やる気','面倒','めんどう','締切','締め切り','ダラダラ','だらだら','怠け','続かない','三日坊主'],
+    names:[['刻待ち・小さき一歩の命','ときまち・ちいさきいっぽのみこと']],
+    emblem:'歩', short:'初動招福・継続守護',
+    goriyaku:'先延ばしにしてしまうのは、あなたが「ちゃんとやりたい」と願う誠実な人だから。この神様は「最初の一歩は小さいほど尊い」という教えを授けに来られました。大きな山も、小石ひとつから動き出します。',
+    nigate:['「完璧にやらねば」という重圧','書きすぎたやることリスト','締切前夜の自己嫌悪'],
+    sahou:['タイマーを5分だけセットして、とりあえず手をつける','やることを1つだけ付箋に書いて貼る','終わったら自分に「よし」と声をかける'],
+    norito:'小さき一歩 大いなる道。今日の一足 ありがたし。' },
+  { id:'tired', kw:['疲れ','眠','寝不足','寝れ','だるい','朝起き','休めない','しんどい'],
+    names:[['夜帳・安眠回復の命','よとばり・あんみんかいふくのみこと']],
+    emblem:'憩', short:'安眠回復・英気充填',
+    goriyaku:'疲れが抜けないのは、あなたが毎日を精一杯生きている証。この神様は「休むこともまた祀りごと」と伝えるために現れました。体の声に耳を澄ませることが、何よりのお供えになります（つらさが長く続くときは、お医者さんにも相談を）。',
+    nigate:['寝る直前までの考えごと','「休んだら負け」という思い込み','冷えた体'],
+    sahou:['いつもより15分早く布団に入る','湯船か足湯で体を温める','「今日もよくやった」ことを1つ書き出す'],
+    norito:'夜の帳に 身をゆだね、明日の力を 授けたまえ。' },
+  { id:'clutter', kw:['片付','片づ','散らか','掃除','部屋','汚部屋','物が多','捨てられ'],
+    names:[['空間清め・余白の命','くうかんきよめ・よはくのみこと']],
+    emblem:'清', short:'空間清浄・余白招福',
+    goriyaku:'物があふれるのは、あなたが思い出や可能性を大切にする人だから。この神様は「余白にこそ福が宿る」と教えに来られました。空いた場所には、新しい運が流れ込みます。',
+    nigate:['床に置きっぱなしの物','「いつか使う」の山','玄関の靴の渋滞'],
+    sahou:['引き出しを1つだけ空にして拭く','使っていない物を3つ選んで手放す','玄関の靴をそろえる'],
+    norito:'塵を祓いて 余白を招く。清き場所に 福来たれ。' },
+  { id:'work', kw:['仕事','会社','残業','職場','働','転職','バイト','ノルマ','会議'],
+    names:[['働き調律・遊行の命','はたらきちょうりつ・ゆぎょうのみこと']],
+    emblem:'調', short:'仕事調律・過労封じ',
+    goriyaku:'仕事がつらいのは、あなたが責任感を持って向き合っているから。この神様は、張りつめた弦をほどよく緩め、良い音を響かせる「調律」の力を授けに来られました。頑張りすぎを知らせてくれるのも、神様の愛です。',
+    nigate:['昼休みのデスクランチ','全部ひとりで抱えること','帰り道のひとり反省会'],
+    sahou:['昼休みに5分だけ外の空気を吸う','誰かに小さなことを1つ頼んでみる','終業時に「今日できたこと」を3つ数える'],
+    norito:'張りすぎず 緩めすぎず。今日の務めに 良き響きあれ。' }
+];
+const FALLBACK = {
+  id:'general',
+  names:[['万事転福・気づき開きの命','ばんじてんぷく・きづきひらきのみこと'],['禍転じ・福結びの大神','まがてんじ・ふくむすびのおおかみ']],
+  emblem:'転', short:'禍転福来・気づき開運',
+  goriyaku:'「{W}」という厄介ごとは、あなたが「本当はこうありたい」と願っている裏返し。この神様は、その願いの在りかを指し示すために現れました。困りごとの数だけ、あなたの大切なものがあるのです。',
+  nigate:['ひとりで抱え込むこと','「どうせ無理」という口ぐせ','休まず走り続けること'],
+  sahou:['悩みを紙に書き「本当はどうなってほしいか」を1行添える','5分でできる小さな一歩を1つだけやってみる','信頼できる人に、この悩みを笑い話として話してみる'],
+  norito:'禍（まが）も縁（えにし）も 神の御業。転じて福と なしたまえ。'
+};
+
+function dummyGenerate(worry){
+  let best=null,score=0;
+  PATTERNS.forEach(p=>{const s=p.kw.filter(k=>worry.includes(k)).length;if(s>score){score=s;best=p}});
+  const p=best||FALLBACK;
+  const [shingo,yomi]=p.names[Math.floor(Math.random()*p.names.length)];
+  const w=worry.length>24?worry.slice(0,24)+'…':worry;
+  return {
+    shingo, yomi, emblem:p.emblem, goriyaku_short:p.short,
+    goriyaku:p.goriyaku.replace('{W}',w), nigate:p.nigate.slice(), sahou:p.sahou.slice(),
+    norito:p.norito, category:p.id, safety:{level:'none'}
+  };
+}
+
+/* ---------- LLM 連携（API があれば使い、失敗したらダミーへ） ---------- */
+function apiEndpoint(){try{return localStorage.getItem('mitama-api')||CONFIG.API_ENDPOINT}catch(e){return CONFIG.API_ENDPOINT}}
+async function generateDeity(worry){
+  const ep=apiEndpoint();
+  if(ep){
+    try{
+      const res=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({worry})});
+      if(!res.ok) throw new Error(res.status);
+      return normalize(await res.json(),worry);
+    }catch(e){console.warn('API失敗。ダミー生成に切り替えます',e)}
+  }
+  await sleep(300);
+  return dummyGenerate(worry);
+}
+function normalize(j,worry){
+  const d=dummyGenerate(worry); // 欠けた項目の補完用
+  const arr=v=>Array.isArray(v)&&v.length?v.map(String).slice(0,3):null;
+  return {
+    shingo:j.shingo||d.shingo, yomi:j.yomi||'', emblem:(j.emblem||d.emblem).slice(0,1),
+    goriyaku_short:j.goriyaku_short||d.goriyaku_short, goriyaku:j.goriyaku||d.goriyaku,
+    nigate:arr(j.nigate)||d.nigate, sahou:arr(j.sahou)||d.sahou, norito:j.norito||d.norito,
+    category:j.category||'general', safety:j.safety||{level:'none'}
+  };
+}
+
+/* ---------- 安全チェック（深刻な悩みは神格化しない） ---------- */
+const CRISIS=['死にたい','消えたい','自殺','生きていたくない','生きるのがつらい','自傷','リスカ','死んでしまいたい'];
+const HARM=['暴力','殴られ','蹴られ','虐待','DV','ＤＶ','脅され','ストーカー'];
+function safetyCheck(t){
+  if(CRISIS.some(k=>t.includes(k))) return 'crisis';
+  if(HARM.some(k=>t.includes(k))) return 'harm';
+  return 'none';
+}
+function showSafety(level){
+  const b=$('#safetyBody');
+  if(level==='crisis'){
+    b.innerHTML=`<p>書いてくださって、ありがとうございます。この悩みは笑いに変えるより、まず誰かと一緒に受け止めてほしいものです。いまの気持ちを、話を聞く専門の人に伝えてみませんか。</p>
+    <a class="tel" href="tel:0120279338">よりそいホットライン 0120-279-338（24時間・無料）</a>
+    <a class="tel" href="tel:0570783556">いのちの電話 0570-783-556</a>
+    <p style="margin-top:8px">身近な信頼できる人に「ちょっと話を聞いて」と送るだけでも大丈夫です。</p>`;
+  }else{
+    b.innerHTML=`<p>誰かから傷つけられていることは、あなたが受け入れたり「ありがたく」捉え直したりする必要のないことです。神様にするより、あなたを守る手段を優先してください。</p>
+    <a class="tel" href="tel:0120279889">DV相談＋（プラス） 0120-279-889（24時間）</a>
+    <a class="tel" href="tel:0120279338">よりそいホットライン 0120-279-338</a>
+    <p style="margin-top:8px">危険が迫っているときは、迷わず110番へ。</p>`;
+  }
+  openModal('#safetyModal');
+}
+
+/* ---------- 鈴の音（Web Audio で合成） ---------- */
+let actx;
+function playBell(big){
+  if(!soundOn) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const now=actx.currentTime, n=big?8:4;
+    for(let i=0;i<n;i++){
+      const t=now+i*0.075+Math.random()*0.04, f=1900+Math.random()*1300;
+      [1,2.32,4.07].forEach((m,k)=>{
+        const o=actx.createOscillator(), g=actx.createGain();
+        o.type='sine'; o.frequency.value=f*m;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.10/(k+1),t+0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+(big?1.1:0.55));
+        o.connect(g).connect(actx.destination); o.start(t); o.stop(t+1.3);
+      });
+    }
+  }catch(e){}
+}
+$('#btnSound').onclick=()=>{soundOn=!soundOn;$('#btnSound').textContent=soundOn?'🔔 音あり':'🔕 音なし'};
+
+/* ---------- 画面切替 ---------- */
+function show(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('#view-'+view).classList.add('active');
+  $('#navSeal').classList.toggle('on',view==='seal'||view==='result');
+  $('#navShrine').classList.toggle('on',view==='shrine');
+  $('#navEngi').classList.toggle('on',view==='engi');
+  if(view==='shrine') renderShrine(true);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('#navSeal').onclick=()=>show(current&&!current.enshrined?'result':'seal');
+$('#navShrine').onclick=()=>show('shrine');
+$('#navEngi').onclick=()=>show('engi');
+function updateNav(){
+  const n=$('#navNum'); n.textContent=deities.length;
+  const waiting=deities.some(d=>d.lastOffer!==today());
+  n.classList.toggle('wait',waiting&&deities.length>0);
+}
+
+/* ---------- 開発者設定 ---------- */
+function apiStatusText(){$('#apiStatus').textContent=apiEndpoint()?'現在：AI生成':'現在：ダミー生成'}
+$('#apiInput').value=apiEndpoint()||'';
+apiStatusText();
+$('#apiSave').onclick=()=>{
+  const v=$('#apiInput').value.trim();
+  if(v&&!/^https:\/\//.test(v)){toast('https:// から始まるURLを入れてください');return}
+  try{v?localStorage.setItem('mitama-api',v):localStorage.removeItem('mitama-api')}catch(e){}
+  apiStatusText(); toast(v?'AI接続先を保存しました':'ダミー生成に戻しました');
+};
+
+/* ---------- 入力 ---------- */
+const ta=$('#worry');
+ta.oninput=()=>$('#cnt').textContent=ta.value.length;
+$('#chips').onclick=e=>{if(e.target.classList.contains('chip')){ta.value=e.target.textContent;ta.oninput()}};
+
+/* ---------- 転生の儀 ---------- */
+$('#btnTensei').onclick=async()=>{
+  const w=ta.value.trim();
+  if(!w){toast('お札に厄介ごとを書き入れてください');ta.focus();return}
+  const lv=safetyCheck(w);
+  if(lv!=='none'){showSafety(lv);return}
+  $('#btnTensei').disabled=true;
+  const [deity]=await Promise.all([generateDeity(w),runRitual(w)]);
+  $('#btnTensei').disabled=false;
+  if(deity.safety&&deity.safety.level&&!['none','care'].includes(deity.safety.level)){showSafety(deity.safety.level==='crisis'?'crisis':'harm');return}
+  current={id:'k'+Date.now(),worry:w,...deity,offerings:0,lastOffer:null,streak:0,createdAt:Date.now(),enshrined:false,torii:'myojin'};
+  renderResult(); show('result');
+};
+async function runRitual(text){
+  const r=$('#ritual'), msg=$('#rMsg');
+  $('#rText').textContent=text; $('#rKami').src=A('kami-0.png');
+  r.className='overlay show'; msg.textContent='封印の儀';
+  playBell(); await sleep(1000);
+  msg.textContent='祓へ給へ　清め給へ'; r.classList.add('glow'); playBell(); await sleep(1200);
+  r.classList.add('burn'); sparks(r); playBell(); await sleep(900);
+  r.classList.add('flashing','born'); msg.textContent='転生 —— 新たなる神、降臨'; playBell(true); await sleep(1900);
+  r.className='overlay';
+}
+function sparks(host){
+  for(let i=0;i<36;i++){
+    const s=document.createElement('i'); s.className='spark';
+    const a=Math.random()*Math.PI*2, d=90+Math.random()*180;
+    s.style.setProperty('--x',Math.cos(a)*d+'px'); s.style.setProperty('--y',Math.sin(a)*d+'px');
+    s.style.animationDelay=Math.random()*.2+'s';
+    host.appendChild(s); setTimeout(()=>s.remove(),1500);
+  }
+}
+
+/* ---------- 御由緒書 ---------- */
+function renderResult(){
+  const d=current;
+  $('#resultCard').innerHTML=`
+    <div class="yuisho-h">御由緒書</div>
+    <div class="kousin">
+      <img src="${A('kami-0.png')}" alt="${RANKS[0].title}の姿">
+      <div><span class="badge">${RANKS[0].title}（${RANKS[0].yomi}）として降臨</span>
+        <div class="shingo">${esc(d.shingo)}</div><div class="yomi">${esc(d.yomi)}</div></div>
+    </div>
+    <div class="item"><h4>神号（みな）</h4><p>『${esc(d.shingo)}』<br><small>もとの姿：「${esc(d.worry)}」</small></p></div>
+    <div class="item"><h4>ご利益</h4><p>${esc(d.goriyaku)}</p></div>
+    <div class="item"><h4>神様が苦手なもの</h4><ul>${d.nigate.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="item"><h4>お祀り作法（今日やること）</h4><ul>${d.sahou.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="item"><h4>唱える祝詞（のりと）</h4><div class="norito">${esc(d.norito)}</div></div>
+    <p class="note" style="margin-top:14px">My神社に祀ると、雨の祠に神様が住みつきます。毎日お参りすると、境内も神様も少しずつ育っていきます。</p>`;
+  $('#btnEnshrine').disabled=d.enshrined;
+  $('#btnEnshrine').textContent=d.enshrined?'⛩ 祀りました':'⛩ My神社に祀る';
+}
+$('#btnEnshrine').onclick=()=>{
+  if(!current||current.enshrined) return;
+  current.enshrined=true; deities.unshift(current); selId=current.id; saveSel(); save(); updateNav(); playBell();
+  toast('My神社にお祀りしました'); show('shrine');
+};
+$('#btnResultGoshuin').onclick=()=>current&&openGoshuin(current);
+$('#btnAgain').onclick=()=>{current=null;ta.value='';ta.oninput();show('seal')};
+
+/* ---------- My神社（箱庭） ---------- */
+function saveSel(){try{localStorage.setItem('mitama-sel',selId)}catch(e){}}
+function selected(){return deities.find(d=>d.id===selId)||deities[0]}
+let talkCount=0, bubbleTimer=null;
+
+function renderShrine(greet){
+  const tabs=$('#ktabs'), g=$('#garden');
+  if(!deities.length){
+    tabs.innerHTML='';
+    g.innerHTML=`<div class="empty"><img src="${A('kami-0.png')}" alt=""><br>まだ神様はいません。<br>「封印の儀」から厄介ごとを奉納しましょう。<br><button class="btn primary" style="margin-top:12px" data-go="seal">✍️ 封印の儀へ</button></div>`;
+    g.querySelector('[data-go]').onclick=()=>show('seal');
+    return;
+  }
+  const d=selected(); selId=d.id;
+  tabs.style.display=deities.length>1?'':'none';
+  tabs.innerHTML=deities.map(x=>`<button class="ktab ${x.id===d.id?'on':''}" data-sel="${x.id}" aria-label="${esc(x.shingo)}">
+      <div class="av"><img src="${A(`kami-${rankOf(x.offerings)}.png`)}" alt=""></div>
+      <span class="nm">${esc(x.shingo.split('・')[0])}</span>${x.lastOffer!==today()?'<span class="dot" title="今日はまだ参拝していません"></span>':''}</button>`).join('');
+
+  const n=d.offerings, r=rankOf(n), nx=RANKS[r+1];
+  const pct=nx?Math.round((n-RANKS[r].need)/(nx.need-RANKS[r].need)*100):100;
+  const tm=$('#testMode').checked, done=d.lastOffer===today()&&!tm;
+  const st=streakOf(d), tr=TORII.find(t=>t.k===(d.torii||'myojin'))||TORII[0];
+  const nextItem=ITEMS.find(i=>n<i.need);
+  const feet=FEET.filter(f=>n>=ITEMS.find(i=>i.k===f.k).need)
+    .map(f=>`<img src="${A(`item-${f.k}.png`)}" alt="" style="left:${f.x}%;bottom:${f.b}%;width:${f.w}%">`).join('');
+
+  g.innerHTML=`
+    <div class="garden r${r}" id="gardenBox">
+      <img class="bg" src="${A(`keidai-${r}.jpg`)}" alt="${RANKS[r].title}の境内">
+      <div class="tag torii"><img src="${A(`torii-${tr.k}.png`)}" alt="">奉納 ${tr.name}</div>
+      ${st>=2?`<div class="tag streak">${st}日つづけて参拝中</div>`:''}
+      <div class="feet">${feet}</div>
+      <button class="kami-btn" id="kamiBtn" aria-label="神様に話しかける"><img src="${A(`kami-${r}.png`)}" alt="${RANKS[r].title}"></button>
+      <div class="bubble" id="bubble"></div>
+      <div class="fx" id="gFx"></div>
+    </div>
+    <div class="g-head">
+      <div class="tap-hint">👆 神様をタップすると話します</div>
+      <div class="g-rank">${RANKS[r].title}（${RANKS[r].yomi}）　Lv.${r}</div>
+      <div class="g-name">${esc(d.shingo)}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="next">参拝 ${n}回　${nx?`次の位「${nx.title}」まで あと${nx.need-n}回`:'最高位に到達しました'}</div>
+    </div>
+
+    <div class="panel sahou">
+      <div class="panel-h">本日のお祀り作法<small>${done?'今日のお参りは済みました':'1つでもできたらお供え'}</small></div>
+      ${d.sahou.map(s=>`<label><input type="checkbox" data-chk ${done?'checked disabled':''}> <span>${esc(s)}</span></label>`).join('')}
+      <button class="btn gold big offer-btn" id="btnOffer" ${done?'disabled':''}>${done?'🙏 また明日お参りください':'🙏 お供え完了（参拝）'}</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">奉納棚<small>${ITEMS.filter(i=>n>=i.need).length}/${ITEMS.length}　${nextItem?`次のお授けまで あと${nextItem.need-n}回`:'すべて揃いました'}</small></div>
+      <div class="tana">${ITEMS.map(i=>n>=i.need
+        ?`<div class="tile" title="${i.note}"><img src="${A(`item-${i.k}.png`)}" alt="">${i.name}</div>`
+        :`<div class="tile lock"><img src="${A(`item-${i.k}.png`)}" alt="">あと${i.need-n}回</div>`).join('')}</div>
+    </div>
+
+    <div class="panel">
+      <details id="toriiBox">
+        <summary>鳥居を奉納する</summary>
+        <div class="torii-grid">${TORII.map(t=>`<button class="${t.k===tr.k?'on':''}" data-torii="${t.k}" ${n<t.need?'disabled':''}>
+          <img src="${A(`torii-${t.k}.png`)}" alt="">${n<t.need?`🔒あと${t.need-n}回`:t.name}</button>`).join('')}</div>
+        <p class="torii-desc">${tr.desc}</p>
+      </details>
+    </div>
+
+    <div class="panel">
+      <details>
+        <summary>御由緒を見る</summary>
+        <p><b>もとの姿：</b>${esc(d.worry)}</p>
+        <p><b>ご利益：</b>${esc(d.goriyaku)}</p>
+        <p><b>苦手なもの：</b>${d.nigate.map(esc).join('／')}</p>
+        <div class="norito">${esc(d.norito)}</div>
+      </details>
+    </div>
+
+    <div class="row3">
+      <button class="btn" id="btnShot">📸 境内の写真</button>
+      <button class="btn" id="btnGoshuin">🖌 御朱印</button>
+      <button class="btn ghost" id="btnDel">遷座する</button>
+    </div>`;
+
+  // 演出：位が高いほど、境内に光の粒が漂う
+  const fx=$('#gFx');
+  if(r>=2) burst(fx,r*3,{loop:true,x:50,y:75,spread:90,spreadY:40,rise:.6,dx:.15,dur:6,delay:6});
+
+  // イベント
+  tabs.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{selId=b.dataset.sel;saveSel();talkCount=0;renderShrine(true)});
+  $('#kamiBtn').onclick=()=>talk(d);
+  $('#btnOffer').onclick=()=>offer(d);
+  $('#btnShot').onclick=()=>openShot(d);
+  $('#btnGoshuin').onclick=()=>openGoshuin(d);
+  $('#btnDel').onclick=e=>{
+    const b=e.currentTarget;
+    if(!b.dataset.confirm){b.dataset.confirm='1';b.textContent='もう一度で遷座';setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent='遷座する'}},3000);return}
+    deities=deities.filter(x=>x.id!==d.id); save(); updateNav(); selId=deities[0]?.id||null; saveSel(); renderShrine(); toast('感謝を込めて、お還ししました');
+  };
+  g.querySelectorAll('[data-torii]').forEach(b=>b.onclick=()=>{
+    d.torii=b.dataset.torii; save(); playBell(); renderShrine();
+    const tb=$('#toriiBox'); if(tb) tb.open=true;
+    burst($('#gFx'),10,{x:12,y:12,spread:10,spreadY:6,rise:.2,dur:1.2});
+  });
+  if(greet) setTimeout(()=>say(greeting(d)),500);
+}
+
+/* ---------- 話す ---------- */
+function greeting(d){
+  const h=new Date().getHours(), r=rankOf(d.offerings);
+  if(r===0&&d.offerings===0) return '……なんじゃ。ワシに何か用か';
+  const hi=h>=5&&h<10?'おはよう。今日も来てくれたか':h<17?'よう来たのう':h<22?'こんばんは。今日もおつかれさん':'こんな夜更けに……早う休むのじゃぞ';
+  return d.lastOffer===today()?`${hi}。今日のお供え、ありがたや`:hi;
+}
+function talk(d){
+  const btn=$('#kamiBtn'); btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
+  const r=rankOf(d.offerings), st=streakOf(d), pool=[...LINES[r]];
+  if(d.lastOffer!==today()) pool.push('今日のお祀り作法、待っておるぞ',`「${d.sahou[0]}」、できそうか？`);
+  if(st>=3) pool.push(`${st}日つづけて来てくれておる。うれしいのう`);
+  if(r>=1) pool.push(`「${d.norito}」……よい祝詞じゃ`);
+  if(r>=2&&d.worry) pool.push(`「${d.worry.slice(0,16)}${d.worry.length>16?'…':''}」か。ワシも昔は、そう呼ばれておった`);
+  let line=pick(pool); if(line===btn._last) line=pick(pool); btn._last=line;
+  say(line); playChime(r);
+  if(r>=3) burst($('#gFx'),4,{x:50,y:55,spread:20,rise:.25,dur:1.2});
+  talkCount++;
+  const h=$('.tap-hint'); if(h) h.style.opacity=0;
+}
+function say(text){
+  const b=$('#bubble'); if(!b) return;
+  b.textContent=text; b.classList.add('show');
+  clearTimeout(bubbleTimer); bubbleTimer=setTimeout(()=>b.classList.remove('show'),3600);
+}
+function playChime(r){
+  if(!soundOn) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const t=actx.currentTime, base=[392,440,523,587,659,784][r];
+    [0,0.09].forEach((dt,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=base*(i?1.5:1);
+      g.gain.setValueAtTime(0.0001,t+dt);g.gain.exponentialRampToValueAtTime(0.06,t+dt+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dt+.35);
+      o.connect(g).connect(actx.destination);o.start(t+dt);o.stop(t+dt+.4)});
+  }catch(e){}
+}
+
+/* ---------- お供え（参拝） ---------- */
+function offer(d){
+  const g=$('#garden');
+  if(!g.querySelector('[data-chk]:checked')){toast('お祀り作法を1つ以上チェックしてください');return}
+  const before=d.offerings, rb=rankOf(before);
+  d.streak=d.lastOffer===yesterday()?(d.streak||1)+1:(d.lastOffer===today()?(d.streak||1):1);
+  d.offerings++; d.lastOffer=today(); save(); updateNav();
+  const n=d.offerings, ra=rankOf(n);
+  const gainItems=ITEMS.filter(i=>i.need===n), gainTorii=TORII.filter(t=>t.need===n&&n>0);
+  // その場の演出
+  playBell();
+  const btn=$('#kamiBtn'); btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
+  burst($('#gFx'),18,{x:50,y:72,spread:26,rise:.6,dur:1.6});
+  say(pick(['ありがたや……','おお、うれしいのう','そなたの真心、確かに受け取った','明日も、待っておるぞ']));
+  if(ra>rb||gainItems.length||gainTorii.length){
+    setTimeout(()=>celebrate(d,rb,ra,gainItems,gainTorii),1300);
+    setTimeout(()=>renderShrine(),1300);
+  }else{
+    setTimeout(()=>renderShrine(),1500);
+    toast('お供えが届きました。神様の機嫌が少し良くなりました');
+  }
+}
+
+/* ---------- 成長・お授けの演出 ---------- */
+function celebrate(d,rb,ra,items,toriis){
+  const up=ra>rb;
+  preload([A(`keidai-${ra}.jpg`)]);
+  $('#celTitle').textContent=up?'御位（みくらい）が上がりました':'お授けがありました';
+  $('#celKami').innerHTML=up
+    ?`<img class="before" src="${A(`kami-${rb}.png`)}" alt=""><span class="arrow">▶</span><img class="after" src="${A(`kami-${ra}.png`)}" alt="">`
+    :`<img class="after" src="${A(`kami-${ra}.png`)}" alt="" style="width:40%">`;
+  $('#celText').innerHTML=up
+    ?`『${esc(d.shingo)}』は<br><b>${RANKS[ra].title}</b>（${RANKS[ra].yomi}）になられました。<br>「${RANKS[ra].mood}」`
+    :`「${pick(LINES[ra])}」`;
+  $('#celGains').innerHTML=[
+    ...items.map(i=>`<div><img src="${A(`item-${i.k}.png`)}" alt="">${i.name}</div>`),
+    ...toriis.map(t=>`<div><img src="${A(`torii-${t.k}.png`)}" alt="">${t.name}<br>奉納できます</div>`)
+  ].join('');
+  const note=items.find(i=>i.k==='sekihan'||i.k==='chawan');
+  if(note) $('#celText').innerHTML+=`<p style="font-size:13px;margin-top:6px;opacity:.85">${note.note}</p>`;
+  openModal('#celebrate');
+  playBell(true); setTimeout(()=>playBell(),700);
+  const fx=$('#celFx'); fx.innerHTML='';
+  burst(fx,up?70:36,{x:50,y:95,spread:100,spreadY:10,rise:1.1,dx:.25,dur:3,delay:1.4});
+  if(up) burst(fx,18,{loop:true,x:50,y:100,spread:100,spreadY:5,rise:1,dx:.1,dur:5,delay:5});
+}
+
+/* ---------- 境内の写真（Canvas） ---------- */
+function loadImg(src){return new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src})}
+async function sceneCanvas(d){
+  try{await document.fonts.ready}catch(e){}
+  const n=d.offerings, r=rankOf(n), W=1200, H=800, band=150;
+  const c=document.createElement('canvas'); c.width=W; c.height=H+band; const x=c.getContext('2d');
+  x.drawImage(await loadImg(A(`keidai-${r}.jpg`)),0,0,W,H);
+  for(const f of FEET){ if(n<ITEMS.find(i=>i.k===f.k).need) continue;
+    const im=await loadImg(A(`item-${f.k}.png`)), w=W*f.w/100, h=w*im.height/im.width;
+    x.drawImage(im,W*f.x/100-w/2,H-H*f.b/100-h,w,h); }
+  const k=await loadImg(A(`kami-${r}.png`)), kw=W*.32, kh=kw*k.height/k.width;
+  const sh=x.createRadialGradient(W/2,H*.955,4,W/2,H*.955,kw*.35); sh.addColorStop(0,'#0007'); sh.addColorStop(1,'#0000');
+  x.fillStyle=sh; x.beginPath(); x.ellipse(W/2,H*.955,kw*.36,kw*.06,0,0,Math.PI*2); x.fill();
+  x.drawImage(k,W/2-kw/2,H-H*.04-kh,kw,kh);
+  const tr=await loadImg(A(`torii-${d.torii||'myojin'}.png`)), th=70, tw=th*tr.width/tr.height;
+  x.fillStyle='#fffdf6e6'; x.beginPath(); x.roundRect?x.roundRect(20,20,tw+24,th+16,14):x.rect(20,20,tw+24,th+16); x.fill();
+  x.drawImage(tr,32,28,tw,th);
+  x.fillStyle='#f5eedd'; x.fillRect(0,H,W,band);
+  x.fillStyle='#2a2420'; x.textAlign='center'; x.font=`54px ${FONT_FUDE}`; x.fillText(d.shingo,W/2,H+70,W-60);
+  x.fillStyle='#8e2a1f'; x.font=`28px 'Shippori Mincho',serif`;
+  x.fillText(`${RANKS[r].title}　参拝${n}回　#御霊転生`,W/2,H+120,W-60);
+  return c;
+}
+const FONT_FUDE="'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif";
+
+function kanjiNum(n){
+  const k='〇一二三四五六七八九';
+  if(n<10) return k[n];
+  const t=Math.floor(n/10), o=n%10;
+  return (t>1?k[t]:'')+'十'+(o?k[o]:'');
+}
+function vtext(ctx,str,x,y,size,font,color,gap=1.05){
+  ctx.font=`${size}px ${font}`; ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='middle';
+  let cy=y+size/2;
+  for(const ch of str){
+    ctx.save(); ctx.translate(x,cy);
+    if(/[ー〜～\-－]/.test(ch)) ctx.rotate(Math.PI/2);
+    if(/[、。，．]/.test(ch)) ctx.translate(size*.55,-size*.55);
+    ctx.fillText(ch,0,0); ctx.restore(); cy+=size*gap;
+  }
+}
+async function drawGoshuin(d){
+  try{await document.fonts.ready}catch(e){}
+  const W=900,H=1300,c=document.createElement('canvas'); c.width=W;c.height=H;
+  const x=c.getContext('2d');
+  const FUDE="'Yuji Syuku','Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif";
+  // 和紙
+  x.fillStyle='#f7f0e1'; x.fillRect(0,0,W,H);
+  for(let i=0;i<2600;i++){x.strokeStyle=`rgba(120,95,60,${Math.random()*.07})`;x.lineWidth=Math.random()*1.4;
+    const px=Math.random()*W,py=Math.random()*H,a=Math.random()*Math.PI;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*14,py+Math.sin(a)*14);x.stroke()}
+  x.strokeStyle='#b9a98a'; x.lineWidth=2; x.strokeRect(28,28,W-56,H-56);
+  // 中央の朱印（丸）
+  x.save(); x.translate(450,650); x.rotate(-0.06); x.globalAlpha=.82;
+  x.strokeStyle='#c0392b'; x.lineWidth=14; x.beginPath(); x.arc(0,0,230,0,Math.PI*2); x.stroke();
+  x.lineWidth=4; x.beginPath(); x.arc(0,0,205,0,Math.PI*2); x.stroke();
+  x.fillStyle='#c0392b'; x.font=`300px ${FUDE}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(d.emblem,0,10);
+  x.font=`30px ${FUDE}`; ['御','霊','転','生'].forEach((ch,i)=>{const a=-Math.PI/2+i*Math.PI/2;x.fillText(ch,Math.cos(a)*175,Math.sin(a)*175)});
+  x.restore();
+  // 墨書き：神号
+  const name=d.shingo, size=Math.min(120,920/(name.length*1.05));
+  const y0=180+(920-name.length*size*1.05)/2;
+  x.globalAlpha=.25; vtext(x,name,453,y0+2,size,FUDE,'#1a1410'); x.globalAlpha=1;
+  vtext(x,name,450,y0,size,FUDE,'#1a1410');
+  // 右：奉拝・角印・ご利益
+  vtext(x,'奉拝',790,70,56,FUDE,'#1a1410');
+  x.save(); x.translate(790,280); x.rotate(.05); x.globalAlpha=.88; x.fillStyle='#c0392b';
+  x.fillRect(-62,-62,124,124); x.fillStyle='#f7f0e1';
+  vtext(x,'御霊',24,-52,46,FUDE,'#f7f0e1',1.05); vtext(x,'転生',-24,-52,46,FUDE,'#f7f0e1',1.05); x.restore();
+  const s=d.goriyaku_short||'', ss=Math.min(48,560/(s.length*1.05||1));
+  vtext(x,s,790,390,ss,FUDE,'#1a1410');
+  // 左：日付
+  const dt=new Date(), ry=dt.getFullYear()-2018;
+  const date=`令和${ry===1?'元':kanjiNum(ry)}年${kanjiNum(dt.getMonth()+1)}月${kanjiNum(dt.getDate())}日`;
+  vtext(x,date,110,1230-date.length*44*1.05,44,FUDE,'#1a1410');
+  // 下：社名
+  x.fillStyle='#8e2a1f'; x.font=`28px ${FUDE}`; x.textAlign='center'; x.fillText('御霊転生社 社務所',450,1240);
+  return c;
+}
+
+/* ---------- 画像の表示・シェア ---------- */
+let shot=null;
+async function showImage(title,canvas,name,text){
+  let url;
+  try{url=canvas.toDataURL('image/png')}catch(e){toast('この画面では写真を作れません（Webに公開すると使えます）');return}
+  shot={name,text,blob:null};
+  $('#imgTitle').textContent=title; $('#imgView').src=url;
+  try{shot.blob=await new Promise(r=>canvas.toBlob(r,'image/png'))}catch(e){}
+  let can=false;
+  try{can=!!(shot.blob&&navigator.canShare&&navigator.canShare({files:[new File([shot.blob],name,{type:'image/png'})]}))}catch(e){}
+  $('#btnShare').style.display=can?'':'none';
+  openModal('#imgModal');
+}
+const shareText=d=>`我が悩み、神となる。\n神号『${d.shingo}』\nご利益：${d.goriyaku_short}\n#御霊転生 #悩み神格化メーカー`;
+async function openGoshuin(d){ showImage('御朱印',await drawGoshuin(d),`goshuin-${d.emblem}.png`,shareText(d)); }
+async function openShot(d){
+  try{
+    showImage('境内の写真',await sceneCanvas(d),`keidai-${d.emblem}.png`,
+      `我が社に『${d.shingo}』をお祀りしています。\nただいま${RANKS[rankOf(d.offerings)].title}（参拝${d.offerings}回）\n#御霊転生`);
+  }catch(e){console.warn(e);toast('写真を作れませんでした')}
+}
+$('#btnShare').onclick=async()=>{
+  try{await navigator.share({files:[new File([shot.blob],shot.name,{type:'image/png'})],text:shot.text})}catch(e){}
+};
+$('#btnSave').onclick=()=>{
+  const a=document.createElement('a'); a.href=$('#imgView').src; a.download=shot.name; a.click();
+};
+$('#btnX').onclick=()=>window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shot.text),'_blank','noopener');
+
+/* ---------- 起動 ---------- */
+$('#testMode').onchange=()=>renderShrine();
+deities.forEach(d=>{if(!d.torii||!TORII.some(t=>t.k===d.torii)) d.torii='myojin'});
+updateNav();
+if(deities.length) preload([A(`keidai-${rankOf(selected().offerings)}.jpg`)]);
+}
+</script>
+</body>
+</html>
