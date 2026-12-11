@@ -330,6 +330,25 @@ footer a{color:#ffd36b}
 }
 .art-src.soon{background:#f3ece2;color:#b08a5a}
 
+/* 記事の解説（summaries.js があるもの：押すとその場で開く） */
+.art-list li.has-sum details{border-radius:12px;background:#fbf6ee;border:1px solid var(--line);overflow:hidden}
+.art-list li.has-sum summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;cursor:pointer;list-style:none;transition:background .15s}
+.art-list li.has-sum summary::-webkit-details-marker{display:none}
+.art-list li.has-sum summary:hover{background:#fff1dc}
+.art-src.sum{background:#fff3c4;color:#8a5a00}
+.art-src.sum::after{content:" ▾"}
+.art-list li.has-sum details[open] .art-src.sum::after{content:" ▴"}
+.art-list li.has-sum details[open] summary{background:#fff1dc;border-bottom:1px dashed var(--line)}
+.sum-body{padding:14px 18px 16px;background:#fff;font-size:15px;line-height:1.85}
+.sum-lead{margin:0 0 10px;font-weight:700}
+.sum-points{margin:0 0 12px;padding-left:1.2em}
+.sum-points li{list-style:disc;margin:4px 0}
+.sum-kasetsu{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#f2e8ff;color:#3c2a5e}
+.sum-kasetsu b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:#6a3fb5;color:#fff;font-size:12px}
+.sum-memo{margin:0 0 10px;font-size:13.5px;color:var(--sub)}
+.sum-ref{margin:0;text-align:right}
+.sum-ref a{display:inline;padding:0;background:none;border:0;font-size:13px;font-weight:800;color:var(--indigo)}
+
 /* 記事カード大（特集ページの上の方で目立たせたい記事） */
 .cards.feature{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 

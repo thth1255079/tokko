@@ -136,11 +136,32 @@ const THEMES = [
      <ul class="art-list" data-latest="6">        … 新しい順に6件
      data-limit="5" で表示件数をしぼれます
   */
+  /* note記事の解説（summaries.js）。URL末尾の n… をキーにして探す */
+  function sumOf(a){
+    if (typeof SUMMARIES === "undefined" || !a.url) return null;
+    const m = String(a.url).match(/\/n\/(n[0-9a-z]+)/); return m ? SUMMARIES[m[1]] || null : null;
+  }
   function row(a){
     const chips = (a.tags || []).map(t => {
       const th = themeOf(t); const sh = th && shelfOf(th.shelf);
       return th ? `<span class="art-tag" style="--c:${sh ? sh.color : "#6b6280"}">${esc(t)}</span>` : "";
     }).join("");
+    const sm = sumOf(a);
+    if (sm){
+      return `<li class="has-sum"><details>
+      <summary>
+        <span class="art-date">${esc(a.date)}</span>
+        <span class="art-title">${esc(a.title)}</span>
+        <span class="art-tags">${chips}</span>
+        <span class="art-src sum">解説を読む</span></summary>
+      <div class="sum-body">
+        ${sm.lead ? `<p class="sum-lead">${esc(sm.lead)}</p>` : ""}
+        ${(sm.points || []).length ? `<ul class="sum-points">${sm.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+        ${sm.kasetsu ? `<p class="sum-kasetsu"><b>十湖の見立て</b>${esc(sm.kasetsu)}</p>` : ""}
+        ${sm.memo ? `<p class="sum-memo">${esc(sm.memo)}</p>` : ""}
+        <p class="sum-ref"><a href="${esc(a.url)}" target="_blank" rel="noopener">noteで全文を読む（参考）→</a></p>
+      </div></details></li>`;
+    }
     return `<li><a href="${esc(a.url || "#")}" target="_blank" rel="noopener">
       <span class="art-date">${esc(a.date)}</span>
       <span class="art-title">${esc(a.title)}</span>
