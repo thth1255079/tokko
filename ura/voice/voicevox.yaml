@@ -6,11 +6,11 @@
 # intonation: 抑揚の強さ(1.0が標準) / pause: 台詞の前後の間(秒)
 
 cast:
-  kato:    {speaker: 青山龍星,   style: ノーマル, speed: 1.12, pitch: 0.0,  intonation: 1.15}
-  kitsune: {speaker: 四国めたん, style: ツンツン, speed: 1.08, pitch: 0.0,  intonation: 1.2}
+  kato:    {speaker: 玄野武宏,   style: ノーマル, speed: 1.1,  pitch: 0.0,  intonation: 1.15}
+  kitsune: {speaker: 四国めたん, style: ノーマル, speed: 1.08, pitch: 0.0,  intonation: 1.2}
   bikuni:  {speaker: 冥鳴ひまり, style: ノーマル, speed: 1.0,  pitch: 0.0,  intonation: 1.0}
-  biwa:    {speaker: 雀松朱司,   style: ノーマル, speed: 0.98, pitch: 0.0,  intonation: 1.0}
-  gozu:    {speaker: 麒ヶ島宗麟, style: ノーマル, speed: 1.0,  pitch: 0.0,  intonation: 1.1}
+  biwa:    {speaker: 白上虎太郎, style: ふつう,   speed: 1.0,  pitch: 0.0,  intonation: 1.0}
+  gozu:    {speaker: 青山龍星,   style: ノーマル, speed: 1.0,  pitch: 0.0,  intonation: 1.1}
 
 # 声の聞き比べ（mode=sample で、各候補に同じ文を読ませる）
 samples:
