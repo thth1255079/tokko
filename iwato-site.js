@@ -32,6 +32,12 @@ const THEMES = [
   { tag:"天の岩戸",       shelf:"shinwa",  page:"iwato-biraki.html",        img:"card-iwato",      title:"天の岩戸開きとは何か", desc:"登場人物と物語の流れ。" },
   { tag:"国譲り",         shelf:"shinwa",  page:"kuniyuzuri.html",          img:"card-kuniyuzuri", title:"国譲り神話とは何か", desc:"出雲の国は、どのように「譲られた」のか。" },
   { tag:"世界の岩戸",     shelf:"shinwa",  page:"iwato-biraki.html#world",  img:"card-world-iwato", title:"世界中にある天の岩戸", desc:"隠れた太陽が戻る話は、世界中にある。" },
+  { tag:"海外の岩戸",     shelf:"shinwa",  page:"kaigai-iwato.html",        img:"card-kaigai",     title:"海の向こうの岩戸ログ", desc:"御宿から帆船に乗って、メキシコ、南米、スペインへ。" },
+  { tag:"サグラダファミリア", shelf:"shinwa", page:"kaigai-iwato.html#sagrada", sub:true },
+  { tag:"コリマ",         shelf:"shinwa",  page:"kaigai-iwato.html#colima",  sub:true },
+  { tag:"スペインの植民地", shelf:"shinwa", page:"kaigai-iwato.html#spain",  sub:true },
+  { tag:"海外の地震",     shelf:"shinwa",  page:"kaigai-iwato.html#quake",   sub:true },
+  { tag:"遺跡",           shelf:"shinwa",  page:"kaigai-iwato.html#iseki",   sub:true },
 
   { tag:"ツクヨミ",       shelf:"kami",    page:"tsukuyomi.html",           img:"card-tsukuyomi",  title:"最大の謎、ツクヨミ", desc:"三貴子の一柱なのに、なぜほとんど語られないのか。", feature:true },
   { tag:"伊勢の天照",     shelf:"kami",    page:"ise-amaterasu.html",       img:"card-ise",        title:"伊勢の天照大神は、本当は誰なのか", desc:"本当の天照は男神で、妻の瀬織津姫がなりかわったのではないか。", feature:true },
