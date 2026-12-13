@@ -157,7 +157,7 @@ const THEMES = [
       <div class="sum-body">
         ${sm.lead ? `<p class="sum-lead">${esc(sm.lead)}</p>` : ""}
         ${(sm.points || []).length ? `<ul class="sum-points">${sm.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-        ${sm.kasetsu ? `<p class="sum-kasetsu"><b>十湖の見立て</b>${esc(sm.kasetsu)}</p>` : ""}
+        ${sm.kasetsu ? `<div class="sum-kasetsu"><figure class="sum-kato"><img src="img/kato-think-face.webp" alt="十湖の見立て（仮説）" title="十湖の見立て（仮説）" width="56" height="56" loading="lazy"><figcaption>見立て</figcaption></figure><p>${esc(sm.kasetsu)}</p></div>` : ""}
         ${sm.memo ? `<p class="sum-memo">${esc(sm.memo)}</p>` : ""}
         <p class="sum-ref"><a href="${esc(a.url)}" target="_blank" rel="noopener">noteで全文を読む（参考）→</a></p>
       </div></details></li>`;

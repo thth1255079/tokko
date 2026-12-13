@@ -343,8 +343,12 @@ footer a{color:#ffd36b}
 .sum-lead{margin:0 0 10px;font-weight:700}
 .sum-points{margin:0 0 12px;padding-left:1.2em}
 .sum-points li{list-style:disc;margin:4px 0}
-.sum-kasetsu{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#f2e8ff;color:#3c2a5e}
-.sum-kasetsu b{display:inline-block;margin-right:8px;padding:0 8px;border-radius:999px;background:#6a3fb5;color:#fff;font-size:12px}
+.sum-kasetsu{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px}
+.sum-kato{flex-shrink:0;margin:0;text-align:center}
+.sum-kato img{display:block;width:56px;height:56px;border-radius:50%;background:#efe6ff;border:2px solid #b89be6;image-rendering:pixelated;object-fit:cover}
+.sum-kato figcaption{margin-top:3px;font-size:11px;font-weight:800;color:#6a3fb5;letter-spacing:.05em}
+.sum-kasetsu p{position:relative;flex:1;margin:4px 0 0;padding:10px 12px;border-radius:12px;background:#f2e8ff;color:#3c2a5e}
+.sum-kasetsu p::before{content:"";position:absolute;left:-8px;top:16px;border:8px solid transparent;border-left:0;border-right-color:#f2e8ff}
 .sum-memo{margin:0 0 10px;font-size:13.5px;color:var(--sub)}
 .sum-ref{margin:0;text-align:right}
 .sum-ref a{display:inline;padding:0;background:none;border:0;font-size:13px;font-weight:800;color:var(--indigo)}
