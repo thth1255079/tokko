@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お父さんと息子の街 ― もうひとつの国譲り神話｜岩戸ログ</title>
+<meta name="description" content="お父さんが造った小さな街を、街づくりの得意な息子にまかせた。やがて街は豊かになり、そして……。岩戸ログの絵本『お父さんと息子の街 ― もうひとつの国譲り神話』">
+<meta property="og:title" content="お父さんと息子の街 ― もうひとつの国譲り神話">
+<meta property="og:image" content="img/ehon/oyako-01.webp">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#120d0a;color:#f5efe4;
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;-webkit-tap-highlight-color:transparent}
+  body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
+  .top a{color:#e9d9b8;text-decoration:none;font-size:14px}
+  .top h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.08em;color:#f0e3c8;text-align:center;flex:1}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:4px 10px;min-height:0}
+  .book{position:relative;width:min(100%, calc((100svh - 150px) * 0.75));aspect-ratio:3/4;
+    border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,220,160,.12);background:#000}
+  .page{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(30px) scale(.985);
+    transition:opacity .6s ease,transform .6s ease;user-select:none;-webkit-user-drag:none}
+  .page.on{opacity:1;transform:none}
+  .page.out-left{opacity:0;transform:translateX(-30px) scale(.985)}
+  .tap{position:absolute;top:0;bottom:0;width:38%;z-index:3;cursor:pointer;background:none;border:0}
+  .tap.prev{left:0}.tap.next{right:0}
+  .tap:focus-visible{outline:2px solid #ffd36b;outline-offset:-4px}
+  .end{position:absolute;left:0;right:0;bottom:8%;z-index:4;display:none;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
+  .end.on{display:flex;animation:fade 1.2s ease .4s both}
+  .end a{display:block;width:min(320px,100%);text-align:center;padding:12px 16px;border-radius:999px;text-decoration:none;font-size:15px}
+  .end .main{background:#ffd36b;color:#2a1a08;font-weight:700}
+  .end .sub{border:1px solid rgba(255,227,170,.5);color:#f3e6cc}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 12px calc(env(safe-area-inset-bottom) + 14px)}
+  .bar button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,227,170,.35);background:rgba(255,255,255,.05);
+    color:#f3e6cc;font-size:20px;cursor:pointer}
+  .bar button:disabled{opacity:.3;cursor:default}
+  .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:220px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,227,170,.25);transition:background .3s,transform .3s}
+  .dots i.on{background:#ffd36b;transform:scale(1.3)}
+  .count{font-size:13px;color:#cdbb99;min-width:46px;text-align:center}
+  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,240,215,.8);z-index:5;
+    pointer-events:none;animation:hint 3.5s ease 1s both}
+  @keyframes hint{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){.page{transition:opacity .2s}.page,.page.out-left{transform:none}}
+</style>
+</head>
+<body>
+<!--
+  絵本『お父さんと息子の街 ― もうひとつの国譲り神話』
+  画像：img/ehon/oyako-01.webp 〜 oyako-13.webp（文字は画像に入っています）
+  絵を差し替えるときは同じ名前で上書きしてください。
+-->
+<div class="top">
+  <a href="./">← 岩戸ログ</a>
+  <h1>お父さんと息子の街</h1>
+  <a href="kuniyuzuri.html">国譲り →</a>
+</div>
+
+<div class="stage">
+  <div class="book" id="book" aria-roledescription="絵本" aria-live="polite">
+    <button class="tap prev" id="tapPrev" aria-label="前のページ"></button>
+    <button class="tap next" id="tapNext" aria-label="次のページ"></button>
+    <div class="end" id="end">
+      <a class="main" href="kuniyuzuri.html">国譲り神話を読み解く</a>
+      <a class="sub" href="#" id="again">最初から読む</a>
+    </div>
+    <div class="hint">タップ・スワイプでページをめくれます</div>
+  </div>
+</div>
+
+<div class="bar">
+  <button id="prev" aria-label="前のページ">‹</button>
+  <div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="次のページ">›</button>
+</div>
+<p class="sr" id="sr"></p>
+
+<script>
+(function(){
+  var TEXT = [
+    "01 はじまりの街。昔、お父さんが小さな街を造りました。住人たちは食べ物を分け合い、誰も争うことなく、仲良く暮らしていました。",
+    "02 父の願い。ある日、お父さんは思いました。もっと便利で、もっと豊かな街にしてあげたい。そこで、街を造るのが得意な息子にお願いしました。",
+    "03 新しいリーダー。息子は次々に新しい建物を造り、新しいリーダーを置きました。お父さんが置いた人形たちは、少しずつ箱の中に仕舞われていきました。",
+    "04 素晴らしい街。街には電車が走り、高いビルが建ち、夜も明るくなりました。息子は、自分が造った街が大好きでした。",
+    "05 失われたもの。けれど、いつしか住人たちは、物を奪い合うようになりました。森が消え、川が汚れ、争いまで起こるようになりました。",
+    "06 帰ってきた父。それを見たお父さんは、息子に言いました。「立派な街を造ってくれたね。ありがとう。そろそろ、この街を返してくれないか」",
+    "07 息子の気持ち。息子は納得できません。「こんなに立派な街にしたのは僕じゃないか。どうして返さなくちゃいけないんだ」",
+    "08 壊してしまえ。息子は、とうとう考えてはいけないことを考え始めました。「返すくらいなら、いっそのこと全部壊してしまおうか」",
+    "09 箱が開く。お父さんは、長い間閉じられていた箱を開けました。かつての街を守っていた人形たちが、再び光の中に現れました。",
+    "10 人形たちが見たもの。人形たちは、息子の造った街を見上げて、目を丸くしました。「なんて明るいんだろう」「この電車に乗ってみたい」息子の手が、止まりました。",
+    "11 お父さんの言葉。「わたしの街は仲良しだったけど、不便だった。おまえの街は便利だけど、さみしそうだった。どちらも半分だったね」「建てるのはおまえ。みんなが笑っているか見るのは、わたし。いっしょにやろう」",
+    "12 はじまりの日。この街がこれからどうなるのか、まだ誰にも分かりません。でも、この日、街のどこにも、奪い合う人はいませんでした。",
+    "もし、この街が地球だったとしたら？ 天国は、空の上ではなく、この地上に、つくるもの。もうひとつの国譲り神話。岩戸ログ。"
+  ];
+  var N = TEXT.length, cur = 0, book = document.getElementById("book"), pages = [];
+  for (var i = 0; i < N; i++){
+    var im = document.createElement("img");
+    im.className = "page"; im.alt = TEXT[i]; im.draggable = false;
+    im.src = "img/ehon/oyako-" + String(i+1).padStart(2,"0") + ".webp";
+    if (i > 1) im.loading = "lazy";
+    book.insertBefore(im, document.getElementById("tapPrev"));
+    pages.push(im);
+  }
+  var dots = document.getElementById("dots");
+  for (var j = 0; j < N; j++) dots.appendChild(document.createElement("i"));
+
+  function show(n, dir){
+    if (n < 0 || n >= N) return;
+    var old = pages[cur];
+    old.classList.remove("on");
+    if (dir > 0) { old.classList.add("out-left"); setTimeout(function(o){ return function(){ o.classList.remove("out-left"); }; }(old), 650); }
+    cur = n; pages[cur].classList.add("on");
+    if (pages[cur+1]) pages[cur+1].loading = "eager";
+    [].forEach.call(dots.children, function(d, k){ d.classList.toggle("on", k === cur); });
+    document.getElementById("count").textContent = (cur+1) + " / " + N;
+    document.getElementById("prev").disabled = cur === 0;
+    document.getElementById("next").disabled = cur === N-1;
+    document.getElementById("end").classList.toggle("on", cur === N-1);
+    document.getElementById("tapNext").style.display = cur === N-1 ? "none" : "";
+    document.getElementById("sr").textContent = TEXT[cur];
+    try { history.replaceState(null, "", "#p" + (cur+1)); } catch(e){}
+  }
+  var next = function(){ show(cur+1, 1); }, prev = function(){ show(cur-1, -1); };
+  document.getElementById("next").onclick = next;
+  document.getElementById("prev").onclick = prev;
+  document.getElementById("tapNext").onclick = next;
+  document.getElementById("tapPrev").onclick = prev;
+  document.getElementById("again").onclick = function(e){ e.preventDefault(); show(0, -1); };
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+    if (e.key === "ArrowLeft") prev();
+  });
+  var sx = null, sy = 0;
+  book.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  book.addEventListener("touchend", function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+  }, {passive:true});
+  var m = location.hash.match(/^#p(\d+)$/);
+  if (m && +m[1] > 1) { var h = document.querySelector(".hint"); if (h) h.remove(); }
+  show(m ? Math.min(N, Math.max(1, +m[1])) - 1 : 0, 0);
+})();
+</script>
+</body>
+</html>
