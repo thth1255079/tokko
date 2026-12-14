@@ -1,6 +1,89 @@
 {
-  "generated_at": "2026-12-13T04:00:29",
+  "generated_at": "2026-12-14T03:26:45",
   "quakes": [
+    {
+      "time": "2026/12/14 10:22:00",
+      "place": "日向灘",
+      "mag": 3.9,
+      "depth": 20.0,
+      "max_scale": "1",
+      "bearing": 248.48,
+      "dir16": "WSW",
+      "distance_km": 677.0,
+      "matches": []
+    },
+    {
+      "time": "2026/12/14 06:44:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 2.6,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 252.83,
+      "dir16": "WSW",
+      "distance_km": 836.3,
+      "matches": []
+    },
+    {
+      "time": "2026/12/14 01:53:00",
+      "place": "岩手県沖",
+      "mag": 4.4,
+      "depth": 50.0,
+      "max_scale": "3",
+      "bearing": 28.38,
+      "dir16": "NNE",
+      "distance_km": 558.4,
+      "matches": []
+    },
+    {
+      "time": "2026/12/14 01:53:00",
+      "place": "岩手県沖",
+      "mag": 4.4,
+      "depth": 50.0,
+      "max_scale": "不明",
+      "bearing": 28.38,
+      "dir16": "NNE",
+      "distance_km": 558.4,
+      "matches": []
+    },
+    {
+      "time": "2026/12/14 01:13:00",
+      "place": "秋田県内陸北部",
+      "mag": 3.2,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 13.41,
+      "dir16": "NNE",
+      "distance_km": 581.8,
+      "matches": []
+    },
+    {
+      "time": "2026/12/13 17:14:00",
+      "place": "紀伊水道",
+      "mag": 2.7,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 252.48,
+      "dir16": "WSW",
+      "distance_km": 389.2,
+      "matches": []
+    },
+    {
+      "time": "2026/12/13 16:46:00",
+      "place": "京都府南部",
+      "mag": 3.4,
+      "depth": 10.0,
+      "max_scale": "2",
+      "bearing": 276.44,
+      "dir16": "W",
+      "distance_km": 330.8,
+      "matches": [
+        {
+          "name": "W277度軸(出雲・難波宮)",
+          "diff": 0.56,
+          "note": "国譲り軸"
+        }
+      ]
+    },
     {
       "time": "2026/12/13 08:48:00",
       "place": "熊本県天草・芦北地方",
@@ -1126,94 +1209,6 @@
       "bearing": 163.52,
       "dir16": "SSE",
       "distance_km": 753.8,
-      "matches": []
-    },
-    {
-      "time": "2026/11/27 00:11:00",
-      "place": "石川県能登地方",
-      "mag": 3.8,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 332.26,
-      "dir16": "NNW",
-      "distance_km": 325.7,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 21:36:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 3.0,
-      "depth": 0.0,
-      "max_scale": "2",
-      "bearing": 252.37,
-      "dir16": "WSW",
-      "distance_km": 849.2,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 19:40:00",
-      "place": "陸奥湾",
-      "mag": 3.6,
-      "depth": 20.0,
-      "max_scale": "2",
-      "bearing": 12.0,
-      "dir16": "NNE",
-      "distance_km": 681.1,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 19:31:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.2,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 18:42:00",
-      "place": "鹿児島県薩摩地方",
-      "mag": 2.7,
-      "depth": 20.0,
-      "max_scale": "1",
-      "bearing": 251.49,
-      "dir16": "WSW",
-      "distance_km": 875.2,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 14:08:00",
-      "place": "茨城県南部",
-      "mag": 3.2,
-      "depth": 70.0,
-      "max_scale": "1",
-      "bearing": 36.43,
-      "dir16": "NE",
-      "distance_km": 163.7,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 08:56:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.8,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/26 07:59:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 1.2,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 251.68,
-      "dir16": "WSW",
-      "distance_km": 853.5,
       "matches": []
     }
   ]
