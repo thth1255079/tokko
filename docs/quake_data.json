@@ -1,6 +1,50 @@
 {
-  "generated_at": "2026-12-16T05:40:13",
+  "generated_at": "2026-12-16T20:51:50",
   "quakes": [
+    {
+      "time": "2026/12/17 01:01:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 2.5,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 252.37,
+      "dir16": "WSW",
+      "distance_km": 849.2,
+      "matches": []
+    },
+    {
+      "time": "2026/12/16 18:15:00",
+      "place": "千葉県東方沖",
+      "mag": 2.8,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 59.63,
+      "dir16": "ENE",
+      "distance_km": 196.7,
+      "matches": [
+        {
+          "name": "銚子・銚港神社",
+          "diff": 1.22,
+          "note": ""
+        },
+        {
+          "name": "ENE57度軸(鹿島・香取/タケミカヅチ・フツヌシ)",
+          "diff": 2.63,
+          "note": "岩戸ログ中核軸"
+        }
+      ]
+    },
+    {
+      "time": "2026/12/16 16:23:00",
+      "place": "長野県北部",
+      "mag": 2.2,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 343.01,
+      "dir16": "NNW",
+      "distance_km": 218.8,
+      "matches": []
+    },
     {
       "time": "2026/12/16 13:34:00",
       "place": "熊本県熊本地方",
@@ -1161,49 +1205,6 @@
       "dir16": "SW",
       "distance_km": 1466.0,
       "matches": []
-    },
-    {
-      "time": "2026/11/29 13:17:00",
-      "place": "沖縄本島近海",
-      "mag": 4.7,
-      "depth": 50.0,
-      "max_scale": "不明",
-      "bearing": 232.33,
-      "dir16": "SW",
-      "distance_km": 1466.0,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 08:14:00",
-      "place": "茨城県沖",
-      "mag": 3.4,
-      "depth": 50.0,
-      "max_scale": "1",
-      "bearing": 46.33,
-      "dir16": "NE",
-      "distance_km": 257.3,
-      "matches": [
-        {
-          "name": "龍腹寺",
-          "diff": 0.69,
-          "note": ""
-        },
-        {
-          "name": "NE45度軸(香取・江ノ島・熱田)",
-          "diff": 1.33,
-          "note": "NE45度corridor/貝塚"
-        },
-        {
-          "name": "龍角寺",
-          "diff": 1.49,
-          "note": ""
-        },
-        {
-          "name": "龍神社(海神)",
-          "diff": 1.91,
-          "note": ""
-        }
-      ]
     }
   ]
 }
