@@ -52,12 +52,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:50021/version && break; sleep 5; done
       - name: 音声を作る
-        env:
-          MODE: ${{ inputs.mode }}
-          EPISODE: ${{ inputs.episode }}
-          SPEAKER: ${{ inputs.speaker }}
-          LIMIT: ${{ inputs.limit }}
-        run: python3 ura/tools/tts_voicevox.py --mode "$MODE" --episode "$EPISODE" --speaker "$SPEAKER" --limit "$LIMIT"
+        run: python3 kamishibai/kami_tts.py
       - name: 保存する
         env:
           MODE: ${{ inputs.mode }}
@@ -65,8 +60,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add ura/voice
+          git add kamishibai/out
           if git diff --cached --quiet; then echo "新しい音声はありません"; exit 0; fi
           git commit -m "裏岩戸：VOICEVOX の声（$MODE $EPISODE）"
-          git pull --rebase -q origin main
+          true
           git push
