@@ -1,6 +1,106 @@
 {
-  "generated_at": "2026-12-16T20:51:50",
+  "generated_at": "2026-12-17T17:45:04",
   "quakes": [
+    {
+      "time": "2026/12/17 18:46:00",
+      "place": "奄美大島近海",
+      "mag": 3.6,
+      "depth": 70.0,
+      "max_scale": "1",
+      "bearing": 234.44,
+      "dir16": "SW",
+      "distance_km": 1273.1,
+      "matches": []
+    },
+    {
+      "time": "2026/12/17 16:35:00",
+      "place": "熊本県熊本地方",
+      "mag": 2.8,
+      "depth": 10.0,
+      "max_scale": "2",
+      "bearing": 255.06,
+      "dir16": "WSW",
+      "distance_km": 794.3,
+      "matches": []
+    },
+    {
+      "time": "2026/12/17 14:46:00",
+      "place": "茨城県北部",
+      "mag": 3.6,
+      "depth": 60.0,
+      "max_scale": "2",
+      "bearing": 38.65,
+      "dir16": "NE",
+      "distance_km": 226.4,
+      "matches": [
+        {
+          "name": "布施弁天",
+          "diff": 0.48,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "time": "2026/12/17 14:35:00",
+      "place": "日高地方中部",
+      "mag": 3.0,
+      "depth": 0.0,
+      "max_scale": "1",
+      "bearing": 18.65,
+      "dir16": "NNE",
+      "distance_km": 895.1,
+      "matches": [
+        {
+          "name": "NNE19度軸(封印された神々クラスタ)",
+          "diff": 0.35,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "time": "2026/12/17 14:08:00",
+      "place": "静岡県西部",
+      "mag": 2.5,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 255.54,
+      "dir16": "WSW",
+      "distance_km": 96.1,
+      "matches": []
+    },
+    {
+      "time": "2026/12/17 11:31:00",
+      "place": "熊本県熊本地方",
+      "mag": 3.2,
+      "depth": 10.0,
+      "max_scale": "2",
+      "bearing": 253.31,
+      "dir16": "WSW",
+      "distance_km": 823.5,
+      "matches": []
+    },
+    {
+      "time": "2026/12/17 06:36:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 3.2,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 252.83,
+      "dir16": "WSW",
+      "distance_km": 836.3,
+      "matches": []
+    },
+    {
+      "time": "2026/12/17 06:24:00",
+      "place": "福井県嶺南",
+      "mag": 2.5,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 280.99,
+      "dir16": "W",
+      "distance_km": 306.3,
+      "matches": []
+    },
     {
       "time": "2026/12/17 01:01:00",
       "place": "熊本県天草・芦北地方",
@@ -1127,83 +1227,6 @@
       "bearing": 253.31,
       "dir16": "WSW",
       "distance_km": 823.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 21:50:00",
-      "place": "天草灘",
-      "mag": 3.8,
-      "depth": 10.0,
-      "max_scale": "3",
-      "bearing": 251.98,
-      "dir16": "WSW",
-      "distance_km": 892.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 21:50:00",
-      "place": "天草灘",
-      "mag": 3.8,
-      "depth": 10.0,
-      "max_scale": "不明",
-      "bearing": 251.98,
-      "dir16": "WSW",
-      "distance_km": 892.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 18:10:00",
-      "place": "紀伊水道",
-      "mag": 3.4,
-      "depth": 50.0,
-      "max_scale": "2",
-      "bearing": 254.04,
-      "dir16": "WSW",
-      "distance_km": 385.6,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 17:52:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.7,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 17:51:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 3.0,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 16:54:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 3.3,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 254.03,
-      "dir16": "WSW",
-      "distance_km": 819.5,
-      "matches": []
-    },
-    {
-      "time": "2026/11/29 13:17:00",
-      "place": "沖縄本島近海",
-      "mag": 4.7,
-      "depth": 50.0,
-      "max_scale": "3",
-      "bearing": 232.33,
-      "dir16": "SW",
-      "distance_km": 1466.0,
       "matches": []
     }
   ]
