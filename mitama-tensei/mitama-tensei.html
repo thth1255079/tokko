@@ -113,13 +113,27 @@ ruby rt{font-size:.42em;letter-spacing:.05em;color:var(--sumi-l);font-family:var
 .bless{background:linear-gradient(180deg,#fff8e1,#fff1c4);border:1px solid var(--kin);border-radius:12px;padding:10px 14px;text-align:center;margin:12px 0}
 .bless small{display:block;font-size:12px;color:#7a5f0e}
 .bless b{font-family:var(--fude);font-weight:400;font-size:20px;color:#5a3a00;line-height:1.4}
+.bless.togi{background:linear-gradient(180deg,#eef3f0,#dfe8e2);border-color:#7d9488}
+.bless.togi small,.bless.togi p{color:#3f5a4d}.bless.togi b{color:#25392f}
+.bless.togi p{font-size:12px;margin:4px 0 0;line-height:1.6}
+.g-togi{font-size:12px;color:#3f5a4d;margin-top:4px}.g-togi b{font-weight:700}
+.toishi .seg{display:flex;gap:6px;margin:8px 0}
+.toishi .seg button{flex:1;border:1px solid var(--washi-d);background:var(--paper);border-radius:20px;padding:7px 4px;font:inherit;font-size:13px;color:var(--sumi-l)}
+.toishi .seg button.on{background:#3f5a4d;border-color:#3f5a4d;color:#fff}
+.toishi input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--washi-d);border-radius:10px;background:#fff;margin-bottom:8px}
+.toishi-card{margin-top:10px;background:linear-gradient(180deg,#eef3f0,#dfe8e2);border:1px solid #7d9488;border-radius:12px;padding:12px;text-align:center;animation:pop .5s ease-out}
+.toishi-card p{font-family:var(--fude);font-size:18px;line-height:1.7;color:#25392f;margin:0 0 10px}
+.toishi-card b{font-weight:400;color:#8e2a1f}
+.toishi-log summary{font-size:13px;color:var(--sumi-l);margin-top:10px}
+.toishi-log p{font-size:13px;margin:6px 0;border-bottom:1px dashed var(--washi-d);padding-bottom:4px}
+.toishi-log small{color:var(--sumi-l);margin-right:6px}
 /* 神様の絵（30柱の絵はご機嫌で色が明るくなる） */
 img.own.m0{filter:saturate(.5) brightness(.9)}
 img.own.m1{filter:saturate(.68) brightness(.95)}
 img.own.m2{filter:saturate(.85)}
 img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
 /* 御霊帳 */
-.book-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.book-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:4px}
 .book-stats div{background:var(--paper);border:1px solid var(--washi-d);border-radius:12px;padding:10px;text-align:center;font-size:14px}
 .book-stats b{font-family:var(--fude);font-weight:400;font-size:32px;color:var(--shu-d);line-height:1.1}
 .book-stats small{display:block;font-size:12px;color:var(--sumi-l)}
@@ -189,7 +203,7 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
 <main class="wrap">
   <!-- 1. お迎え -->
   <section id="view-seal" class="view active">
-    <p class="lead">嫌なこと、厄介ごと、貧乏神。<br>追い払わず、閉じ込めず。<b>丁寧にもてなして</b>、<br>福を置いて旅立ってもらいましょう。</p>
+    <p class="lead">嫌なこと、厄介ごと、貧乏神。<br>御霊さんは、<b>居心地がいいから</b><br>あなたに取り憑いています。<br>嫌なことは、あなたを磨いてくれる<b>砥石</b>。<br>丁寧にもてなし、ありがとうを伝えれば、<br>福を置いて旅立っていきます。</p>
     <details class="yurai">
       <summary>御霊信仰（ごりょうしんこう）とは？</summary>
       <p>平安の昔、人々は菅原道真公のような強い怨霊を天満宮の神として丁寧に祀り、鎮め、やがて学問の神として味方につけました。恐ろしいものほど敬って祀れば、頼もしい守り神になる——その知恵を、日々の小さな悩みに応用するのがこのアプリです。</p>
@@ -331,6 +345,11 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
       <div class="era">江戸・小石川　太田神社の伝え</div>
       <h3>貧乏神を祀って、福を得た旗本</h3>
       <p>貧しい旗本の夢に貧乏神が現れ「居心地がよくて長居したが、そろそろよそへ移る。赤飯と油揚げを供えて祀ってくれたら、礼に福を授けよう」と告げた。言われた通りにすると、暮らしは見る見る豊かになったといいます。牛天神北野神社（東京都文京区）の境内社に伝わる話で、このアプリのいちばんのお手本です。</p>
+    </div>
+    <div class="engi-card hl">
+      <div class="era">このアプリの考え方</div>
+      <h3>嫌なことは、わたしを磨く砥石</h3>
+      <p>御霊さんが取り憑くのは、あなたのそばが居心地いいから。ことあるごとに幸せを邪魔してくるのは、砥石のようにあなたを磨いてくれているからです。嫌なことを言ってくる人も、身を削ってあなたを磨いてくれている。いつまでも貧乏が治らないなら、こんなに長く想ってもらえたことは、今まで生きてきてなかった。だから、ありがとう。そう受け取りなおしたとき、厄介な御霊さんは福の神に変わります。</p>
     </div>
     <div class="engi-card">
       <div class="era">平安時代・貞観5年（863）</div>
@@ -621,181 +640,181 @@ const MASTER=[
   worry:'ゲームセンターでお金を使い過ぎてしまう',name:'あと百円玉童子',kana:'あとひゃくえんだまどうじ',
   appear:'ふふふ……あと1回でアームが爪に引っかかりそうじゃろう？ ほれ、あそこに両替機があるぞ〜。',
   depart:'いや〜、こんなに丁寧に祀られて満足じゃ！ お礼に『引き際を見極める眼力』を置いて、次へ旅立つとするか。',
-  blessing:'引き際を見極める冷静さ',
+  blessing:'引き際を見極める冷静さ',togi:'引き際を見極める目',
   sahou:['遊ぶ前に「今日はここまで」の金額を決める','財布から百円玉を1枚、貯金箱へ移す','ゲームをせずに帰れた自分をほめる']},
  {id:2,c:1,kw:['コンビニ','ついで買い','余計なもの','お菓子','スイーツ','レジ'],
   worry:'コンビニでつい余計なものを買ってしまう',name:'レジ横誘惑小僧',kana:'れじよこゆうわくこぞう',
   appear:'おっ、新作スイーツに揚げたてチキン！ ついでにカゴに入れちゃいなよ〜！',
   depart:'ごちそうさま！ すっかり満足したわい。必要なものだけ選べる眼力を授けて、お先に失礼するぞ〜！',
-  blessing:'必要なものだけ手に取る眼力',
+  blessing:'必要なものだけ手に取る眼力',togi:'本当に必要なものを選ぶ目',
   sahou:['コンビニに入る前に、買うものを1つだけ決める','レジ横を見ずに会計する','今日浮いたお金を1行メモする']},
  {id:3,c:1,kw:['ネット通販','通販','セール','衝動買い','ポチ','Amazon','アマゾン','楽天','タイムセール'],
   worry:'ネット通販のセールで衝動買いしてしまう',name:'深夜のポチり魔神',kana:'しんやのぽちりまじん',
   appear:'残りわずか！ タイムセール終了まであと10分！ 今買わなきゃ損だぞ〜！',
   depart:'ふぅ、落ち着いたわい。一晩寝かせて考える冷静さを置いていくから、大事に使うんじゃぞ。',
-  blessing:'翌朝まで一晩寝かせる落ち着き',
+  blessing:'翌朝まで一晩寝かせる落ち着き',togi:'欲しい気持ちとつきあう力',
   sahou:['欲しいものはカートに入れて、一晩寝かせる','通販アプリの通知を1つ切る','買わずに済んだものを1つ書き出す']},
  {id:4,c:1,kw:['お金','貯まら','貯金','金欠','貧乏','給料','出費','節約','散財','浪費'],
   worry:'気づくとお金が貯まっていない',name:'財布の穴あけ貧乏神',kana:'さいふのあなあけびんぼうがみ',
   appear:'細かいことは気にするな〜、お金は天下の回りものじゃ！ どんどん使おうぜ〜！',
   depart:'温かいおもてなし、感謝するぞ。財布の穴はしっかり塞いで、貯蓄運を置いていくからのう！',
-  blessing:'小銭が自然と集まる貯蓄運',
+  blessing:'小銭が自然と集まる貯蓄運',togi:'お金を大切にする心',
   sahou:['財布からレシートを3枚捨てる','今日使ったお金を1行だけメモする','小銭を1枚、貯金箱に入れる']},
  {id:5,c:1,kw:['サブスク','解約','自動更新','月額','定額','会員'],
   worry:'サブスクを解約し忘れて払い続けている',name:'自動更新の居座り神',kana:'じどうこうしんのいすわりがみ',
   appear:'来月こそ見るかもしれないじゃろ？ 解約手続きは面倒だから後回しじゃ〜。',
   depart:'見つけてくれてありがとう！ 身の回りをスッキリさせる決断力を授けて、わしは退散するぞ。',
-  blessing:'身の回りの無駄をスッキリさせる決断力',
+  blessing:'身の回りの無駄をスッキリさせる決断力',togi:'身の回りを見直す力',
   sahou:['入っているサブスクを1つ書き出す','この1か月使っていないものに印をつける','解約か続けるか、1つだけ決める']},
  {id:6,c:1,kw:['カフェ','外食','コーヒー','ラテ','スタバ','ランチ','ご褒美'],
   worry:'カフェや外食代がかさんでしまう',name:'ご褒美ラテ大明神',kana:'ごほうびらてだいみょうじん',
   appear:'今日も頑張ったんだから、ちょっと高いカフェで一息つこうよ〜。毎日がご褒美よ♪',
   depart:'たっぷり甘やかしてもらって満足よ！ おうち時間を豊かに楽しむ知恵を置いて、旅立つわね。',
-  blessing:'おうち時間を豊かに楽しむ知恵',
+  blessing:'おうち時間を豊かに楽しむ知恵',togi:'自分を上手にいたわる知恵',
   sahou:['家でお気に入りのカップでお茶をいれる','今週のご褒美の日を1日だけ決める','外食した日はひと言メモする']},
  {id:7,c:2,kw:['スマホ','夜更かし','寝る前','動画','YouTube','SNS','見すぎ','見過ぎ','ブルーライト','TikTok'],
   worry:'寝る前にスマホを見すぎて夜更かししてしまう',name:'宵闇ブルーライト神',kana:'よいやみぶるーらいとしん',
   appear:'まだ眠くないでしょ？ あと1本だけ動画を見てから寝よ〜。夜はこれからよ♪',
   depart:'ふぁ〜、目の疲れがスッと引いたわ。枕についたらすぐ眠れる安眠運を置いていくね。おやすみ〜！',
-  blessing:'枕についたらすぐ眠れる安眠運',
+  blessing:'枕についたらすぐ眠れる安眠運',togi:'夜を大切にする心',
   sahou:['寝る30分前にスマホを別の部屋に置く','通知を1つだけオフにする','布団の中で深呼吸を3回する']},
  {id:8,c:2,kw:['片付','片づ','散らか','部屋','掃除','汚部屋','物が多','捨てられ'],
   worry:'部屋がなかなか片付かない',name:'とりあえず置き童子',kana:'とりあえずおきどうじ',
   appear:'片付けは週末にまとめてやればいいさ〜。とりあえず机の端に置いておこうぜ！',
   depart:'居心地が良すぎて長居したわい！ 物の定位置がパッと決まる整頓力を授けて、空へ帰るぞ。',
-  blessing:'物の定位置がパッと決まる整頓力',
+  blessing:'物の定位置がパッと決まる整頓力',togi:'暮らしを整える力',
   sahou:['引き出しを1つだけ片付ける','使っていない物を3つ手放す','出したものを1つ、元の場所に戻す']},
  {id:9,c:2,kw:['二度寝','目覚まし','朝起き','起きられ','寝坊','朝が弱','早起き'],
   worry:'朝、目覚ましを止めて二度寝してしまう',name:'あと五分布団の精',kana:'あとごふんふとんのせい',
   appear:'外はまだ寒いぞ〜。あと5分、いや10分だけ布団の中でぬくぬくしようや〜。',
   depart:'十分温まったわい！ 朝日とともにシャキッと起きられる目覚めを置いて、わしは旅立つぞ。',
-  blessing:'朝日とともにシャキッと起きられる目覚め',
+  blessing:'朝日とともにシャキッと起きられる目覚め',togi:'一日をはじめる力',
   sahou:['目覚ましを布団から手の届かない場所に置く','起きたらカーテンを開けて朝日を浴びる','いつもより15分早く布団に入る']},
  {id:10,c:2,kw:['夜食','夜中','ラーメン','お菓子','食べすぎ','食べ過ぎ','間食','つまみ食い'],
   worry:'夜中にラーメンやお菓子を食べてしまう',name:'深夜の背徳夜食神',kana:'しんやのはいとくやしょくしん',
   appear:'深夜に食べる背徳感こそ最高のスパイスじゃ！ さあ、お湯を沸かすのじゃ〜！',
   depart:'赤飯と油揚げで腹いっぱいじゃ！ 翌朝胃もたれ知らずの健やかさを授けて、お暇するぞ。',
-  blessing:'翌朝胃もたれ知らずの健やかさ',
+  blessing:'翌朝胃もたれ知らずの健やかさ',togi:'自分の体をいたわる心',
   sahou:['夜、温かいお茶を1杯ゆっくり飲む','お菓子を見えない場所にしまう','夕ごはんを「おいしい」と味わって食べる']},
  {id:11,c:2,kw:['運動','三日坊主','ダイエット','筋トレ','ジム','ウォーキング','続かない'],
   worry:'運動しようと思っても三日坊主になる',name:'明日やろう運動神',kana:'あしたやろううんどうしん',
   appear:'今日は雨が降りそうだし疲れてるから、本気出すのは明日からにしようぜ〜！',
   depart:'応援されてやる気が出たわい！ まずは5分だけ動ける軽やかさを置いていくから、楽しんでな！',
-  blessing:'まずは5分だけ動ける軽やかさ',
+  blessing:'まずは5分だけ動ける軽やかさ',togi:'続ける力',
   sahou:['5分だけ体を動かす','ひと駅分か、ひと区画だけ歩く','寝る前に1分ストレッチする']},
  {id:12,c:2,kw:['洗濯','畳','たたま','山積み','家事','服が'],
   worry:'洗濯物を畳まずに山積みにしてしまう',name:'洗濯物山脈の主',kana:'せんたくものさんみゃくのぬし',
   appear:'乾いているんだから、この山から直接着れば効率的じゃないか〜？ 畳む必要なし！',
   depart:'ふかふかの山で十分休んだぞ！ サッと畳んで片付けるリズム感を置いて、次の山へ旅立つわい。',
-  blessing:'サッと畳んで片付けるリズム感',
+  blessing:'サッと畳んで片付けるリズム感',togi:'毎日のリズム',
   sahou:['タオルを3枚だけ畳む','好きな曲を1曲流しながら畳む','畳んだ服を1つ、しまう']},
  {id:13,c:3,kw:['先延ばし','後回し','やる気','締切','締め切り','ダラダラ','だらだら','面倒','めんどう','怠け'],
   worry:'やる気が出なくて作業を先延ばしにしてしまう',name:'ギリギリ着火明神',kana:'ぎりぎりちゃっかみょうじん',
   appear:'まだ締切まで時間があるぞ〜。追い詰められてからが本番じゃ、今は休もう！',
   depart:'丁寧に祀ってくれて礼を言うぞ。最初の5分を踏み出す集中力を置いていくから、もう大丈夫じゃ！',
-  blessing:'最初の5分を踏み出す集中力',
+  blessing:'最初の5分を踏み出す集中力',togi:'一歩を踏み出す力',
   sahou:['タイマーを5分だけかけて手をつける','やることを1つだけ付箋に書く','終わったら「よし」と声に出す']},
  {id:14,c:3,kw:['勉強','宿題','子ども','子供','息子','娘','成績','テスト','受験','塾'],
   worry:'子どもが全然勉強しない',name:'遊び優先の天邪鬼',kana:'あそびゆうせんのあまのじゃく',
   appear:'勉強しなさいって言われるほど、ゲームやマンガが面白く見えちゃうんだよな〜！',
   depart:'すっかり満足して機嫌が直ったぞ！ 自ら机に向かいたくなる好奇心を置いて、空へ帰るわい。',
-  blessing:'自ら机に向かいたくなる好奇心',
+  blessing:'自ら机に向かいたくなる好奇心',togi:'見守る力',
   sahou:['「勉強しなさい」を1回がまんする','できたことを1つだけ具体的にほめる','一緒に机の上を1分だけ片付ける']},
  {id:15,c:3,kw:['ミス','間違','失敗','うっかり','見落とし','確認'],
   worry:'仕事で小さなミスが続いて落ち込む',name:'うっかり見落とし妖',kana:'うっかりみおとしあやかし',
   appear:'急いでるから確認は飛ばしちゃえ〜。まあ大丈夫じゃろ、次いこう次！',
   depart:'やさしく受け止めてくれてありがとう。指差し確認でミスを防ぐ丁寧さを授けて、旅立つぞ。',
-  blessing:'指差し確認でミスを防ぐ丁寧さ',
+  blessing:'指差し確認でミスを防ぐ丁寧さ',togi:'ていねいさ',
   sahou:['送信や提出の前に、指差しで1回確認する','今日のミスを1つ書いて、次の工夫を1行添える','ミスしても「次は大丈夫」と声をかける']},
  {id:16,c:3,kw:['返信','返事','メール','LINE','ライン','既読','未読','連絡'],
   worry:'メールやLINEの返信をつい後回しにする',name:'既読スルーの霧神',kana:'きどくするーのきりがみ',
   appear:'なんて返そうか考えてたら時間が過ぎたな〜。完璧な文章が思いつくまで寝かせよう！',
   depart:'霧が晴れたようにスッキリしたわい！ 3行でサッと返せる気楽さを置いていくぞ。',
-  blessing:'3行でサッと返せる気楽さ',
+  blessing:'3行でサッと返せる気楽さ',togi:'人に気を配る心',
   sahou:['返信を1通だけ、3行以内で送る','返事が遅れたことを気にしすぎない','「あとで返す」と決めた時間を1つ決める']},
  {id:17,c:3,kw:['緊張','プレゼン','会議','発表','人前','あがり','面接'],
   worry:'会議やプレゼンで緊張してうまく話せない',name:'早口ドキドキ童子',kana:'はやくちどきどきどうじ',
   appear:'失敗したらどうしよう！ 早く終わらせなきゃ、ほら心臓がバクバクしてきたぞ〜！',
   depart:'温かいお茶で落ち着いたわい。深呼吸して自分の言葉で話せる度胸を置いて、応援しておるぞ！',
-  blessing:'深呼吸して自分の言葉で話せる度胸',
+  blessing:'深呼吸して自分の言葉で話せる度胸',togi:'自分の言葉で話す力',
   sahou:['話す前に、4秒吸って4秒吐く深呼吸をする','伝えたいことを1行だけメモする','ゆっくり話す練習を1分する']},
  {id:18,c:3,kw:['休日','休み','仕事のこと','頭から離れ','仕事','会社','残業','職場'],
   worry:'休日も仕事のことが頭から離れない',name:'休日出勤の幻影神',kana:'きゅうじつしゅっきんのげんえいしん',
   appear:'月曜日の段取りは大丈夫か？ あの件はどうなった？ 休みでも考えておかなきゃ〜！',
   depart:'休日のもてなし、最高じゃった！ オンとオフを切り替える休息の才を授けて、わしは退散するぞ。',
-  blessing:'オンとオフを切り替える休息の才',
+  blessing:'オンとオフを切り替える休息の才',togi:'休む力',
   sahou:['気になる仕事を紙に書いて、引き出しにしまう','仕事のアプリを1日だけ通知オフにする','好きなことを30分だけ楽しむ']},
  {id:19,c:4,kw:['上司','同僚','部下','イライラ','いらいら','ムカ','腹が立','怒り'],
   worry:'上司や同僚の言動にイライラしてしまう',name:'理不尽雷おやじ神',kana:'りふじんかみなりおやじがみ',
   appear:'なんだその言い方は！ 腹が立つじゃろ、頭の中で何度でも言い返してやれ〜！',
   depart:'話を聞いてくれて怒りが収まったわい！ 相手の言葉を右から左へ受け流す余裕を置いていくぞ。',
-  blessing:'相手の言葉を右から左へ受け流す余裕',
+  blessing:'相手の言葉を右から左へ受け流す余裕',togi:'受け流す力と器の大きさ',
   sahou:['イライラした場面を紙に書いて、丸めて捨てる','返事の前に深呼吸を3回する','今日は相手と距離をとる時間を10分つくる']},
  {id:20,c:4,kw:['断れ','頼まれ','頼み事','引き受け','NO','ノー','いい人'],
   worry:'嫌な頼み事を断れずに引き受けてしまう',name:'いい人すぎの縛り神',kana:'いいひとすぎのしばりがみ',
   appear:'ここで断ったら嫌われるかもよ〜？ 自分が我慢して引き受ければ丸く収まるさ〜。',
   depart:'十分尽くしてもらって満足じゃ！ 角を立てずに『NO』と言えるスマートさを授けて、旅立つぞ。',
-  blessing:'角を立てずに「NO」と言えるスマートさ',
+  blessing:'角を立てずに「NO」と言えるスマートさ',togi:'自分を大切にする力',
   sahou:['「少し考えさせてください」を1回使う','自分の予定を先に手帳へ書く','今日引き受けなかったことを1つ書き出す']},
  {id:21,c:4,kw:['人の目','顔色','気にしすぎ','気を使','嫌われ','どう思われ'],
   worry:'人の目を気にしすぎて疲れてしまう',name:'顔色うかがい小僧',kana:'かおいろうかがいこぞう',
   appear:'今の言葉、変に思われなかったかな？ 周りの人がどう見てるか気になるぞ〜！',
   depart:'安心したら肩の力が抜けたわい。『自分は自分』と割り切れる心の軸を置いて、空へ帰るぞ。',
-  blessing:'「自分は自分」と割り切れる心の軸',
+  blessing:'「自分は自分」と割り切れる心の軸',togi:'自分らしさ',
   sahou:['今日の自分のよかったところを1つ書く','ひとりで好きなことをする時間を15分とる','「まあ、いいか」と1回声に出す']},
  {id:22,c:4,kw:['比べ','比較','SNS','インスタ','キラキラ','うらやまし','嫉妬'],
   worry:'SNSを見て他人と比べて落ち込んでしまう',name:'キラキラ比較の鏡神',kana:'きらきらひかくのかがみがみ',
   appear:'みんな楽しそうで充実してるのに、それに比べて自分は……ほら、もっと覗いてみて〜。',
   depart:'鏡がピカピカに磨かれたわ！ 自分の小さな幸せに気づける温かさを置いて、旅立つわね。',
-  blessing:'自分の小さな幸せに気づける温かさ',
+  blessing:'自分の小さな幸せに気づける温かさ',togi:'自分の幸せに気づく目',
   sahou:['今日うれしかったことを3つ書く','SNSを見る時間を15分だけ減らす','見ると落ち込むアカウントを1つミュートする']},
  {id:23,c:4,kw:['雑談','初対面','会話','話すのが苦手','沈黙','気まず','人見知り'],
   worry:'雑談や初対面の人との会話が苦手',name:'沈黙気まずい大明神',kana:'ちんもくきまずいだいみょうじん',
   appear:'何か面白い話をしなきゃ！ あわわ、3秒沈黙が続いたぞ、気まずいぞ〜！',
   depart:'静かな時間も悪くないのう。笑顔で相槌を打てる聞き上手の徳を授けて、お暇するぞ。',
-  blessing:'笑顔で相槌を打てる聞き上手の徳',
+  blessing:'笑顔で相槌を打てる聞き上手の徳',togi:'人の話を聴く力',
   sahou:['誰かに「おはようございます」を1回言う','相手の話に「それで？」と1回聞き返す','沈黙を「ひと休み」と思ってみる']},
  {id:24,c:4,kw:['家族','パートナー','夫','妻','旦那','嫁','彼氏','彼女','優しくできない','きつく','口調'],
   worry:'家族やパートナーに優しくできない',name:'ついトゲトゲ口調神',kana:'ついとげとげくちょうしん',
   appear:'近い存在だからって甘えが出ちゃうんだよな〜。本当は感謝してるのに素直になれん！',
   depart:'トゲが丸くなって心が温まったわい。素直に『ありがとう』を言える穏やかさを置いていくぞ。',
-  blessing:'素直に「ありがとう」を言える穏やかさ',
+  blessing:'素直に「ありがとう」を言える穏やかさ',togi:'素直さとやさしさ',
   sahou:['「ありがとう」を1回、声に出して言う','言い返したくなったら、3秒数えてから話す','相手のよいところを1つ思い浮かべる']},
  {id:25,c:5,kw:['過去','反省','後悔','思い出して','黒歴史','失敗を'],
   worry:'過去の失敗を思い出して夜に反省会をしてしまう',name:'深夜のひとり反省神',kana:'しんやのひとりはんせいしん',
   appear:'あの時ああ言っていれば……ほれ、何年前の失敗でも鮮明に再生してやるぞ〜！',
   depart:'過去の供養、見事じゃった！『まあいっか』と過去を手放す軽さを置いて、わしは成仏するぞ。',
-  blessing:'「まあいっか」と過去を手放す軽さ',
+  blessing:'「まあいっか」と過去を手放す軽さ',togi:'過去を手放す力',
   sahou:['思い出した失敗を紙に書いて、「おつかれさま」と添える','寝る前に、今日よかったことを1つ思い出す','「まあいっか」と1回声に出す']},
  {id:26,c:5,kw:['将来','不安','心配','老後','もしも','最悪'],
   worry:'まだ起きていない将来のことばかり不安になる',name:'取り越し苦労の雲神',kana:'とりこしぐろうのくもがみ',
   appear:'もし来年大変なことが起きたらどうする？ 最悪のパターンを全部想像しておこうぜ〜！',
   depart:'モクモクした雲が晴れたわい！『今日できること』だけに集中する安心感を置いて、旅立つぞ。',
-  blessing:'「今日できること」だけに集中する安心感',
+  blessing:'「今日できること」だけに集中する安心感',togi:'今を生きる力',
   sahou:['不安を紙に書き出して、今日できることに丸をつける','空を1分見上げる','「今日はここまで」と区切りをつける']},
  {id:27,c:5,kw:['モヤモヤ','もやもや','やる気が出ず','無気力','だるい','憂うつ','気分'],
   worry:'なんとなく毎日やる気が出ずモヤモヤする',name:'どんより曇り空の精',kana:'どんよりくもりぞらのせい',
   appear:'理由はないけど体が重いな〜。今日はずっと曇り空気分でゴロゴロしようぜ〜。',
   depart:'心地よい風に吹かれてスッキリじゃ！ 小さな気分転換が上手になる気まぐれ運を置いていくぞ。',
-  blessing:'小さな気分転換が上手になる気まぐれ運',
+  blessing:'小さな気分転換が上手になる気まぐれ運',togi:'心の天気とつきあう力',
   sahou:['窓を開けて、外の空気を1分吸う','好きな曲を1曲だけ聴く','いつもと違う道を少しだけ歩く']},
  {id:28,c:5,kw:['完璧','100点','百点','完璧主義','ちゃんと','息切れ'],
   worry:'完璧を求めすぎて途中で息切れしてしまう',name:'百点満点しばり神',kana:'ひゃくてんまんてんしばりがみ',
   appear:'99点じゃダメだ！ 最初から最後まで100点満点じゃないと意味がないぞ〜！',
   depart:'肩の荷が下りてホッとしたわい。60点で合格を出せるしなやかさを授けて、空へ帰るぞ。',
-  blessing:'60点で合格を出せるしなやかさ',
+  blessing:'60点で合格を出せるしなやかさ',togi:'ちょうどよさを見つける力',
   sahou:['今日は「60点でよし」と決めて1つ終わらせる','やらないことを1つ決める','できたところに花丸をつける']},
  {id:29,c:5,kw:['寝て終わ','何もせず','ゴロゴロ','ごろごろ','休みの日','無駄に'],
   worry:'休みの日に何もせず寝て終わって後悔する',name:'休日の泥沼スライム神',kana:'きゅうじつのどろぬますらいむしん',
   appear:'気づいたら夕方じゃな！ 今日も何も生産的なことをしなかったと後悔するがいい〜！',
   depart:'たっぷり寝かせてくれて感謝するぞ！『しっかり休めた』と自分を許せる優しさを置いていくわい。',
-  blessing:'「しっかり休めた」と自分を許せる優しさ',
+  blessing:'「しっかり休めた」と自分を許せる優しさ',togi:'自分を許す力',
   sahou:['「今日はしっかり休めた」と声に出す','休みの日にしたいことを1つだけ決めておく','夕方に5分だけ散歩する']},
  {id:30,c:5,kw:['自信','自分なんて','自己肯定','劣等感','ダメな自分','褒められ'],
   worry:'自分に自信が持てない',name:'ちいさな謙遜虫の神',kana:'ちいさなけんそんむしのかみ',
   appear:'自分なんてまだまだ大したことないよ〜。褒められても素直に受け取れないな〜。',
   depart:'こんなに大事にしてもらって、自信がつきました！ 自分の頑張りを自分で褒められる肯定力を置いて、旅立ちますね！',
-  blessing:'自分の頑張りを自分で褒められる肯定力',
+  blessing:'自分の頑張りを自分で褒められる肯定力',togi:'自分を認める力',
   sahou:['今日できたことを3つ書く','褒められたら「ありがとう」と受け取る','鏡の自分に「おつかれさま」と言う']}
 ];
 /* ---------- 話し方（御霊様の絵に合わせた6種類） ---------- */
@@ -891,15 +910,31 @@ const VOICES={
   worry:w=>`「${w}」……ぼくも、前はそればかりでした`,
   full:['すっかり満足しました。そろそろ見送っていただけますか？','旅立つ前に、もう一度だけ境内を見ておきたいです',b=>`置いていく福は「${b}」です。大事にしてくださいね`]}
 };
+const CAT_TOGI={1:'お金とのつきあい方',2:'暮らしを整える力',3:'仕事や勉強の腕',4:'人を思いやる心',5:'しなやかな心'};
+const TOGI_V={
+ jii:{ev:(w,t)=>`「${w}」か。それはのう、そなたの${t}を磨く砥石じゃ`,evIn:w=>`「${w}」か。それはのう、そなたを磨く砥石じゃ`,per:t=>`その人はのう、身を削って、そなたを磨いてくれたのじゃ`,
+  ari:'その「ありがとう」で、そなたはまたひとつ光ったのう',long:n=>`${n}日も、そなたのそばにおる。こんなに想われたこと、あったかの？`},
+ kid:{ev:(w,t)=>`「${w}」？ それ、きみの${t}を磨く砥石なんだぜ`,evIn:w=>`「${w}」？ それ、きみを磨く砥石なんだぜ`,per:t=>`その人さ、自分をけずって、きみを磨いてくれたんだよ`,
+  ari:'ありがとうって言えるの、かっこいいじゃん！',long:n=>`${n}日もずーっと、きみのこと考えてるんだぜ`},
+ imp:{ev:(w,t)=>`けけっ、「${w}」はな、おまえの${t}を磨く砥石さ`,evIn:w=>`けけっ、「${w}」はな、おまえを磨く砥石さ`,per:t=>`そいつはな、身をけずって、おまえを磨いてくれたんだ`,
+  ari:'……ありがとう、だと？ まいったな、おまえ光ってるぞ',long:n=>`${n}日もおまえにくっついてる。こんなに想ってくれるやつ、ほかにいるか？`},
+ hime:{ev:(w,t)=>`「${w}」ね。それは、あなたの${t}を磨く砥石なのよ`,evIn:w=>`「${w}」ね。それは、あなたを磨く砥石なのよ`,per:t=>`その方はね、身を削って、あなたを磨いてくれたのよ`,
+  ari:'その「ありがとう」、とても素敵よ。またひとつ輝いたわ',long:n=>`${n}日も、あなたのことを想っているの。こんなに想われたこと、あった？`},
+ yuru:{ev:(w,t)=>`「${w}」かぁ〜。それ、きみの${t}を磨く砥石だよ〜`,evIn:w=>`「${w}」かぁ〜。それ、きみを磨く砥石だよ〜`,per:t=>`その人ね〜、身をけずって、きみを磨いてくれたんだよ〜`,
+  ari:'ありがと〜って言えたね〜。ぴかぴかだ〜',long:n=>`${n}日も、ずっといっしょだね〜。こんなに想われるの、はじめて〜？`},
+ tei:{ev:(w,t)=>`「${w}」……それは、あなたの${t}を磨く砥石なんだと思います`,evIn:w=>`「${w}」……それは、あなたを磨く砥石なんだと思います`,per:t=>`その方は、身を削って、あなたを磨いてくださったんです`,
+  ari:'ありがとう、って言えるあなたは、すてきです',long:n=>`${n}日も、おそばにいます。こんなに想わせてもらえて、ぼくもうれしいです`}
+};
 const VOICE_OF={1:'kid',2:'kid',8:'kid',11:'kid',15:'kid',17:'kid',21:'kid',24:'kid',3:'imp',14:'imp',
   6:'hime',7:'hime',22:'hime',9:'yuru',16:'yuru',27:'yuru',29:'yuru',30:'tei'};
-const voiceOf=d=>VOICES[d.voice||VOICE_OF[d.mid]||'jii']||VOICES.jii;
+const voiceOf=d=>{const k=VOICES[d.voice]?d.voice:(VOICE_OF[d.mid]||'jii');return {...VOICES[k],...TOGI_V[k]}};
+const daysOf=d=>Math.floor((Date.now()-(d.createdAt||Date.now()))/864e5)+1;
 
 /* どれにも当てはまらない悩みのための御霊様 */
 const GENERIC={id:0,c:5,name:'名もなき厄介神',kana:'なもなきやっかいがみ',
   appear:'ふっふっふ、「{W}」のところに住みついておったのは、このわしじゃ〜。',
   depart:'丁寧なおもてなし、ありがたかったぞ。そなたの悩みの裏にある願いを叶える力を置いて、旅立つとするか。',
-  blessing:'悩みの裏にある「本当の願い」に気づく力',
+  blessing:'悩みの裏にある「本当の願い」に気づく力',togi:'しなやかな心',
   sahou:['悩みを紙に書き「本当はどうなってほしいか」を1行添える','5分でできる小さな一歩を1つだけやってみる','信頼できる人に、この悩みを笑い話として話してみる']};
 
 function matchMaster(worry){
@@ -911,7 +946,7 @@ function dummyGenerate(worry){
   const m=matchMaster(worry)||GENERIC;
   const w=worry.length>20?worry.slice(0,20)+'…':worry;
   return {mid:m.id,cat:m.c,kamiName:m.name,kana:m.kana,appear:m.appear.replace('{W}',w),depart:m.depart,
-    blessing:m.blessing,sahou:m.sahou.slice(),safety:{level:'none'}};
+    blessing:m.blessing,togi:m.togi||CAT_TOGI[m.c],sahou:m.sahou.slice(),safety:{level:'none'}};
 }
 
 /* ---------- LLM 連携（API があれば使い、失敗したらダミーへ） ---------- */
@@ -934,7 +969,7 @@ function normalize(j,worry){
   const ck={kane:1,kurashi:2,shigoto:3,en:4,kokoro:5};
   let c=Number(j.category)||ck[j.category]||d.cat; if(!(c>=1&&c<=5)) c=d.cat;
   return {mid:0,cat:c,kamiName:j.kamiName||d.kamiName,kana:j.kana||(j.kamiName?'':d.kana),
-    appear:j.appearSerif||d.appear,depart:j.departSerif||d.depart,blessing:j.blessing||d.blessing,
+    appear:j.appearSerif||d.appear,depart:j.departSerif||d.depart,blessing:j.blessing||d.blessing,togi:j.togi||(c===d.cat?d.togi:CAT_TOGI[c]),
     sahou:arr(j.sahou)||d.sahou,safety:j.safety||{level:'none'}};
 }
 
@@ -948,6 +983,8 @@ function migrate(d){
     d.cat={money:1,study:3,phone:2,relation:4,procrast:3,tired:2,clutter:2,work:3}[d.category]||5;
     d.mid=0; if(!Array.isArray(d.sahou)||!d.sahou.length) d.sahou=GENERIC.sahou.slice();
   }
+  if(!d.togi) d.togi=(MASTER.find(m=>m.id===d.mid)||{}).togi||CAT_TOGI[d.cat]||CAT_TOGI[5];
+  if(!Array.isArray(d.toishi)) d.toishi=[];
   if(!d.status) d.status='hosting';
   if(!d.torii||!TORII.some(t=>t.k===d.torii)) d.torii='myojin';
   if(d.offerings>MAX_N) d.offerings=MAX_N;
@@ -1099,7 +1136,7 @@ function sparks(host){
 
 /* ---------- 出現 ---------- */
 function renderResult(){
-  const d=current;
+  const d=migrate(current);
   $('#resultCard').innerHTML=`
     <div class="garden r0 appear-scene">
       <img class="bg" src="${A('keidai-0.jpg')}" alt="雨の祠">
@@ -1113,6 +1150,8 @@ function renderResult(){
         <dt>もとの悩み</dt><dd>「${esc(d.worry)}」</dd>
         <dt>分類</dt><dd>${catOf(d).name}</dd>
       </dl>
+      <div class="bless togi"><small>この御霊様が磨いてくれているもの</small><b>あなたの${esc(d.togi)}</b>
+        <p>居心地がいいから、そばにいます。邪魔をしてくるのは、あなたを磨く砥石だから。</p></div>
       <div class="bless"><small>満足して旅立つとき、置いていく福</small><b>${esc(d.blessing)}</b></div>
       <div class="item"><h4>毎日のおもてなし作法</h4><ul>${d.sahou.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
       <p class="note" style="margin-top:12px">追い払うのでも、閉じ込めるのでもなく。境内で毎日もてなすと、御霊様は少しずつご機嫌になり、${MAX_N}回で満足して、福を置いて旅立っていきます。</p>
@@ -1141,7 +1180,7 @@ function renderShrine(greet){
     g.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
     return;
   }
-  const d=selected(); selId=d.id;
+  const d=migrate(selected()); selId=d.id;
   tabs.style.display=H.length>1?'':'none';
   tabs.innerHTML=H.map(x=>`<button class="ktab ${x.id===d.id?'on':''}" data-sel="${x.id}" aria-label="${esc(x.kamiName)}">
       <div class="av">${kimg(x,rankOf(x.offerings))}</div>
@@ -1172,9 +1211,20 @@ function renderShrine(greet){
       <div class="g-rank">ご機嫌：${RANKS[r].title}（${RANKS[r].yomi}）</div>
       <div class="g-name">${nameHTML(d)}</div>
       <div class="g-worry">もとの悩み「${esc(d.worry)}」</div>
-      <div class="g-sub"><span><img src="${A(`torii-${tr.k}.png`)}" alt="">奉納 ${tr.name}</span>${st>=2?`<span>${st}日つづけておもてなし中</span>`:''}</div>
+      <div class="g-sub"><span><img src="${A(`torii-${tr.k}.png`)}" alt="">奉納 ${tr.name}</span><span>ご縁 ${daysOf(d)}日目</span>${st>=2?`<span>${st}日つづけておもてなし中</span>`:''}</div>
+      <div class="g-togi">磨いてくれているもの：<b>${esc(d.togi)}</b></div>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <div class="next">おもてなし ${n}/${MAX_N}回　${full?'すっかり満足されました':`あと${MAX_N-n}回で満足して旅立ちます`}</div>
+    </div>
+
+    <div class="panel toishi">
+      <div class="panel-h">砥石の帳<small>磨いてもらった ${d.toishi.length}回</small></div>
+      <p class="note">今日あった嫌なことを1行だけ。御霊様が「砥石」に言い換えてくれます。</p>
+      <div class="seg"><button class="on" data-who="ev">嫌なことがあった</button><button data-who="per">人に言われた</button></div>
+      <input id="toishiIn" maxlength="60" placeholder="例：電車が遅れて遅刻した" enterkeyhint="done">
+      <button class="btn big" id="btnToishi">🪨 砥石に変える</button>
+      <div id="toishiOut"></div>
+      ${d.toishi.length?`<details class="toishi-log"><summary>これまでの砥石</summary>${d.toishi.slice(-20).reverse().map(x=>`<p><small>${md(x.t)}</small>${x.who==='per'?'言われた：':''}「${esc(x.w)}」→ ありがとう</p>`).join('')}</details>`:''}
     </div>
 
     ${full?`
@@ -1184,7 +1234,7 @@ function renderShrine(greet){
       <button class="btn gold big" id="btnDepart">🌅 お見送りの儀</button>
     </div>`:`
     <div class="panel sahou">
-      <div class="panel-h">本日のおもてなし作法<small>${done?'今日のおもてなしは済みました':'1つでもできたらお供え'}</small></div>
+      <div class="panel-h">本日のおもてなし作法<small>${done?'今日のおもてなしは済みました':'作法1つか、砥石への「ありがとう」で'}</small></div>
       ${d.sahou.map(s=>`<label><input type="checkbox" data-chk ${done?'checked disabled':''}> <span>${esc(s)}</span></label>`).join('')}
       <button class="btn gold big offer-btn" id="btnOffer" ${done?'disabled':''}>${done?'🙏 また明日おもてなしを':'🙏 おもてなし完了'}</button>
     </div>`}
@@ -1226,6 +1276,11 @@ function renderShrine(greet){
 
   tabs.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{selId=b.dataset.sel;saveSel();talkCount=0;renderShrine(true)});
   $('#kamiBtn').onclick=()=>talk(d);
+  let who='ev';
+  g.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;g.querySelectorAll('[data-who]').forEach(x=>x.classList.toggle('on',x===b));
+    $('#toishiIn').placeholder=who==='per'?'例：仕事が遅いね':'例：電車が遅れて遅刻した'});
+  $('#btnToishi').onclick=()=>toishi(d,who);
+  $('#toishiIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toishi(d,who)}};
   if(full) $('#btnDepart').onclick=()=>depart(d); else $('#btnOffer').onclick=()=>offer(d);
   $('#btnShot').onclick=()=>openShot(d);
   $('#btnToBook').onclick=()=>show('book');
@@ -1259,6 +1314,8 @@ function talk(d){
   else{
     if(d.lastOffer!==today()) pool.push(V.wait,V.ask(d.sahou[0]));
     if(st>=3) pool.push(V.streak(st));
+    if(daysOf(d)>=7) pool.push(V.long(daysOf(d)));
+    if(r>=1) pool.push(V.ev(d.worry.slice(0,12)+(d.worry.length>12?'…':''),d.togi));
     if(r>=3) pool.push(V.bless(d.blessing));
     if(r>=4) pool.push(V.near);
     if(r>=2&&d.worry) pool.push(V.worry(d.worry.slice(0,16)+(d.worry.length>16?'…':'')));
@@ -1287,9 +1344,30 @@ function playChime(r){
 }
 
 /* ---------- おもてなし（お供え） ---------- */
-function offer(d){
+function toishi(d,who){
+  const inp=$('#toishiIn'), w=inp.value.trim();
+  if(!w){toast(who==='per'?'言われたことを1行書いてください':'嫌なことを1行書いてください');inp.focus();return}
+  // 暴力やいじめ・ハラスメントは「砥石」にしない
+  const sc=safetyCheck(w); if(sc!=='none'){showSafety(sc);return}
+  if(['いじめ','イジメ','虐め','パワハラ','セクハラ','モラハラ','ハラスメント','無視され続け'].some(k=>w.includes(k))){showSafety('harm');return}
+  const V=voiceOf(d);
+  let ws=who==='per'?w.replace(/」?\s*(って|と)言われた。?$/,'').replace(/^「|」$/g,''):w;
+  if(ws.length>24) ws=ws.slice(0,24)+'…';
+  $('#toishiOut').innerHTML=`<div class="toishi-card">
+      <p>${who==='per'?`「${esc(ws)}」<br>そう言ったあの人は、<br>身を削って、<b>わたしを磨いてくれた</b>砥石。`:`「${esc(ws)}」は、<br><b>わたしを磨いてくれる</b>砥石。`}</p>
+      <button class="btn gold big" id="btnArigato">🙏 磨いてくれて、ありがとう</button></div>`;
+  say(who==='per'?V.per():V.evIn(ws)); playChime(rankOf(d.offerings));
+  $('#btnArigato').onclick=()=>{
+    d.toishi.push({t:Date.now(),w,who}); if(d.toishi.length>100) d.toishi=d.toishi.slice(-100); save();
+    if(d.lastOffer!==today()&&d.offerings<MAX_N){offer(d,true);toast('「ありがとう」が、今日のおもてなしになりました');return}
+    playBell(); say(V.ari); burst($('#gFx'),14,{x:50,y:70,spread:24,rise:.5,dur:1.4});
+    $('#toishiOut').innerHTML='<p class="note" style="text-align:center">磨いてもらいました。ありがとう。</p>'; inp.value='';
+    setTimeout(()=>renderShrine(),2600);
+  };
+}
+function offer(d,byThanks){
   const g=$('#garden');
-  if(!g.querySelector('[data-chk]:checked')){toast('おもてなし作法を1つ以上チェックしてください');return}
+  if(!byThanks&&!g.querySelector('[data-chk]:checked')){toast('おもてなし作法を1つ以上チェックするか、砥石の帳に「ありがとう」を');return}
   const rb=rankOf(d.offerings);
   d.streak=d.lastOffer===yesterday()?(d.streak||1)+1:(d.lastOffer===today()?(d.streak||1):1);
   d.offerings=Math.min(MAX_N,d.offerings+1); d.lastOffer=today(); save(); updateNav();
@@ -1298,7 +1376,7 @@ function offer(d){
   playBell();
   const btn=$('#kamiBtn'); btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
   burst($('#gFx'),18,{x:50,y:72,spread:26,rise:.6,dur:1.6});
-  say(pick(voiceOf(d).thanks));
+  say(byThanks?voiceOf(d).ari:pick(voiceOf(d).thanks));
   if(ra>rb||gainItems.length||gainTorii.length){
     setTimeout(()=>celebrate(d,rb,ra,gainItems,gainTorii),1300);
     setTimeout(()=>renderShrine(),1300);
@@ -1368,18 +1446,19 @@ function renderBook(){
   const H=hosting(), D=departed();
   const blessings=D.map(d=>d.blessing);
   $('#bookList').innerHTML=`
-    <div class="book-stats"><div><b>${D.length}</b>柱<small>お見送りした御霊様</small></div><div><b>${H.length}</b>柱<small>おもてなし中</small></div></div>
+    <div class="book-stats"><div><b>${D.length}</b>柱<small>お見送り</small></div><div><b>${H.length}</b>柱<small>おもてなし中</small></div><div><b>${deities.reduce((a,x)=>a+(x.toishi||[]).length,0)}</b>回<small>ありがとう</small></div></div>
     ${blessings.length?`<div class="panel"><div class="panel-h">授かった福</div><div class="fuku">${blessings.map(b=>`<span>${esc(b)}</span>`).join('')}</div></div>`:''}
     <h3 class="book-h">いま境内でおもてなし中</h3>
     ${H.length?H.map(d=>`<button class="bcard host" data-open="${d.id}">${kimg(d,rankOf(d.offerings))}
         <div><div class="bn">${nameHTML(d)}</div><div class="bw">「${esc(d.worry)}」</div>
-        <div class="bm"><i style="width:${Math.round(d.offerings/MAX_N*100)}%"></i></div><div class="bd">おもてなし ${d.offerings}/${MAX_N}回</div></div></button>`).join('')
+        <div class="bm"><i style="width:${Math.round(d.offerings/MAX_N*100)}%"></i></div><div class="bd">おもてなし ${d.offerings}/${MAX_N}回・ご縁 ${daysOf(d)}日目</div></div></button>`).join('')
       :'<p class="note">いまはいません。<a href="#" data-go="seal">お迎えする</a></p>'}
     <h3 class="book-h">お見送りした御霊様</h3>
     ${D.length?D.map(d=>`<div class="bcard gone">${kimg(d,5)}
         <div><div class="bn">${nameHTML(d)}</div><div class="bw">「${esc(d.worry)}」</div>
         <div class="bb">授かった福：${esc(d.blessing)}</div>
         <div class="bd">${md(d.createdAt||d.departedAt)} お迎え → ${md(d.departedAt)} お見送り</div>
+        <div class="bd">${Math.max(1,Math.round(((d.departedAt||Date.now())-(d.createdAt||d.departedAt||Date.now()))/864e5)+1)}日間、想ってもらいました${(d.toishi||[]).length?`・ありがとう ${d.toishi.length}回`:''}</div>
         <button class="btn ghost" data-gs="${d.id}">🖌 置き土産の御朱印</button></div></div>`).join('')
       :'<p class="note">まだいません。おもてなしを続けると、満足した御霊様が福を置いて旅立ち、ここに記されます。</p>'}`;
   $('#bookList').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selId=b.dataset.open;saveSel();show('shrine')});
