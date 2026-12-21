@@ -1,6 +1,127 @@
 {
-  "generated_at": "2026-12-20T16:58:19",
+  "generated_at": "2026-12-21T20:53:01",
   "quakes": [
+    {
+      "time": "2026/12/22 03:56:00",
+      "place": "鳥島近海",
+      "mag": 5.7,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 156.92,
+      "dir16": "SSE",
+      "distance_km": 663.6,
+      "matches": []
+    },
+    {
+      "time": "2026/12/22 03:04:00",
+      "place": "岩手県沖",
+      "mag": 3.6,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 24.15,
+      "dir16": "NNE",
+      "distance_km": 660.5,
+      "matches": []
+    },
+    {
+      "time": "2026/12/21 22:16:00",
+      "place": "宮城県沖",
+      "mag": 3.6,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 29.21,
+      "dir16": "NNE",
+      "distance_km": 511.3,
+      "matches": []
+    },
+    {
+      "time": "2026/12/21 15:54:00",
+      "place": "千葉県東方沖",
+      "mag": 4.3,
+      "depth": 20.0,
+      "max_scale": "3",
+      "bearing": 59.63,
+      "dir16": "ENE",
+      "distance_km": 196.7,
+      "matches": [
+        {
+          "name": "銚子・銚港神社",
+          "diff": 1.22,
+          "note": ""
+        },
+        {
+          "name": "ENE57度軸(鹿島・香取/タケミカヅチ・フツヌシ)",
+          "diff": 2.63,
+          "note": "岩戸ログ中核軸"
+        }
+      ]
+    },
+    {
+      "time": "2026/12/21 15:54:00",
+      "place": "千葉県東方沖",
+      "mag": 4.3,
+      "depth": 20.0,
+      "max_scale": "不明",
+      "bearing": 59.63,
+      "dir16": "ENE",
+      "distance_km": 196.7,
+      "matches": [
+        {
+          "name": "銚子・銚港神社",
+          "diff": 1.22,
+          "note": ""
+        },
+        {
+          "name": "ENE57度軸(鹿島・香取/タケミカヅチ・フツヌシ)",
+          "diff": 2.63,
+          "note": "岩戸ログ中核軸"
+        }
+      ]
+    },
+    {
+      "time": "2026/12/21 12:46:00",
+      "place": "長野県南部",
+      "mag": 2.6,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 307.68,
+      "dir16": "NW",
+      "distance_km": 161.6,
+      "matches": []
+    },
+    {
+      "time": "2026/12/21 11:49:00",
+      "place": "愛媛県南予",
+      "mag": 3.1,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 257.33,
+      "dir16": "WSW",
+      "distance_km": 628.6,
+      "matches": []
+    },
+    {
+      "time": "2026/12/21 11:45:00",
+      "place": "熊本県天草・芦北地方",
+      "mag": 2.5,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 252.13,
+      "dir16": "WSW",
+      "distance_km": 840.5,
+      "matches": []
+    },
+    {
+      "time": "2026/12/21 02:51:00",
+      "place": "宮城県北部",
+      "mag": 2.9,
+      "depth": 20.0,
+      "max_scale": "1",
+      "bearing": 23.77,
+      "dir16": "NNE",
+      "distance_km": 449.2,
+      "matches": []
+    },
     {
       "time": "2026/12/20 16:19:00",
       "place": "岐阜県飛騨地方",
@@ -997,116 +1118,6 @@
       "bearing": 252.83,
       "dir16": "WSW",
       "distance_km": 836.3,
-      "matches": []
-    },
-    {
-      "time": "2026/12/08 12:44:00",
-      "place": "長野県北部",
-      "mag": 2.1,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 330.45,
-      "dir16": "NNW",
-      "distance_km": 202.6,
-      "matches": []
-    },
-    {
-      "time": "2026/12/07 23:09:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 3.5,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 252.37,
-      "dir16": "WSW",
-      "distance_km": 849.2,
-      "matches": []
-    },
-    {
-      "time": "2026/12/07 20:36:00",
-      "place": "福島県沖",
-      "mag": 4.0,
-      "depth": 60.0,
-      "max_scale": "2",
-      "bearing": 36.08,
-      "dir16": "NE",
-      "distance_km": 400.2,
-      "matches": []
-    },
-    {
-      "time": "2026/12/07 14:57:00",
-      "place": "根室地方中部",
-      "mag": 4.1,
-      "depth": 90.0,
-      "max_scale": "2",
-      "bearing": 27.57,
-      "dir16": "NNE",
-      "distance_km": 1082.4,
-      "matches": []
-    },
-    {
-      "time": "2026/12/07 04:34:00",
-      "place": "熊本県熊本地方",
-      "mag": 2.4,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 253.31,
-      "dir16": "WSW",
-      "distance_km": 823.5,
-      "matches": []
-    },
-    {
-      "time": "2026/12/07 03:48:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.8,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/12/07 01:37:00",
-      "place": "長野県南部",
-      "mag": 3.2,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 305.84,
-      "dir16": "NW",
-      "distance_km": 168.9,
-      "matches": []
-    },
-    {
-      "time": "2026/12/06 23:03:00",
-      "place": "長野県南部",
-      "mag": 2.5,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 305.84,
-      "dir16": "NW",
-      "distance_km": 168.9,
-      "matches": []
-    },
-    {
-      "time": "2026/12/06 18:08:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.4,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.13,
-      "dir16": "WSW",
-      "distance_km": 840.5,
-      "matches": []
-    },
-    {
-      "time": "2026/12/06 14:40:00",
-      "place": "長野県南部",
-      "mag": 3.7,
-      "depth": 10.0,
-      "max_scale": "2",
-      "bearing": 320.04,
-      "dir16": "NW",
-      "distance_km": 142.8,
       "matches": []
     }
   ]
