@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8e2a1f">
-<title>御霊転生 〜悩み神格化メーカー〜</title>
-<meta name="claude:search" content="日常の悩みを神様に転生させて祀り、毎日のお参りで育てる和風の箱庭育成ゲーム。お札に悩みを書くと神様と御由緒書が生まれ、My神社で参拝するたびに荒れた祠が黄金の社へ育つ。御霊信仰と貧乏神の伝えがモチーフの、悩み神格化メーカー。">
-<meta name="description" content="嫌なこと、厄介ごと、貧乏神。追い払わずに、神様として祀ってしまおう。悩みを神様に転生させて育てる、御霊信仰の箱庭育成アプリ。">
+<title>貧乏神さんを福の神にするアプリ〜御霊転生（ごりょうてんせい）</title>
+<meta name="claude:search" content="悩みを御霊様としてお迎えし、毎日もてなして福の神に転じてもらう和風の箱庭育成アプリ。満足した御霊様は福を置いて旅立ち、御朱印が御霊帳に残る。御霊信仰と貧乏神の伝えがモチーフ。">
+<meta name="description" content="嫌なこと、厄介ごと、貧乏神。追い払わずに、神様として祀ってしまおう。貧乏神さんを福の神にする、御霊信仰の箱庭育成アプリ。">
 <!-- OGP：公開するURLに合わせて SITE を書き換えてください -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="御霊転生 〜悩み神格化メーカー〜">
+<meta property="og:title" content="貧乏神さんを福の神にするアプリ〜御霊転生（ごりょうてんせい）">
 <meta property="og:description" content="嫌なこと、厄介ごと、貧乏神。追い払わずに、神様として祀ってしまおう。">
 <meta property="og:url" content="https://thth1255079.github.io/tokko/mitama-tensei/mitama-tensei.html">
 <meta property="og:image" content="https://thth1255079.github.io/tokko/mitama-tensei/assets/ogp.jpg">
@@ -51,6 +51,7 @@ img{-webkit-user-drag:none;user-select:none}
 .hd svg{width:52px;height:39px;display:block;margin:0 auto}
 .hd h1{font-family:var(--fude);font-weight:400;font-size:34px;letter-spacing:.12em;line-height:1.2}
 .hd .sub{font-size:12px;color:var(--shu-d);letter-spacing:.2em}
+.hd h1 rt{font-family:var(--sans,sans-serif);font-size:10px;letter-spacing:.3em;color:var(--sumi-l)}
 .sound{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));border:1px solid var(--washi-d);background:#fff8;border-radius:20px;padding:6px 12px;font-size:13px;color:var(--sumi-l);min-height:36px}
 
 /* ---------- ビュー ---------- */
@@ -180,8 +181,8 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
     <rect x="46" y="13" width="5" height="35" fill="#c0392b"/>
     <rect x="29.5" y="17" width="5" height="4" fill="#c0392b"/>
   </svg>
-  <h1>御霊転生</h1>
-  <p class="sub">〜悩み神格化メーカー〜</p>
+  <p class="sub">貧乏神さんを福の神にするアプリ</p>
+  <h1><ruby>御霊転生<rt>ごりょうてんせい</rt></ruby></h1>
   <button class="sound" id="btnSound" aria-label="音のオンオフ">🔔 音あり</button>
 </header>
 
@@ -1480,7 +1481,7 @@ async function showImage(title,canvas,name,text){
   $('#btnShare').style.display=can?'':'none';
   openModal('#imgModal');
 }
-const shareText=d=>`取り憑いていた『${d.kamiName}』を、もてなしてお見送りしました。\n置き土産の福：${d.blessing}\n#御霊転生 #悩み神格化メーカー`;
+const shareText=d=>`取り憑いていた『${d.kamiName}』を、もてなしてお見送りしました。\n置き土産の福：${d.blessing}\n#御霊転生 #貧乏神さんを福の神に`;
 async function openGoshuin(d){ showImage('置き土産の御朱印',await drawGoshuin(d),`goshuin-${d.id}.png`,shareText(d)); }
 async function openShot(d){
   try{
