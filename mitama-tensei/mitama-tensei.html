@@ -113,6 +113,7 @@ ruby rt{font-size:.42em;letter-spacing:.05em;color:var(--sumi-l);font-family:var
 .bless{background:linear-gradient(180deg,#fff8e1,#fff1c4);border:1px solid var(--kin);border-radius:12px;padding:10px 14px;text-align:center;margin:12px 0}
 .bless small{display:block;font-size:12px;color:#7a5f0e}
 .bless b{font-family:var(--fude);font-weight:400;font-size:20px;color:#5a3a00;line-height:1.4}
+.engi-card.caution{border-color:#c9a96b;background:#fffaf0}.engi-card p+p{margin-top:8px}
 .bless.togi{background:linear-gradient(180deg,#eef3f0,#dfe8e2);border-color:#7d9488}
 .bless.togi small,.bless.togi p{color:#3f5a4d}.bless.togi b{color:#25392f}
 .bless.togi p{font-size:12px;margin:4px 0 0;line-height:1.6}
@@ -124,6 +125,10 @@ ruby rt{font-size:.42em;letter-spacing:.05em;color:var(--sumi-l);font-family:var
 .toishi-card{margin-top:10px;background:linear-gradient(180deg,#eef3f0,#dfe8e2);border:1px solid #7d9488;border-radius:12px;padding:12px;text-align:center;animation:pop .5s ease-out}
 .toishi-card p{font-family:var(--fude);font-size:18px;line-height:1.7;color:#25392f;margin:0 0 10px}
 .toishi-card b{font-weight:400;color:#8e2a1f}
+.h2-kana{display:block;font-family:var(--sans,sans-serif);font-size:11px;letter-spacing:.3em;color:var(--sumi-l);margin-top:2px}
+details.naze{background:#fffdf8;border:1px solid var(--washi-d);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+details.naze summary{font-family:var(--fude);font-size:16px;color:var(--shu-d);cursor:pointer}
+details.naze p{font-size:14px;line-height:1.9;margin:10px 0 0}
 .ts-kami{display:flex;align-items:flex-end;gap:8px;margin:6px 0 2px}
 .ts-kami img{width:84px;height:84px;object-fit:contain;flex:none}
 .ts-say{position:relative;flex:1;background:#fff;border:1px solid var(--washi-d);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6;margin-bottom:18px}
@@ -331,10 +336,17 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
   </section>
 
   <!-- 4. 御霊帳 -->
-  <!-- 砥石の帳 -->
+  <!-- 魂磨きの鏡 -->
   <section id="view-toishi" class="view toishi">
-    <h2 class="h2">砥石の帳</h2>
+    <h2 class="h2">魂磨きの鏡<small class="h2-kana">たまみがきのかがみ</small></h2>
     <p class="h2-lead">嫌なことは、あなたを磨いてくれる砥石。<br>今日あったことを1行だけ書いて、<br>「ありがとう」に変えましょう。</p>
+    <details class="naze">
+      <summary>なぜ、御霊様は離れないのか？</summary>
+      <p>何をやってもうまくいかないとき。貧乏神や厄神が、四六時中くっついて離れないように感じるとき。</p>
+      <p>それはもしかすると、「これほどまでに深く気にかけられている」という証なのかもしれません。</p>
+      <p>誰も見ていないところで、ずっとあなたのそばにいて、あなたという原石が光り輝くのを、身を削って待ってくれている存在。</p>
+      <p>追い払おうと戦うのをやめて、「こんなに長く想ってくれて、ありがとう」と笑いかけてみてください。その瞬間、御霊様はあなただけの福の神に変わります。</p>
+    </details>
     <div id="tsWho"></div>
     <div class="panel">
       <div class="seg"><button class="on" data-who="ev">嫌なことがあった</button><button data-who="per">人に言われた</button></div>
@@ -367,16 +379,25 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
   </style>
   <section id="view-engi" class="view">
     <h2 class="h2">縁起（えんぎ）</h2>
-    <p class="h2-lead">なぜ、悩みを神様にするのか。<br>日本人は昔から、恐ろしいものほど丁寧に祀ってきました。</p>
+    <p class="h2-lead">貧乏神さんを福の神にするアプリ<br>〜御霊転生（ごりょうてんせい）〜</p>
+    <div class="engi-card hl">
+      <div class="era">このアプリについて</div>
+      <h3>なぜ、御霊様は離れないのか</h3>
+      <p>何をやってもうまくいかないとき。嫌なことばかりが重なり、まるで貧乏神や厄神が四六時中くっついて離れないように感じるとき。「どうして自分ばかり……」と追い払おうとすると、心はどんどんすり減ってしまいます。</p>
+      <p>でも、少しだけ見方を変えてみませんか？　四六時中、あなたのそばを離れず、じっと見つめている存在。それはもしかすると、「これほどまでに深く気にかけられている」という証なのかもしれません。これまで、これほど一途に気にかけてもらえたことがあったでしょうか。</p>
+      <p>そう気づいた瞬間、厄介者だった御霊（ごりょう）様は、あなたをいちばん近くで支える存在へと変わり始めます。「こんなに長く想ってくれて、ありがとう」——そう笑いかけて丁寧にもてなし、御霊様を福の神へと転生させる。それが『御霊転生』です。</p>
+    </div>
     <div class="engi-card hl">
       <div class="era">江戸・小石川　太田神社の伝え</div>
       <h3>貧乏神を祀って、福を得た旗本</h3>
-      <p>貧しい旗本の夢に貧乏神が現れ「居心地がよくて長居したが、そろそろよそへ移る。赤飯と油揚げを供えて祀ってくれたら、礼に福を授けよう」と告げた。言われた通りにすると、暮らしは見る見る豊かになったといいます。牛天神北野神社（東京都文京区）の境内社に伝わる話で、このアプリのいちばんのお手本です。</p>
+      <p>小石川に、不幸はないけれど貧乏な旗本が住んでいました。ある晩、夢に貧乏神が現れて言います。「長いあいだ居心地がよくて、この家にいた。このたび、よそへ移ることにした。赤飯と油揚げを供えて祀ってくれたら、礼に福を授けよう」。</p>
+      <p>言われたとおりにお供えして祀ると、万事よいことづくめで、暮らしは豊かになったといいます。旗本は神像を彫り、牛天神北野神社（東京都文京区）に納めたと伝わります。その境内にある太田神社の話で、このアプリのいちばんのお手本です。</p>
     </div>
     <div class="engi-card hl">
       <div class="era">このアプリの考え方</div>
-      <h3>嫌なことは、わたしを磨く砥石</h3>
-      <p>御霊さんが取り憑くのは、あなたのそばが居心地いいから。ことあるごとに幸せを邪魔してくるのは、砥石のようにあなたを磨いてくれているからです。嫌なことを言ってくる人も、身を削ってあなたを磨いてくれている。いつまでも貧乏が治らないなら、こんなに長く想ってもらえたことは、今まで生きてきてなかった。だから、ありがとう。そう受け取りなおしたとき、厄介な御霊さんは福の神に変わります。</p>
+      <h3>嫌なことは、あなたを光らせる砥石（といし）</h3>
+      <p>御霊様があなたのそばに居座り、ときに思いどおりにならない出来事を起こすのは、居心地がいいからだけではありません。あなたという原石を磨き上げる「砥石」になってくれているのです。嫌な出来事も、誰かの心ない言葉も、身を削ってあなたを磨いてくれている証。</p>
+      <p>なかなか状況が変わらなくても、「それだけ長く、わたしを想って磨いてくれているんだな。ありがとう」と受け取ってみてください。あなたが笑顔で手を合わせたとき、御霊様は満足して、福を授けて旅立っていきます。</p>
     </div>
     <div class="engi-card">
       <div class="era">平安時代・貞観5年（863）</div>
@@ -396,12 +417,18 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
     <div class="engi-card">
       <div class="era">崇徳院 → 白峯神宮</div>
       <h3>日本一の大怨霊を、都へお迎えする</h3>
-      <p>讃岐の地で崩御し、大怨霊として語り継がれた崇徳院。明治元年（1868）、京都に創建された白峯神宮へ、その御霊が迎えられました。</p>
+      <p>讃岐の地で崩御し、大怨霊として語り継がれた崇徳院。明治元年（1868）、京都に創建された白峯神宮へ、その御霊が迎えられました。いまの白峯神宮は、蹴鞠の家・飛鳥井家の邸跡にあることから、球技やスポーツの守り神としても親しまれています。</p>
     </div>
     <div class="engi-card">
       <div class="era">神道の考え方</div>
       <h3>荒魂・和魂・幸魂・奇魂</h3>
       <p>神様の御霊には、荒々しく祟る「荒魂（あらみたま）」、穏やかな「和魂（にぎみたま）」、幸せをもたらす「幸魂（さきみたま）」、不思議な力で導く「奇魂（くしみたま）」の働きがある、とする考え方があります。境内での御霊様のご機嫌の名前は、ここから借りました（福御霊と黄金福徳大明神は、このアプリのオリジナルです）。荒ぶる御霊も、丁寧にもてなせば和やかになり、福を置いて旅立っていきます。</p>
+    </div>
+    <div class="engi-card caution">
+      <div class="era">大切なお願い</div>
+      <h3>「砥石」にしなくていいもの</h3>
+      <p>このアプリは、日常のモヤモヤや小さな不運を、ユーモアと感謝で受け止めて心を軽くするためのものです。</p>
+      <p>けれど、あなた自身の心や体を傷つける「いじめ・ハラスメント・暴力・深刻な苦しみ」は、我慢したり感謝したりする必要のある砥石ではありません。つらいときは無理をせず、信頼できる人や専門の相談窓口を頼ってください。あなたの安全と心が、何よりも大切です。</p>
     </div>
     <details class="dev">
       <summary>⚙ 開発者設定（AI接続）</summary>
@@ -426,7 +453,7 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
 <nav class="nav">
   <button id="navSeal" class="on">✍️ お迎え</button>
   <button id="navShrine">⛩ 境内<span class="num" id="navNum">0</span></button>
-  <button id="navToishi">🪨 砥石</button>
+  <button id="navToishi">🪞 魂磨き</button>
   <button id="navBook">📖 御霊帳</button>
   <button id="navEngi">📜 縁起</button>
 </nav>
@@ -954,9 +981,16 @@ const TOGI_V={
  tei:{ev:(w,t)=>`「${w}」……それは、あなたの${t}を磨く砥石なんだと思います`,evIn:w=>`「${w}」……それは、あなたを磨く砥石なんだと思います`,per:t=>`その方は、身を削って、あなたを磨いてくださったんです`,
   ari:'ありがとう、って言えるあなたは、すてきです',long:n=>`${n}日も、おそばにいます。こんなに想わせてもらえて、ぼくもうれしいです`}
 };
+const LONG2={
+ jii:'ほっほ……ワシほど、そなたのことを四六時中見ておる者はおらんぞ。まあ、それだけ放っておけんということじゃがな',
+ kid:'へへっ、ずっとくっついててゴメンな！ でもさ、きみのことが大好きで心配だから、つい見ちゃうんだよ！',
+ imp:'けけっ、ずーっとくっついてて悪いな。……でもな、おまえほど放っておけないやつ、ほかにいないんだよ',
+ hime:'もう、いつまで経っても手がかかるんだから♪ ……でもね、それだけあなたのことが大切ってことなのよ？',
+ yuru:'ん〜、なかなか離れられないねぇ〜。ま、それだけきみの居心地がいいってことだよ〜。いつもありがとね〜',
+ tei:'こんなに長くおそばにいるのは、あなたのことが大切で、気がかりだからなんです。……ないしょですよ'};
 const VOICE_OF={1:'kid',2:'kid',8:'kid',11:'kid',15:'kid',17:'kid',21:'kid',24:'kid',3:'imp',14:'imp',
   6:'hime',7:'hime',22:'hime',9:'yuru',16:'yuru',27:'yuru',29:'yuru',30:'tei'};
-const voiceOf=d=>{const k=VOICES[d.voice]?d.voice:(VOICE_OF[d.mid]||'jii');return {...VOICES[k],...TOGI_V[k]}};
+const voiceOf=d=>{const k=VOICES[d.voice]?d.voice:(VOICE_OF[d.mid]||'jii');return {...VOICES[k],...TOGI_V[k],long2:LONG2[k]}};
 const daysOf=d=>Math.floor((Date.now()-(d.createdAt||Date.now()))/864e5)+1;
 
 /* どれにも当てはまらない悩みのための御霊様 */
@@ -1250,9 +1284,9 @@ function renderShrine(greet){
     </div>
 
     <div class="panel toishi-link">
-      <div class="panel-h">砥石の帳<small>ありがとう ${TLOG.length}回</small></div>
+      <div class="panel-h">魂磨きの鏡<small>ありがとう ${TLOG.length}回</small></div>
       <p class="note">今日あった嫌なことを1行書いて「ありがとう」に変えると、今日のおもてなしになります。</p>
-      <button class="btn big" id="btnGoToishi">🪨 砥石の帳をひらく</button>
+      <button class="btn big" id="btnGoToishi">🪞 魂磨きの鏡をひらく</button>
     </div>
 
     ${full?`
@@ -1338,7 +1372,7 @@ function talk(d){
   else{
     if(d.lastOffer!==today()) pool.push(V.wait,V.ask(d.sahou[0]));
     if(st>=3) pool.push(V.streak(st));
-    if(daysOf(d)>=7) pool.push(V.long(daysOf(d)));
+    if(daysOf(d)>=7) pool.push(V.long(daysOf(d)),V.long2,V.long2);
     if(r>=1) pool.push(V.ev(d.worry.slice(0,12)+(d.worry.length>12?'…':''),d.togi));
     if(r>=3) pool.push(V.bless(d.blessing));
     if(r>=4) pool.push(V.near);
@@ -1368,7 +1402,7 @@ function playChime(r){
 }
 
 /* ---------- おもてなし（お供え） ---------- */
-/* ---------- 砥石の帳（タブ） ---------- */
+/* ---------- 魂磨きの鏡（タブ／旧：砥石の帳） ---------- */
 const TKEY='mitama-toishi-v1';
 let TLOG=[]; try{TLOG=JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){TLOG=[]}
 function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(TLOG.slice(-500)))}catch(e){}}
@@ -1422,7 +1456,7 @@ function toishi(who){
 }
 function offer(d,byThanks){
   const g=$('#garden');
-  if(!byThanks&&!g.querySelector('[data-chk]:checked')){toast('おもてなし作法を1つ以上チェックするか、砥石の帳に「ありがとう」を');return}
+  if(!byThanks&&!g.querySelector('[data-chk]:checked')){toast('おもてなし作法を1つ以上チェックするか、魂磨きの鏡で「ありがとう」を');return}
   const rb=rankOf(d.offerings);
   d.streak=d.lastOffer===yesterday()?(d.streak||1)+1:(d.lastOffer===today()?(d.streak||1):1);
   d.offerings=Math.min(MAX_N,d.offerings+1); d.lastOffer=today(); save(); updateNav();
