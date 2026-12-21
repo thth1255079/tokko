@@ -124,6 +124,19 @@ ruby rt{font-size:.42em;letter-spacing:.05em;color:var(--sumi-l);font-family:var
 .toishi-card{margin-top:10px;background:linear-gradient(180deg,#eef3f0,#dfe8e2);border:1px solid #7d9488;border-radius:12px;padding:12px;text-align:center;animation:pop .5s ease-out}
 .toishi-card p{font-family:var(--fude);font-size:18px;line-height:1.7;color:#25392f;margin:0 0 10px}
 .toishi-card b{font-weight:400;color:#8e2a1f}
+.ts-kami{display:flex;align-items:flex-end;gap:8px;margin:6px 0 2px}
+.ts-kami img{width:84px;height:84px;object-fit:contain;flex:none}
+.ts-say{position:relative;flex:1;background:#fff;border:1px solid var(--washi-d);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6;margin-bottom:18px}
+.ts-say:before{content:'';position:absolute;left:-7px;bottom:12px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.ts-say.pop{animation:pop .4s ease-out}
+.ts-nm{font-size:12px;color:var(--sumi-l);text-align:center;margin-bottom:8px}.ts-nm b{color:var(--shu-d);font-weight:700}
+.ts-pick{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
+.ts-pick button{width:44px;height:44px;border-radius:50%;border:2px solid var(--washi-d);background:var(--paper);padding:0;overflow:hidden}
+.ts-pick button.on{border-color:var(--shu)}.ts-pick img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#view-toishi .panel{position:relative;overflow:hidden}
+.ts-list p{font-size:13px;margin:0;padding:8px 2px;border-bottom:1px dashed var(--washi-d)}
+.ts-list small{color:var(--sumi-l);margin-right:6px}.ts-list i{font-style:normal;font-size:11px;background:#3f5a4d;color:#fff;border-radius:8px;padding:0 6px;margin-right:4px}
+.ts-list span{color:var(--kin-d,#8a6a10);margin-left:4px}
 .toishi-log summary{font-size:13px;color:var(--sumi-l);margin-top:10px}
 .toishi-log p{font-size:13px;margin:6px 0;border-bottom:1px dashed var(--washi-d);padding-bottom:4px}
 .toishi-log small{color:var(--sumi-l);margin-right:6px}
@@ -318,6 +331,20 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
   </section>
 
   <!-- 4. 御霊帳 -->
+  <!-- 砥石の帳 -->
+  <section id="view-toishi" class="view toishi">
+    <h2 class="h2">砥石の帳</h2>
+    <p class="h2-lead">嫌なことは、あなたを磨いてくれる砥石。<br>今日あったことを1行だけ書いて、<br>「ありがとう」に変えましょう。</p>
+    <div id="tsWho"></div>
+    <div class="panel">
+      <div class="seg"><button class="on" data-who="ev">嫌なことがあった</button><button data-who="per">人に言われた</button></div>
+      <input id="toishiIn" maxlength="60" placeholder="例：電車が遅れて遅刻した" enterkeyhint="done">
+      <button class="btn big" id="btnToishi">🪨 砥石に変える</button>
+      <div id="toishiOut"></div>
+    </div>
+    <div id="tsLog"></div>
+  </section>
+
   <section id="view-book" class="view">
     <h2 class="h2">御霊帳</h2>
     <p class="h2-lead">お迎えし、もてなし、お見送りした御霊様の記録です。</p>
@@ -391,7 +418,7 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
 <!-- 下部ナビ -->
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sumi);padding-bottom:env(safe-area-inset-bottom);z-index:20}
-.nav button{flex:1;border:none;background:none;color:#cfc6b6;padding:12px 0 10px;font-size:13px;letter-spacing:.02em;white-space:nowrap;position:relative;min-height:52px}
+.nav button{flex:1;border:none;background:none;color:#cfc6b6;padding:12px 0 10px;font-size:12px;letter-spacing:.02em;white-space:nowrap;position:relative;min-height:52px}
 .nav button.on{color:#fff;background:linear-gradient(180deg,#0000,#c0392b55);border-top:3px solid var(--shu)}
 .nav .num{display:inline-block;min-width:18px;font-size:11px;background:var(--shu);color:#fff;border-radius:9px;margin-left:4px;padding:0 5px}
 .nav .num.wait{background:var(--kin);color:#3b2c00}
@@ -399,6 +426,7 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
 <nav class="nav">
   <button id="navSeal" class="on">✍️ お迎え</button>
   <button id="navShrine">⛩ 境内<span class="num" id="navNum">0</span></button>
+  <button id="navToishi">🪨 砥石</button>
   <button id="navBook">📖 御霊帳</button>
   <button id="navEngi">📜 縁起</button>
 </nav>
@@ -513,6 +541,7 @@ img.own.m4{filter:drop-shadow(0 0 8px #fff3b0)}
    ========================================================= */
 const CONFIG = {
   API_ENDPOINT: '',
+  GOATCOUNTER: '',   // 例：'mitama' → https://mitama.goatcounter.com で人数と回数が見られる
   STORAGE_KEY: 'mitama-tensei-v1',
   ASSET: 'assets/'
 };
@@ -1065,14 +1094,17 @@ function show(view){
   $('#view-'+view).classList.add('active');
   $('#navSeal').classList.toggle('on',view==='seal'||view==='result');
   $('#navShrine').classList.toggle('on',view==='shrine');
+  $('#navToishi').classList.toggle('on',view==='toishi');
   $('#navBook').classList.toggle('on',view==='book');
   $('#navEngi').classList.toggle('on',view==='engi');
   if(view==='shrine') renderShrine(true);
   if(view==='book') renderBook();
+  if(view==='toishi') renderToishi();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 $('#navSeal').onclick=()=>show(current&&!current.enshrined?'result':'seal');
 $('#navShrine').onclick=()=>show('shrine');
+$('#navToishi').onclick=()=>show('toishi');
 $('#navBook').onclick=()=>show('book');
 $('#navEngi').onclick=()=>show('engi');
 function updateNav(){
@@ -1161,7 +1193,7 @@ function renderResult(){
 }
 $('#btnEnshrine').onclick=()=>{
   if(!current||current.enshrined) return;
-  current.enshrined=true; deities.unshift(current); selId=current.id; saveSel(); save(); updateNav(); playBell();
+  current.enshrined=true; deities.unshift(current); selId=current.id; saveSel(); save(); updateNav(); playBell(); track('omukae');
   toast('境内にお迎えしました'); show('shrine');
 };
 $('#btnAgain').onclick=()=>{current=null;ta.value='';ta.oninput();show('seal')};
@@ -1217,14 +1249,10 @@ function renderShrine(greet){
       <div class="next">おもてなし ${n}/${MAX_N}回　${full?'すっかり満足されました':`あと${MAX_N-n}回で満足して旅立ちます`}</div>
     </div>
 
-    <div class="panel toishi">
-      <div class="panel-h">砥石の帳<small>磨いてもらった ${d.toishi.length}回</small></div>
-      <p class="note">今日あった嫌なことを1行だけ。御霊様が「砥石」に言い換えてくれます。</p>
-      <div class="seg"><button class="on" data-who="ev">嫌なことがあった</button><button data-who="per">人に言われた</button></div>
-      <input id="toishiIn" maxlength="60" placeholder="例：電車が遅れて遅刻した" enterkeyhint="done">
-      <button class="btn big" id="btnToishi">🪨 砥石に変える</button>
-      <div id="toishiOut"></div>
-      ${d.toishi.length?`<details class="toishi-log"><summary>これまでの砥石</summary>${d.toishi.slice(-20).reverse().map(x=>`<p><small>${md(x.t)}</small>${x.who==='per'?'言われた：':''}「${esc(x.w)}」→ ありがとう</p>`).join('')}</details>`:''}
+    <div class="panel toishi-link">
+      <div class="panel-h">砥石の帳<small>ありがとう ${TLOG.length}回</small></div>
+      <p class="note">今日あった嫌なことを1行書いて「ありがとう」に変えると、今日のおもてなしになります。</p>
+      <button class="btn big" id="btnGoToishi">🪨 砥石の帳をひらく</button>
     </div>
 
     ${full?`
@@ -1276,11 +1304,7 @@ function renderShrine(greet){
 
   tabs.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{selId=b.dataset.sel;saveSel();talkCount=0;renderShrine(true)});
   $('#kamiBtn').onclick=()=>talk(d);
-  let who='ev';
-  g.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;g.querySelectorAll('[data-who]').forEach(x=>x.classList.toggle('on',x===b));
-    $('#toishiIn').placeholder=who==='per'?'例：仕事が遅いね':'例：電車が遅れて遅刻した'});
-  $('#btnToishi').onclick=()=>toishi(d,who);
-  $('#toishiIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toishi(d,who)}};
+  $('#btnGoToishi').onclick=()=>show('toishi');
   if(full) $('#btnDepart').onclick=()=>depart(d); else $('#btnOffer').onclick=()=>offer(d);
   $('#btnShot').onclick=()=>openShot(d);
   $('#btnToBook').onclick=()=>show('book');
@@ -1344,25 +1368,56 @@ function playChime(r){
 }
 
 /* ---------- おもてなし（お供え） ---------- */
-function toishi(d,who){
+/* ---------- 砥石の帳（タブ） ---------- */
+const TKEY='mitama-toishi-v1';
+let TLOG=[]; try{TLOG=JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){TLOG=[]}
+function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(TLOG.slice(-500)))}catch(e){}}
+let tsWhoMode='ev';
+function tsSay(t){const b=$('#tsSay'); if(b){b.textContent=t; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop')}}
+function renderToishi(){
+  const H=hosting(), d=H.length?migrate(selected()):null;
+  $('#tsWho').innerHTML=d?`
+    <div class="ts-kami">${kimg(d,rankOf(d.offerings))}<div class="ts-say" id="tsSay">${esc(voiceOf(d).wait.replace('おもてなし','嫌なこと').replace('お供え','嫌なこと'))}</div></div>
+    <div class="ts-nm">『${esc(d.kamiName)}』が聞いています${d.lastOffer!==today()&&d.offerings<MAX_N?'<br><b>ありがとうで、今日のおもてなしになります</b>':''}</div>
+    ${H.length>1?`<div class="ts-pick">${H.map(x=>`<button class="${x.id===d.id?'on':''}" data-ts="${x.id}" aria-label="${esc(x.kamiName)}">${kimg(x,rankOf(x.offerings))}</button>`).join('')}</div>`:''}`
+    :`<p class="note" style="text-align:center">御霊様をお迎えすると、御霊様が言い換えてくれます。<br>このままでも書けます。</p>`;
+  $('#tsWho').querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>{selId=b.dataset.ts;saveSel();renderToishi()});
+  const per=TLOG.filter(x=>x.who==='per').length;
+  $('#tsLog').innerHTML=TLOG.length?`
+    <div class="book-stats"><div><b>${TLOG.length}</b>回<small>ありがとう</small></div><div><b>${TLOG.length-per}</b>回<small>嫌なこと</small></div><div><b>${per}</b>回<small>人に言われた</small></div></div>
+    <h3 class="book-h">これまでの砥石</h3>
+    <div class="ts-list">${TLOG.slice(-30).reverse().map(x=>`<p><small>${md(x.t)}</small>${x.who==='per'?'<i>言われた</i>':''}「${esc(x.w)}」<span>→ ありがとう</span></p>`).join('')}</div>`:'';
+  $('#toishiOut').innerHTML='';
+}
+document.querySelectorAll('#view-toishi [data-who]').forEach(b=>b.onclick=()=>{
+  tsWhoMode=b.dataset.who; document.querySelectorAll('#view-toishi [data-who]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#toishiIn').placeholder=tsWhoMode==='per'?'例：仕事が遅いね':'例：電車が遅れて遅刻した'});
+$('#btnToishi').onclick=()=>toishi(tsWhoMode);
+$('#toishiIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();toishi(tsWhoMode)}};
+function toishi(who){
   const inp=$('#toishiIn'), w=inp.value.trim();
   if(!w){toast(who==='per'?'言われたことを1行書いてください':'嫌なことを1行書いてください');inp.focus();return}
   // 暴力やいじめ・ハラスメントは「砥石」にしない
   const sc=safetyCheck(w); if(sc!=='none'){showSafety(sc);return}
   if(['いじめ','イジメ','虐め','パワハラ','セクハラ','モラハラ','ハラスメント','無視され続け'].some(k=>w.includes(k))){showSafety('harm');return}
-  const V=voiceOf(d);
+  const d=hosting().length?selected():null, V=d?voiceOf(d):null;
   let ws=who==='per'?w.replace(/」?\s*(って|と)言われた。?$/,'').replace(/^「|」$/g,''):w;
   if(ws.length>24) ws=ws.slice(0,24)+'…';
   $('#toishiOut').innerHTML=`<div class="toishi-card">
       <p>${who==='per'?`「${esc(ws)}」<br>そう言ったあの人は、<br>身を削って、<b>わたしを磨いてくれた</b>砥石。`:`「${esc(ws)}」は、<br><b>わたしを磨いてくれる</b>砥石。`}</p>
       <button class="btn gold big" id="btnArigato">🙏 磨いてくれて、ありがとう</button></div>`;
-  say(who==='per'?V.per():V.evIn(ws)); playChime(rankOf(d.offerings));
+  if(V){tsSay(who==='per'?V.per():V.evIn(ws)); playChime(rankOf(d.offerings))}
   $('#btnArigato').onclick=()=>{
-    d.toishi.push({t:Date.now(),w,who}); if(d.toishi.length>100) d.toishi=d.toishi.slice(-100); save();
-    if(d.lastOffer!==today()&&d.offerings<MAX_N){offer(d,true);toast('「ありがとう」が、今日のおもてなしになりました');return}
-    playBell(); say(V.ari); burst($('#gFx'),14,{x:50,y:70,spread:24,rise:.5,dur:1.4});
-    $('#toishiOut').innerHTML='<p class="note" style="text-align:center">磨いてもらいました。ありがとう。</p>'; inp.value='';
-    setTimeout(()=>renderShrine(),2600);
+    TLOG.push({t:Date.now(),w,who,did:d?d.id:null}); saveT(); track('arigato');
+    if(d){d.toishi.push({t:Date.now(),w,who}); if(d.toishi.length>100) d.toishi=d.toishi.slice(-100); save()}
+    inp.value='';
+    const asOffer=d&&d.lastOffer!==today()&&d.offerings<MAX_N;
+    const cel=asOffer?offer(d,true):false; if(!asOffer) playBell();
+    renderToishi();
+    $('#toishiOut').innerHTML='<p class="note" style="text-align:center;margin-top:10px">磨いてもらいました。ありがとう。</p>';
+    if(V) tsSay(V.ari);
+    burst($('#view-toishi .panel'),14,{x:50,y:60,spread:30,rise:.5,dur:1.4});
+    if(asOffer&&!cel) toast('「ありがとう」が、今日のおもてなしになりました');
   };
 }
 function offer(d,byThanks){
@@ -1374,15 +1429,16 @@ function offer(d,byThanks){
   const n=d.offerings, ra=rankOf(n);
   const gainItems=ITEMS.filter(i=>i.need===n), gainTorii=TORII.filter(t=>t.need===n&&n>0);
   playBell();
-  const btn=$('#kamiBtn'); btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop');
-  burst($('#gFx'),18,{x:50,y:72,spread:26,rise:.6,dur:1.6});
-  say(byThanks?voiceOf(d).ari:pick(voiceOf(d).thanks));
+  const btn=$('#kamiBtn'); if(btn){btn.classList.remove('hop'); void btn.offsetWidth; btn.classList.add('hop')}
+  if($('#gFx')) burst($('#gFx'),18,{x:50,y:72,spread:26,rise:.6,dur:1.6});
+  if(!byThanks) say(pick(voiceOf(d).thanks));
   if(ra>rb||gainItems.length||gainTorii.length){
     setTimeout(()=>celebrate(d,rb,ra,gainItems,gainTorii),1300);
     setTimeout(()=>renderShrine(),1300);
+    return true;
   }else{
     setTimeout(()=>renderShrine(),1500);
-    toast('おもてなしが届きました。御霊様のご機嫌が少し良くなりました');
+    if(!byThanks) toast('おもてなしが届きました。御霊様のご機嫌が少し良くなりました');
   }
 }
 
@@ -1417,7 +1473,7 @@ function celebrate(d,rb,ra,items,toriis){
 
 /* ---------- お見送りの儀 ---------- */
 async function depart(d){
-  d.status='departed'; d.departedAt=Date.now(); save(); updateNav();
+  d.status='departed'; d.departedAt=Date.now(); save(); updateNav(); track('omiokuri');
   const o=$('#depart'), k=$('#dpKami'), sv=$('#dpSerif'), bl=$('#dpBless'), btn=$('#dpGoshuin'), bg=$('#dpBg');
   bg.dataset.fb=A('keidai-5.jpg'); delete bg.dataset.fbDone; bg.src=A('tabidachi.jpg');
   const [s,f]=kamiImg(d,5); k.dataset.fb=f; delete k.dataset.fbDone; k.src=s;
@@ -1446,7 +1502,7 @@ function renderBook(){
   const H=hosting(), D=departed();
   const blessings=D.map(d=>d.blessing);
   $('#bookList').innerHTML=`
-    <div class="book-stats"><div><b>${D.length}</b>柱<small>お見送り</small></div><div><b>${H.length}</b>柱<small>おもてなし中</small></div><div><b>${deities.reduce((a,x)=>a+(x.toishi||[]).length,0)}</b>回<small>ありがとう</small></div></div>
+    <div class="book-stats"><div><b>${D.length}</b>柱<small>お見送り</small></div><div><b>${H.length}</b>柱<small>おもてなし中</small></div><div><b>${TLOG.length}</b>回<small>ありがとう</small></div></div>
     ${blessings.length?`<div class="panel"><div class="panel-h">授かった福</div><div class="fuku">${blessings.map(b=>`<span>${esc(b)}</span>`).join('')}</div></div>`:''}
     <h3 class="book-h">いま境内でおもてなし中</h3>
     ${H.length?H.map(d=>`<button class="bcard host" data-open="${d.id}">${kimg(d,rankOf(d.offerings))}
@@ -1576,9 +1632,19 @@ $('#btnSave').onclick=()=>{
 };
 $('#btnX').onclick=()=>window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shot.text),'_blank','noopener');
 
+/* ---------- 利用者カウント ---------- */
+// 数えるのは「来た人数」と「お迎え・ありがとう・お見送りの回数」だけ。悩みや書いた文は送らない
+function track(ev){if(!CONFIG.GOATCOUNTER)return;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event/'+ev,title:ev,event:true})}catch(e){}}
+if(CONFIG.GOATCOUNTER&&/github\.io$/.test(location.hostname)){
+  const sc=document.createElement('script'); sc.async=true; sc.src='https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter=`https://${CONFIG.GOATCOUNTER}.goatcounter.com/count`; document.head.appendChild(sc);
+  const f=document.querySelector('footer'); if(f) f.insertAdjacentHTML('beforeend','<br>利用人数を数えるため回数だけ記録しています（書いた内容は送りません）');
+}
+
 /* ---------- 起動 ---------- */
 $('#testMode').onchange=()=>renderShrine();
 deities.forEach(migrate); save();
+if(!TLOG.length){deities.forEach(d=>(d.toishi||[]).forEach(x=>TLOG.push({...x,did:d.id}))); TLOG.sort((a,b)=>a.t-b.t); if(TLOG.length) saveT()}
 updateNav();
 if(hosting().length) preload([A(`keidai-${rankOf(selected().offerings)}.jpg`)]);
 }
