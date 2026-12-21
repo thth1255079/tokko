@@ -1217,7 +1217,7 @@ function renderResult(){
         <dt>分類</dt><dd>${catOf(d).name}</dd>
       </dl>
       <div class="bless togi"><small>この御霊様が磨いてくれているもの</small><b>あなたの${esc(d.togi)}</b>
-        <p>居心地がいいから、そばにいます。邪魔をしてくるのは、あなたを磨く砥石だから。</p></div>
+        <p>離れないのは、あなたのそばが心地いいから。<br>つまずかせるのは、あなたに光ってほしいから。</p></div>
       <div class="bless"><small>満足して旅立つとき、置いていく福</small><b>${esc(d.blessing)}</b></div>
       <div class="item"><h4>毎日のおもてなし作法</h4><ul>${d.sahou.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
       <p class="note" style="margin-top:12px">追い払うのでも、閉じ込めるのでもなく。境内で毎日もてなすと、御霊様は少しずつご機嫌になり、${MAX_N}回で満足して、福を置いて旅立っていきます。</p>
