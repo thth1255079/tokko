@@ -1,6 +1,28 @@
 {
-  "generated_at": "2026-12-21T20:53:01",
+  "generated_at": "2026-12-22T18:53:22",
   "quakes": [
+    {
+      "time": "2026/12/22 21:01:00",
+      "place": "茨城県南部",
+      "mag": 3.3,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 31.68,
+      "dir16": "NNE",
+      "distance_km": 167.8,
+      "matches": []
+    },
+    {
+      "time": "2026/12/22 18:11:00",
+      "place": "熊本県熊本地方",
+      "mag": 3.2,
+      "depth": 10.0,
+      "max_scale": "2",
+      "bearing": 253.31,
+      "dir16": "WSW",
+      "distance_km": 823.5,
+      "matches": []
+    },
     {
       "time": "2026/12/22 03:56:00",
       "place": "鳥島近海",
@@ -1096,28 +1118,6 @@
       "bearing": 26.36,
       "dir16": "NNE",
       "distance_km": 648.5,
-      "matches": []
-    },
-    {
-      "time": "2026/12/09 04:30:00",
-      "place": "熊本県熊本地方",
-      "mag": 2.3,
-      "depth": 0.0,
-      "max_scale": "1",
-      "bearing": 253.31,
-      "dir16": "WSW",
-      "distance_km": 823.5,
-      "matches": []
-    },
-    {
-      "time": "2026/12/08 17:01:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.5,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.83,
-      "dir16": "WSW",
-      "distance_km": 836.3,
       "matches": []
     }
   ]
