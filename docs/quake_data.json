@@ -1,6 +1,50 @@
 {
-  "generated_at": "2026-12-22T18:53:22",
+  "generated_at": "2026-12-23T18:46:21",
   "quakes": [
+    {
+      "time": "2026/12/24 00:11:00",
+      "place": "茨城県沖",
+      "mag": 3.0,
+      "depth": 50.0,
+      "max_scale": "1",
+      "bearing": 41.73,
+      "dir16": "NE",
+      "distance_km": 252.4,
+      "matches": []
+    },
+    {
+      "time": "2026/12/23 22:03:00",
+      "place": "トカラ列島近海",
+      "mag": 2.0,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 238.2,
+      "dir16": "WSW",
+      "distance_km": 1085.2,
+      "matches": []
+    },
+    {
+      "time": "2026/12/23 22:01:00",
+      "place": "トカラ列島近海",
+      "mag": 2.2,
+      "depth": 20.0,
+      "max_scale": "1",
+      "bearing": 238.2,
+      "dir16": "WSW",
+      "distance_km": 1085.2,
+      "matches": []
+    },
+    {
+      "time": "2026/12/23 21:27:00",
+      "place": "福島県会津",
+      "mag": 1.8,
+      "depth": 0.0,
+      "max_scale": "1",
+      "bearing": 8.34,
+      "dir16": "N",
+      "distance_km": 233.8,
+      "matches": []
+    },
     {
       "time": "2026/12/22 21:01:00",
       "place": "茨城県南部",
@@ -1074,50 +1118,6 @@
       "bearing": 324.9,
       "dir16": "NW",
       "distance_km": 325.9,
-      "matches": []
-    },
-    {
-      "time": "2026/12/09 23:12:00",
-      "place": "宮古島近海",
-      "mag": 3.4,
-      "depth": 40.0,
-      "max_scale": "1",
-      "bearing": 233.16,
-      "dir16": "SW",
-      "distance_km": 1763.5,
-      "matches": []
-    },
-    {
-      "time": "2026/12/09 20:34:00",
-      "place": "石川県能登地方",
-      "mag": 3.1,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 323.71,
-      "dir16": "NW",
-      "distance_km": 317.0,
-      "matches": []
-    },
-    {
-      "time": "2026/12/09 18:10:00",
-      "place": "熊本県天草・芦北地方",
-      "mag": 2.6,
-      "depth": 10.0,
-      "max_scale": "1",
-      "bearing": 252.83,
-      "dir16": "WSW",
-      "distance_km": 836.3,
-      "matches": []
-    },
-    {
-      "time": "2026/12/09 05:42:00",
-      "place": "岩手県沖",
-      "mag": 4.0,
-      "depth": 40.0,
-      "max_scale": "1",
-      "bearing": 26.36,
-      "dir16": "NNE",
-      "distance_km": 648.5,
       "matches": []
     }
   ]
