@@ -12064,5 +12064,862 @@ window.URA_VOICE = {
 "h": "ありがとうございました。チャンネ",
 "c": "VOICEVOX:玄野武宏"
 }
+},
+"seoritsu": {
+"0": {
+"f": "seoritsu/kato/0000-vve0703c977c.mp3",
+"h": "どうも、藤原の一味、カトウです。",
+"c": "VOICEVOX:玄野武宏"
+},
+"1": {
+"f": "seoritsu/kato/0001-vvc07209432f.mp3",
+"h": "熊楠先生だったら、これをどう考え",
+"c": "VOICEVOX:玄野武宏"
+},
+"2": {
+"f": "seoritsu/kato/0002-vvb29b6a1b94.mp3",
+"h": "前回の最後、覚えてます?",
+"c": "VOICEVOX:玄野武宏"
+},
+"3": {
+"f": "seoritsu/bikuni/0003-vved76d9fe49.mp3",
+"h": "荒祭宮ですよね。伊勢で一番格の高",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"4": {
+"f": "seoritsu/kato/0004-vve532ff7aff.mp3",
+"h": "はい。その名前が、**瀬織津姫*",
+"c": "VOICEVOX:玄野武宏"
+},
+"5": {
+"f": "seoritsu/bikuni/0005-vv81b05eba3c.mp3",
+"h": "聞いたことはあるんですけど、どん",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"6": {
+"f": "seoritsu/kato/0006-vv935bce998a.mp3",
+"h": "ですよね。じゃあ、大晦日に何があ",
+"c": "VOICEVOX:玄野武宏"
+},
+"7": {
+"f": "seoritsu/bikuni/0007-vve370beb2e1.mp3",
+"h": "大晦日……紅白?",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"8": {
+"f": "seoritsu/kato/0008-vv92990e6fdc.mp3",
+"h": "神社のほうです。全国の神社で、*",
+"c": "VOICEVOX:玄野武宏"
+},
+"9": {
+"f": "seoritsu/bikuni/0009-vv530813e8a4.mp3",
+"h": "あ、茅の輪をくぐるやつ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"10": {
+"f": "seoritsu/kato/0010-vvaa70a7e032.mp3",
+"h": "そう。そこで神職が読み上げる**",
+"c": "VOICEVOX:玄野武宏"
+},
+"11": {
+"f": "seoritsu/bikuni/0011-vve866bba6f0.mp3",
+"h": "いい神様じゃないですか。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"12": {
+"f": "seoritsu/kato/0012-vv50402ea093.mp3",
+"h": "いい神様なんです。ところが、**",
+"c": "VOICEVOX:玄野武宏"
+},
+"13": {
+"f": "seoritsu/bikuni/0013-vv204196bfb4.mp3",
+"h": "もう一つ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"14": {
+"f": "seoritsu/kato/0014-vvf9cbec7501.mp3",
+"h": "世の中のあらゆる禍いを起こす神、",
+"c": "VOICEVOX:玄野武宏"
+},
+"15": {
+"f": "seoritsu/bikuni/0015-vv81c482f46c.mp3",
+"h": "……え、正反対じゃないですか。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"16": {
+"f": "seoritsu/kato/0016-vv4f2db60637.mp3",
+"h": "一見、正反対に見えますよね。で、",
+"c": "VOICEVOX:玄野武宏"
+},
+"17": {
+"f": "seoritsu/bikuni/0017-vve619a4349d.mp3",
+"h": "なってる?",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"18": {
+"f": "seoritsu/kato/0018-vv313bd8e498.mp3",
+"h": "**調べたら、宣長が最初じゃなか",
+"c": "VOICEVOX:玄野武宏"
+},
+"19": {
+"f": "seoritsu/kato/0019-vv3c9515be1f.mp3",
+"h": "まず、大祓詞の中で瀬織津姫が何を",
+"c": "VOICEVOX:玄野武宏"
+},
+"20": {
+"f": "seoritsu/bikuni/0020-vv070021866f.mp3",
+"h": "リレー。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"21": {
+"f": "seoritsu/kato/0021-vv8b9345130f.mp3",
+"h": "一番手が、**瀬織津比売**。山",
+"c": "VOICEVOX:玄野武宏"
+},
+"22": {
+"f": "seoritsu/bikuni/0022-vva3451af7d5.mp3",
+"h": "川から海へ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"23": {
+"f": "seoritsu/kato/0023-vv522586f4d9.mp3",
+"h": "二番手が、**速開都比売**。潮",
+"c": "VOICEVOX:玄野武宏"
+},
+"24": {
+"f": "seoritsu/bikuni/0024-vv25646b1b94.mp3",
+"h": "呑み込む。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"25": {
+"f": "seoritsu/kato/0025-vve9a3822932.mp3",
+"h": "三番手が、**気吹戸主**。気吹",
+"c": "VOICEVOX:玄野武宏"
+},
+"26": {
+"f": "seoritsu/bikuni/0026-vv5ab4111031.mp3",
+"h": "吹き飛ばした。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"27": {
+"f": "seoritsu/kato/0027-vvbfeb4ec79c.mp3",
+"h": "そして最後が、**速佐須良比売*",
+"c": "VOICEVOX:玄野武宏"
+},
+"28": {
+"f": "seoritsu/bikuni/0028-vva17308e63b.mp3",
+"h": "……最後は、消しちゃうんだ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"29": {
+"f": "seoritsu/kato/0029-vv0d96dbf032.mp3",
+"h": "跡形もなく。これで一年分の罪穢れ",
+"c": "VOICEVOX:玄野武宏"
+},
+"30": {
+"f": "seoritsu/bikuni/0030-vvee28ba8b44.mp3",
+"h": "すごくよくできてますね。川、海、",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"31": {
+"f": "seoritsu/kato/0031-vvbfe4f384f9.mp3",
+"h": "水の流れそのものなんですよ。で、",
+"c": "VOICEVOX:玄野武宏"
+},
+"32": {
+"f": "seoritsu/kato/0032-vv047b713323.mp3",
+"h": "この四柱、古事記や日本書紀には出",
+"c": "VOICEVOX:玄野武宏"
+},
+"33": {
+"f": "seoritsu/bikuni/0033-vv0e4721c481.mp3",
+"h": "出てくるんじゃないんですか。神社",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"34": {
+"f": "seoritsu/kato/0034-vvb43e53592c.mp3",
+"h": "**名前が記紀に出てくるのは、一",
+"c": "VOICEVOX:玄野武宏"
+},
+"35": {
+"f": "seoritsu/bikuni/0035-vv3f06bcebe2.mp3",
+"h": "一柱!?",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"36": {
+"f": "seoritsu/kato/0036-vv614d1ca4ad.mp3",
+"h": "速開都比売。古事記の神生みの場面",
+"c": "VOICEVOX:玄野武宏"
+},
+"37": {
+"f": "seoritsu/bikuni/0037-vv64ab746bd0.mp3",
+"h": "残りの三柱は。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"38": {
+"f": "seoritsu/kato/0038-vv77d7a7fd3a.mp3",
+"h": "**記紀のどこにもいない**。瀬",
+"c": "VOICEVOX:玄野武宏"
+},
+"39": {
+"f": "seoritsu/bikuni/0039-vv973cbf9f80.mp3",
+"h": "祝詞の中にしか、いない神様。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"40": {
+"f": "seoritsu/kato/0040-vvd03f745f9e.mp3",
+"h": "そうなんです。ここで問題が生まれ",
+"c": "VOICEVOX:玄野武宏"
+},
+"41": {
+"f": "seoritsu/bikuni/0041-vvd6a1c4790b.mp3",
+"h": "居場所がない。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"42": {
+"f": "seoritsu/kato/0042-vve01cf852c7.mp3",
+"h": "居場所がない。で、この問いに最初",
+"c": "VOICEVOX:玄野武宏"
+},
+"43": {
+"f": "seoritsu/kato/0043-vvc0898a3a1c.mp3",
+"h": "鎌倉時代にできたとされる、伊勢神",
+"c": "VOICEVOX:玄野武宏"
+},
+"44": {
+"f": "seoritsu/bikuni/0044-vv6bb43b95c7.mp3",
+"h": "やまとひめ……伊勢に天照大神を運",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"45": {
+"f": "seoritsu/kato/0045-vv0978cd0a1e.mp3",
+"h": "そうです。その名前を冠した本です",
+"c": "VOICEVOX:玄野武宏"
+},
+"46": {
+"f": "seoritsu/bikuni/0046-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"47": {
+"f": "seoritsu/kato/0047-vv8a3feb7868.mp3",
+"h": "原文は漢文なので、意味で読みます",
+"c": "VOICEVOX:玄野武宏"
+},
+"48": {
+"f": "seoritsu/bikuni/0048-vvc4d3197ab6.mp3",
+"h": "……ちょっと待ってください。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"49": {
+"f": "seoritsu/kato/0049-vvab88884d68.mp3",
+"h": "はい。",
+"c": "VOICEVOX:玄野武宏"
+},
+"50": {
+"f": "seoritsu/bikuni/0050-vvf4344bd8bc.mp3",
+"h": "一つの文の中に、名前が三つ出てき",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"51": {
+"f": "seoritsu/kato/0051-vvdecfe4832d.mp3",
+"h": "出てきました。**天照大神の荒魂",
+"c": "VOICEVOX:玄野武宏"
+},
+"52": {
+"f": "seoritsu/bikuni/0052-vv28d063b1ad.mp3",
+"h": "八十枉津日神って。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"53": {
+"f": "seoritsu/kato/0053-vvf248cbf533.mp3",
+"h": "八十禍津日神のことです。字が違う",
+"c": "VOICEVOX:玄野武宏"
+},
+"54": {
+"f": "seoritsu/bikuni/0054-vv3eaf7ccb0a.mp3",
+"h": "禍の神と、祓の神と、アマテラスの",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"55": {
+"f": "seoritsu/kato/0055-vvb592dd3d49.mp3",
+"h": "**ここで、一つに結ばれてる**",
+"c": "VOICEVOX:玄野武宏"
+},
+"56": {
+"f": "seoritsu/bikuni/0056-vvad068d588d.mp3",
+"h": "前回の荒祭宮の話が、ここにつなが",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"57": {
+"f": "seoritsu/kato/0057-vv02d2d03293.mp3",
+"h": "つながります。ただ、これは鎌倉時",
+"c": "VOICEVOX:玄野武宏"
+},
+"58": {
+"f": "seoritsu/kato/0058-vvf9a186b62e.mp3",
+"h": "同じころの本がもう一つあります。",
+"c": "VOICEVOX:玄野武宏"
+},
+"59": {
+"f": "seoritsu/bikuni/0059-vvf27e6ec2d6.mp3",
+"h": "なかとみの、はらえ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"60": {
+"f": "seoritsu/kato/0060-vvff717c558f.mp3",
+"h": "大祓詞の解説書ですね。こっちも、",
+"c": "VOICEVOX:玄野武宏"
+},
+"61": {
+"f": "seoritsu/bikuni/0061-vv1319ca5b59.mp3",
+"h": "同じことを言ってる。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"62": {
+"f": "seoritsu/kato/0062-vvddc6bbf42d.mp3",
+"h": "同じです。しかもこの本、もう一つ",
+"c": "VOICEVOX:玄野武宏"
+},
+"63": {
+"f": "seoritsu/bikuni/0063-vvefc4945490.mp3",
+"h": "えんま……閻魔さま!?",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"64": {
+"f": "seoritsu/kato/0064-vve0910e13f3.mp3",
+"h": "閻魔さまです。仏教の、あの世の裁",
+"c": "VOICEVOX:玄野武宏"
+},
+"65": {
+"f": "seoritsu/bikuni/0065-vv68d5aceb2e.mp3",
+"h": "神道の神様の話に、閻魔さままで入",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"66": {
+"f": "seoritsu/kato/0066-vva5a1c4bc01.mp3",
+"h": "ここを抜きにして、瀬織津姫と禍津",
+"c": "VOICEVOX:玄野武宏"
+},
+"67": {
+"f": "seoritsu/bikuni/0067-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"68": {
+"f": "seoritsu/kato/0068-vv993685b6e8.mp3",
+"h": "で、もう一つ、大事なところがあっ",
+"c": "VOICEVOX:玄野武宏"
+},
+"69": {
+"f": "seoritsu/bikuni/0069-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"70": {
+"f": "seoritsu/kato/0070-vvba8df830ee.mp3",
+"h": "『中臣祓訓解』は、この神を**「",
+"c": "VOICEVOX:玄野武宏"
+},
+"71": {
+"f": "seoritsu/bikuni/0071-vv2771601ba3.mp3",
+"h": "除く。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"72": {
+"f": "seoritsu/kato/0072-vv9f54116d23.mp3",
+"h": "禍津日神と同じ神なのに、禍を起こ",
+"c": "VOICEVOX:玄野武宏"
+},
+"73": {
+"f": "seoritsu/bikuni/0073-vvaa3c682406.mp3",
+"h": "……あ、祓の神様だから。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"74": {
+"f": "seoritsu/kato/0074-vv8ea5776c00.mp3",
+"h": "そう。中世の神道家にとって、瀬織",
+"c": "VOICEVOX:玄野武宏"
+},
+"75": {
+"f": "seoritsu/bikuni/0075-vvc4f0c7fe12.mp3",
+"h": "毒をもって毒を制す、みたいな。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"76": {
+"f": "seoritsu/kato/0076-vvb8fed88f5a.mp3",
+"h": "そういう感覚に近いのかもしれませ",
+"c": "VOICEVOX:玄野武宏"
+},
+"77": {
+"f": "seoritsu/kato/0077-vvdd073b663c.mp3",
+"h": "じゃあ江戸時代。本居宣長です。",
+"c": "VOICEVOX:玄野武宏"
+},
+"78": {
+"f": "seoritsu/bikuni/0078-vvf54777e49f.mp3",
+"h": "古事記を読み解いた人。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"79": {
+"f": "seoritsu/kato/0079-vv64afa4e87b.mp3",
+"h": "そう。『古事記伝』という、古事記",
+"c": "VOICEVOX:玄野武宏"
+},
+"80": {
+"f": "seoritsu/bikuni/0080-vv1a46bc1d09.mp3",
+"h": "禊って、イザナギが黄泉の国から帰",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"81": {
+"f": "seoritsu/kato/0081-vvebc6d1cbea.mp3",
+"h": "そうです。古事記はこう書いてます",
+"c": "VOICEVOX:玄野武宏"
+},
+"82": {
+"f": "seoritsu/bikuni/0082-vvee6929f522.mp3",
+"h": "真ん中の瀬に、降りた。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"83": {
+"f": "seoritsu/kato/0083-vv2fe4c4b14e.mp3",
+"h": "黄泉の国の穢れが、洗い流されて、",
+"c": "VOICEVOX:玄野武宏"
+},
+"84": {
+"f": "seoritsu/bikuni/0084-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"85": {
+"f": "seoritsu/kato/0085-vv44f9d07622.mp3",
+"h": "「大祓詞に言う瀬織津比咩は、この",
+"c": "VOICEVOX:玄野武宏"
+},
+"86": {
+"f": "seoritsu/bikuni/0086-vv1d3deafee7.mp3",
+"h": "せおり……**瀬に、降りる**。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"87": {
+"f": "seoritsu/kato/0087-vvecefb0138c.mp3",
+"h": "そう。**セオリツ**の「セオリ",
+"c": "VOICEVOX:玄野武宏"
+},
+"88": {
+"f": "seoritsu/bikuni/0088-vvf01c36ed0a.mp3",
+"h": "うわ、きれいにはまる。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"89": {
+"f": "seoritsu/kato/0089-vvbcdfd1eb9f.mp3",
+"h": "はまるんですよ。で、面白いのがこ",
+"c": "VOICEVOX:玄野武宏"
+},
+"90": {
+"f": "seoritsu/bikuni/0090-vvc28cc3f3b8.mp3",
+"h": "偽物扱い。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"91": {
+"f": "seoritsu/kato/0091-vv54c2fdf902.mp3",
+"h": "偽物扱い。なのに、荒魂とする説に",
+"c": "VOICEVOX:玄野武宏"
+},
+"92": {
+"f": "seoritsu/bikuni/0092-vvda4a718b79.mp3",
+"h": "本は信じないけど、中身には理由が",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"93": {
+"f": "seoritsu/kato/0093-vvb82f4481a2.mp3",
+"h": "そう。信じた、とまでは言ってない",
+"c": "VOICEVOX:玄野武宏"
+},
+"94": {
+"f": "seoritsu/kato/0094-vvffabfe4a5f.mp3",
+"h": "じゃあ宣長は、受け継いで何をした",
+"c": "VOICEVOX:玄野武宏"
+},
+"95": {
+"f": "seoritsu/bikuni/0095-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"96": {
+"f": "seoritsu/kato/0096-vv70e084f5ff.mp3",
+"h": "一つ目。**根拠を、古事記の本文",
+"c": "VOICEVOX:玄野武宏"
+},
+"97": {
+"f": "seoritsu/bikuni/0097-vv9fdf6bbca1.mp3",
+"h": "あ、偽書は使わずに。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"98": {
+"f": "seoritsu/kato/0098-vvfa670d18b3.mp3",
+"h": "そう。中世の本は偽書として退ける",
+"c": "VOICEVOX:玄野武宏"
+},
+"99": {
+"f": "seoritsu/bikuni/0099-vvaeb883e77a.mp3",
+"h": "出典を、自分で作り直した。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"100": {
+"f": "seoritsu/kato/0100-vvb8c25fd9f6.mp3",
+"h": "言い方を変えればそうです。で、二",
+"c": "VOICEVOX:玄野武宏"
+},
+"101": {
+"f": "seoritsu/bikuni/0101-vv7f0ae110dc.mp3",
+"h": "ひっくり返した?",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"102": {
+"f": "seoritsu/kato/0102-vv9b058ee966.mp3",
+"h": "宣長は禍津日神について、はっきり",
+"c": "VOICEVOX:玄野武宏"
+},
+"103": {
+"f": "seoritsu/bikuni/0103-vv64d6a02c0c.mp3",
+"h": "禍いを、なさる。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"104": {
+"f": "seoritsu/kato/0104-vvd7e3ef99e4.mp3",
+"h": "**なす**神。起こす側です。",
+"c": "VOICEVOX:玄野武宏"
+},
+"105": {
+"f": "seoritsu/bikuni/0105-vvaabc585446.mp3",
+"h": "……中世のほうは「除く神」でした",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"106": {
+"f": "seoritsu/kato/0106-vvc432a79b3e.mp3",
+"h": "そうです。で、その禍津日神と瀬織",
+"c": "VOICEVOX:玄野武宏"
+},
+"107": {
+"f": "seoritsu/bikuni/0107-vv90419a4248.mp3",
+"h": "違うんですか。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"108": {
+"f": "seoritsu/kato/0108-vvb70dd76a64.mp3",
+"h": "原典を見ると、そう言い切れないん",
+"c": "VOICEVOX:玄野武宏"
+},
+"109": {
+"f": "seoritsu/bikuni/0109-vv483be55c8e.mp3",
+"h": "あ、祓の神様のままなんだ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"110": {
+"f": "seoritsu/kato/0110-vv97cc00198c.mp3",
+"h": "そう。性格を逆にしたんじゃない。",
+"c": "VOICEVOX:玄野武宏"
+},
+"111": {
+"f": "seoritsu/bikuni/0111-vv92f354fa44.mp3",
+"h": "中世の「禍の名前を持って、禍を取",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"112": {
+"f": "seoritsu/kato/0112-vvd0c450047c.mp3",
+"h": "根っこは近いのかもしれません。つ",
+"c": "VOICEVOX:玄野武宏"
+},
+"113": {
+"f": "seoritsu/bikuni/0113-vv8b27844e9b.mp3",
+"h": "でも、なんでそんなことしたんです",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"114": {
+"f": "seoritsu/kato/0114-vv818effb9bd.mp3",
+"h": "そこです。手がかりは、古事記で*",
+"c": "VOICEVOX:玄野武宏"
+},
+"115": {
+"f": "seoritsu/bikuni/0115-vv0cc7695581.mp3",
+"h": "次に。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"116": {
+"f": "seoritsu/kato/0116-vvb5799637cf.mp3",
+"h": "禍津日神が生まれた、すぐ後。その",
+"c": "VOICEVOX:玄野武宏"
+},
+"117": {
+"f": "seoritsu/bikuni/0117-vv908cb91ccd.mp3",
+"h": "直す神。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"118": {
+"f": "seoritsu/kato/0118-vv944c03c1e5.mp3",
+"h": "禍と、直しが、**ひと続きの出来",
+"c": "VOICEVOX:玄野武宏"
+},
+"119": {
+"f": "seoritsu/bikuni/0119-vv6c1f22161a.mp3",
+"h": "どう置いたんですか。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"120": {
+"f": "seoritsu/kato/0120-vvd40b7b5751.mp3",
+"h": "瀬織津比売が、**八十禍津日神*",
+"c": "VOICEVOX:玄野武宏"
+},
+"121": {
+"f": "seoritsu/bikuni/0121-vve546f0d2c4.mp3",
+"h": "すせりびめ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"122": {
+"f": "seoritsu/kato/0122-vv218a2c7794.mp3",
+"h": "根の国に住む、スサノオの娘です。",
+"c": "VOICEVOX:玄野武宏"
+},
+"123": {
+"f": "seoritsu/bikuni/0123-vv2eaaed9c2e.mp3",
+"h": "……あ、そう並べると。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"124": {
+"f": "seoritsu/kato/0124-vvf199a590d1.mp3",
+"h": "気づきました?",
+"c": "VOICEVOX:玄野武宏"
+},
+"125": {
+"f": "seoritsu/bikuni/0125-vvdb9083037c.mp3",
+"h": "**善い神様が悪いものをやっつけ",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"126": {
+"f": "seoritsu/kato/0126-vv8791300ed9.mp3",
+"h": "**そこなんです**。禍の力その",
+"c": "VOICEVOX:玄野武宏"
+},
+"127": {
+"f": "seoritsu/bikuni/0127-vvbd057a390b.mp3",
+"h": "悪者がいない。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"128": {
+"f": "seoritsu/kato/0128-vv844e327ac3.mp3",
+"h": "宣長の考えでは、禍は人の行いの善",
+"c": "VOICEVOX:玄野武宏"
+},
+"129": {
+"f": "seoritsu/bikuni/0129-vva481852f9d.mp3",
+"h": "責めないで、送る。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"130": {
+"f": "seoritsu/kato/0130-vvf7148657c5.mp3",
+"h": "宣長は、禊祓は身の汚れを清めるわ",
+"c": "VOICEVOX:玄野武宏"
+},
+"131": {
+"f": "seoritsu/kato/0131-vv950fc0d5f4.mp3",
+"h": "最後に、一つだけ。",
+"c": "VOICEVOX:玄野武宏"
+},
+"132": {
+"f": "seoritsu/bikuni/0132-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"133": {
+"f": "seoritsu/kato/0133-vvc5f2148cde.mp3",
+"h": "石川県の金沢市、別所町に、**瀬",
+"c": "VOICEVOX:玄野武宏"
+},
+"134": {
+"f": "seoritsu/bikuni/0134-vv7b3514fef7.mp3",
+"h": "そのままの名前だ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"135": {
+"f": "seoritsu/kato/0135-vve44ae44d2f.mp3",
+"h": "そのままです。ところが、祭神の名",
+"c": "VOICEVOX:玄野武宏"
+},
+"136": {
+"f": "seoritsu/bikuni/0136-vvddbe46d60b.mp3",
+"h": "社の名前は瀬織津姫なのに、神様の",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"137": {
+"f": "seoritsu/kato/0137-vv17c0fea71a.mp3",
+"h": "中世の同体説か、宣長から後の国学",
+"c": "VOICEVOX:玄野武宏"
+},
+"138": {
+"f": "seoritsu/kato/0138-vva489b692b4.mp3",
+"h": "整理します。",
+"c": "VOICEVOX:玄野武宏"
+},
+"139": {
+"f": "seoritsu/bikuni/0139-vvcd414bc442.mp3",
+"h": "お願いします。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"140": {
+"f": "seoritsu/kato/0140-vv2c4cf92a45.mp3",
+"h": "一、大祓詞の四柱は、川から海、風",
+"c": "VOICEVOX:玄野武宏"
+},
+"141": {
+"f": "seoritsu/bikuni/0141-vv395224247e.mp3",
+"h": "三柱は、祝詞の中だけ。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"142": {
+"f": "seoritsu/kato/0142-vv770c1baf5b.mp3",
+"h": "二、鎌倉時代の『倭姫命世記』が、",
+"c": "VOICEVOX:玄野武宏"
+},
+"143": {
+"f": "seoritsu/bikuni/0143-vv0b7fbed745.mp3",
+"h": "宣長より五百年前。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"144": {
+"f": "seoritsu/kato/0144-vvf6da716e97.mp3",
+"h": "三、同じころの『中臣祓訓解』は、",
+"c": "VOICEVOX:玄野武宏"
+},
+"145": {
+"f": "seoritsu/bikuni/0145-vve3388b22df.mp3",
+"h": "禍を取る側。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"146": {
+"f": "seoritsu/kato/0146-vvf44ad996f2.mp3",
+"h": "四、宣長は古い伝承があったかもし",
+"c": "VOICEVOX:玄野武宏"
+},
+"147": {
+"f": "seoritsu/bikuni/0147-vvd48cedf327.mp3",
+"h": "ひっくり返したわけじゃない。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"148": {
+"f": "seoritsu/kato/0148-vvce7019c415.mp3",
+"h": "五、宣長は祓戸の四柱を、禍から直",
+"c": "VOICEVOX:玄野武宏"
+},
+"149": {
+"f": "seoritsu/bikuni/0149-vv3cc3ebd486.mp3",
+"h": "悪者がいない祓。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"150": {
+"f": "seoritsu/kato/0150-vv8e09e8a60a.mp3",
+"h": "で、ここは言っておかないといけな",
+"c": "VOICEVOX:玄野武宏"
+},
+"151": {
+"f": "seoritsu/bikuni/0151-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"152": {
+"f": "seoritsu/kato/0152-vv9d613f1254.mp3",
+"h": "宣長の読みは鮮やかです。でも、*",
+"c": "VOICEVOX:玄野武宏"
+},
+"153": {
+"f": "seoritsu/bikuni/0153-vv2936d3d0be.mp3",
+"h": "なんでですか。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"154": {
+"f": "seoritsu/kato/0154-vv39b8169493.mp3",
+"h": "宣長の根拠は、神名の読みと、場面",
+"c": "VOICEVOX:玄野武宏"
+},
+"155": {
+"f": "seoritsu/bikuni/0155-vvd4780db026.mp3",
+"h": "じゃあ、三つの名前がいつ、なんで",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"156": {
+"f": "seoritsu/kato/0156-vv5a252850b8.mp3",
+"h": "**まだ分かってない**。それに",
+"c": "VOICEVOX:玄野武宏"
+},
+"157": {
+"f": "seoritsu/bikuni/0157-vva25d33aed4.mp3",
+"h": "まとめすぎると、消えちゃう。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"158": {
+"f": "seoritsu/kato/0158-vve5db641873.mp3",
+"h": "そう。だから、残る問いはこれです",
+"c": "VOICEVOX:玄野武宏"
+},
+"159": {
+"f": "seoritsu/bikuni/0159-vv2ae64fb40c.mp3",
+"h": "……アマテラスの荒魂の宮。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"160": {
+"f": "seoritsu/kato/0160-vv23ab1e0385.mp3",
+"h": "そうなんです。**消さずに、重ね",
+"c": "VOICEVOX:玄野武宏"
+},
+"161": {
+"f": "seoritsu/bikuni/0161-vv46db6e3044.mp3",
+"h": "……いつものやつですね。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"162": {
+"f": "seoritsu/kato/0162-vvfb898d98d4.mp3",
+"h": "いつものやつです。荒祭宮の話は、",
+"c": "VOICEVOX:玄野武宏"
+},
+"163": {
+"f": "seoritsu/bikuni/0163-vv6b89de6775.mp3",
+"h": "預かりました。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"164": {
+"f": "seoritsu/kato/0164-vvd20f6b2480.mp3",
+"h": "で、次回です。",
+"c": "VOICEVOX:玄野武宏"
+},
+"165": {
+"f": "seoritsu/bikuni/0165-vv5ca544ca47.mp3",
+"h": "はい。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"166": {
+"f": "seoritsu/kato/0166-vv49c183e99d.mp3",
+"h": "今日、「禍を責めずに、送る」って",
+"c": "VOICEVOX:玄野武宏"
+},
+"167": {
+"f": "seoritsu/bikuni/0167-vvf85fbdf51e.mp3",
+"h": "流して送る。",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"168": {
+"f": "seoritsu/kato/0168-vv8b265c2ef8.mp3",
+"h": "その発想、神学の本の中だけじゃな",
+"c": "VOICEVOX:玄野武宏"
+},
+"169": {
+"f": "seoritsu/bikuni/0169-vv7d20756e86.mp3",
+"h": "貧乏神を、送り出す?",
+"c": "VOICEVOX:冥鳴ひまり"
+},
+"170": {
+"f": "seoritsu/kato/0170-vvf108ce524c.mp3",
+"h": "追い払うんじゃなくて、**送る*",
+"c": "VOICEVOX:玄野武宏"
+}
 }
 };
