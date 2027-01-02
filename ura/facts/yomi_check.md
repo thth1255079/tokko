@@ -32,7 +32,7 @@
 | 経津主 | フツヌシ | 15 | hoshi tsurugi |
 | 荒魂 | アラミタマ | 15 | inoue ise seoritsu |
 | 日本 | ニホン | 14 | bukkyo fuin hoshi ise tenki tsukuyomi |
-| 荒祭宮 | アラマツリノミヤ | 13 | inoue ise seoritsu |
+| 荒祭宮 | アラマツリノミヤ | 14 | inoue ise seoritsu |
 | 中臣 | ナカトミ | 12 | bukkyo sado tsukuyomi tsurugi |
 | 天武 | テンム | 12 | ane inoue ise sado |
 | 左道 | サドウ | 11 | inoue ise sado tenki |
