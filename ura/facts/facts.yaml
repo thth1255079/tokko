@@ -1796,3 +1796,8 @@ terms_seoritsu:
     confidence: fact
   - name: 伊勢神道
     confidence: fact
+  - name: 焔魔法王
+    variants: [閻魔]
+    note: 『中臣祓訓解』が瀬織津比咩・枉津日神・天照大神の荒魂と重ねる仏教の神名（東京大学所蔵本の閲覧報告による）。
+    confidence: disputed
+    caution: Claudeは原文未確認。神名の重なりであって、成立の順番を示すものではない。

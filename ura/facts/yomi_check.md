@@ -7,11 +7,11 @@
 
 なし
 
-## yomi.yaml で読んだ語  592語
+## yomi.yaml で読んだ語  594語
 
 | 語 | 読み | 回数 | 回 |
 |---|---|---:|---|
-| 伊勢 | イセ | 55 | ane fuin inoue ise seoritsu tsukuyomi tsurugi |
+| 伊勢 | イセ | 57 | ane fuin inoue ise seoritsu tsukuyomi tsurugi |
 | 将門 | マサカド | 46 | fuin hoshi inoue ise shinno tsurugi |
 | 長屋王 | ナガヤオウ | 38 | bukkyo hoshi inoue ise sado shinno tenki tsukuyomi tsurugi |
 | 鹿島 | カシマ | 33 | ane fuin hoshi magata tsurugi |
@@ -20,7 +20,7 @@
 | 香取 | カトリ | 30 | ane fuin hoshi magata tsurugi |
 | 道真 | ミチザネ | 29 | inoue ise shinno tsurugi |
 | 古事記 | コジキ | 28 | ane hoshi magata seoritsu tsukuyomi tsurugi |
-| 宣長 | ノリナガ | 21 | seoritsu |
+| 宣長 | ノリナガ | 23 | seoritsu |
 | 対馬 | ツシマ | 20 | hoshi ise sado shinno tsukuyomi |
 | 壱岐 | イキ | 20 | hoshi ise sado shinno tsukuyomi |
 | 江戸 | エド | 20 | ane fuin hoshi ise seoritsu shinno |
@@ -28,33 +28,33 @@
 | 奈良 | ナラ | 18 | ane inoue ise magata sado tenki tsukuyomi tsurugi |
 | 八幡 | ハチマン | 18 | fuin shinno tsurugi |
 | 光圀 | ミツクニ | 18 | hoshi |
+| 禍 | ワザワイ | 16 | seoritsu |
 | 経津主 | フツヌシ | 15 | hoshi tsurugi |
-| 禍 | ワザワイ | 15 | seoritsu |
+| 荒魂 | アラミタマ | 15 | inoue ise seoritsu |
 | 日本 | ニホン | 14 | bukkyo fuin hoshi ise tenki tsukuyomi |
-| 荒魂 | アラミタマ | 14 | inoue ise seoritsu |
+| 荒祭宮 | アラマツリノミヤ | 13 | inoue ise seoritsu |
 | 中臣 | ナカトミ | 12 | bukkyo sado tsukuyomi tsurugi |
 | 天武 | テンム | 12 | ane inoue ise sado |
-| 荒祭宮 | アラマツリノミヤ | 12 | inoue ise seoritsu |
 | 左道 | サドウ | 11 | inoue ise sado tenki |
 | 明治 | メイジ | 11 | fuin ise shinno tsurugi |
 | 物部 | モノノベ | 10 | ane bukkyo tsurugi |
 | 神泉苑 | シンセンエン | 10 | bukkyo fuin inoue sado tenki |
+| 格を | カクヲ | 10 | ane hoshi ise magata sado seoritsu shinno tsukuyomi |
 | 続日本紀 | ショクニホンギ | 10 | fuin inoue ise sado tenki |
 | 正二位 | ショウニイ | 10 | sado shinno |
+| 瀬織津姫 | セオリツヒメ | 10 | inoue seoritsu |
 | 玉依姫 | タマヨリヒメ | 10 | ane |
+| 禍津日神 | マガツヒノカミ | 10 | seoritsu |
 | 熊楠 | クマグス | 9 | bukkyo fuin inoue ise sado seoritsu shinno tenki tsukuyomi |
 | 月読 | ツクヨミ | 9 | ise shinno tsukuyomi tsurugi |
-| 格を | カクヲ | 9 | ane hoshi ise magata sado seoritsu shinno tsukuyomi |
 | 早良親王 | サワラシンノウ | 9 | inoue sado tenki |
 | 建葉槌命 | タケハヅチノミコト | 9 | hoshi |
 | 斎王 | サイオウ | 9 | inoue ise |
-| 瀬織津姫 | セオリツヒメ | 9 | inoue seoritsu |
 | 豊玉姫 | トヨタマヒメ | 9 | ane |
 | 御霊会 | ゴリョウエ | 8 | bukkyo inoue sado tenki |
 | 京都 | キョウト | 8 | fuin inoue tenki tsukuyomi |
 | 平安 | ヘイアン | 8 | fuin hoshi magata shinno tenki tsurugi |
 | 別宮 | ベツグウ | 8 | inoue ise seoritsu |
-| 禍津日神 | マガツヒノカミ | 8 | seoritsu |
 | 月神 | ツキノカミ | 7 | tsukuyomi |
 | 延喜式 | エンギシキ | 7 | ane ise tenki tsurugi |
 | 千葉 | チバ | 7 | ane fuin hoshi magata |
@@ -130,10 +130,8 @@
 | 中原 | ナカハラ | 4 | ane |
 | 安寧 | アンネイ | 4 | ane |
 | 印旛沼 | インバヌマ | 4 | magata |
-| 禍い | ワザワイ | 4 | seoritsu |
 | 速開都比売 | ハヤアキツヒメ | 4 | seoritsu |
 | 八十枉津日神 | ヤソマガツヒノカミ | 4 | seoritsu |
-| 中臣祓訓解 | ナカトミノハラエクンゲ | 4 | seoritsu |
 | 瀬降り | セオリ | 4 | seoritsu |
 | 百済 | クダラ | 3 | bukkyo |
 | 天児屋命 | アメノコヤネノミコト | 3 | bukkyo tsukuyomi tsurugi |
@@ -179,10 +177,14 @@
 | 大本 | オオモト | 3 | magata |
 | 黄泉の国 | ヨミノクニ | 3 | magata seoritsu |
 | 千葉神社 | チバジンジャ | 3 | magata |
+| 禍い | ワザワイ | 3 | seoritsu |
+| 瀬織津比売 | セオリツヒメ | 3 | seoritsu |
 | 気吹戸主 | イブキドヌシ | 3 | seoritsu |
 | 速佐須良比売 | ハヤサスラヒメ | 3 | seoritsu |
 | 倭姫命世記 | ヤマトヒメノミコトセイキ | 3 | seoritsu |
 | 八十禍津日神 | ヤソマガツヒノカミ | 3 | seoritsu |
+| 中臣祓訓解 | ナカトミノハラエクンゲ | 3 | seoritsu |
+| 閻魔 | エンマ | 3 | seoritsu |
 | 偽書 | ギショ | 3 | seoritsu |
 | 高句麗 | コウクリ | 2 | bukkyo tsukuyomi |
 | 新羅 | シラギ | 2 | bukkyo fuin |
@@ -281,9 +283,10 @@
 | 妙見菩薩 | ミョウケンボサツ | 2 | magata |
 | 国之常立 | クニノトコタチ | 2 | magata |
 | 本居宣長 | モトオリノリナガ | 2 | seoritsu |
-| 瀬織津比売 | セオリツヒメ | 2 | seoritsu |
+| 大海原 | オオウナバラ | 2 | seoritsu |
 | 底の国 | ソコノクニ | 2 | seoritsu |
 | 瀬織津比咩神 | セオリツヒメノカミ | 2 | seoritsu |
+| 焔魔法王 | エンマホウオウ | 2 | seoritsu |
 | 大禍津日神 | オオマガツヒノカミ | 2 | seoritsu |
 | 伊豆能売 | イヅノメ | 2 | seoritsu |
 | 祓戸 | ハラエド | 2 | seoritsu |
@@ -578,7 +581,6 @@
 | 加曽利 | カソリ | 1 | magata |
 | 年越の大祓 | トシコシノオオハラエ | 1 | seoritsu |
 | 茅の輪 | チノワ | 1 | seoritsu |
-| 大海原 | オオウナバラ | 1 | seoritsu |
 | 気吹戸 | イブキド | 1 | seoritsu |
 | 速秋津比売神 | ハヤアキツヒメノカミ | 1 | seoritsu |
 | 河口の神 | カコウノカミ | 1 | seoritsu |
@@ -593,7 +595,7 @@
 | 神直毘神 | カムナオビノカミ | 1 | seoritsu |
 | 大直毘神 | オオナオビノカミ | 1 | seoritsu |
 | 須勢理毘売 | スセリビメ | 1 | seoritsu |
-| 神直日神 | カムナオビノカミ | 1 | seoritsu |
+| 直毘神 | ナオビノカミ | 1 | seoritsu |
 | 禊祓 | ミソギハラエ | 1 | seoritsu |
 | 瀬織津姫神社 | セオリツヒメジンジャ | 1 | seoritsu |
 | 別所町 | ベッショマチ | 1 | seoritsu |
