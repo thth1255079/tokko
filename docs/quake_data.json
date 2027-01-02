@@ -1,6 +1,17 @@
 {
-  "generated_at": "2027-01-01T19:33:25",
+  "generated_at": "2027-01-02T17:58:27",
   "quakes": [
+    {
+      "time": "2027/01/02 09:13:00",
+      "place": "熊本県熊本地方",
+      "mag": 2.7,
+      "depth": 10.0,
+      "max_scale": "1",
+      "bearing": 253.31,
+      "dir16": "WSW",
+      "distance_km": 823.5,
+      "matches": []
+    },
     {
       "time": "2027/01/02 03:30:00",
       "place": "釧路沖",
@@ -1059,17 +1070,6 @@
       "bearing": 252.83,
       "dir16": "WSW",
       "distance_km": 836.3,
-      "matches": []
-    },
-    {
-      "time": "2026/12/18 21:55:00",
-      "place": "北海道東方沖",
-      "mag": 7.2,
-      "depth": 40.0,
-      "max_scale": "5強",
-      "bearing": 32.65,
-      "dir16": "NNE",
-      "distance_km": 1192.3,
       "matches": []
     }
   ]
