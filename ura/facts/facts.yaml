@@ -1715,3 +1715,84 @@ timeline_fuin:
 # 六章天海
 # 将門編
 # アメリカ支部
+
+# ------------------------------------------------------------
+# 追記 「瀬織津姫はなぜ「禍」の神とされたのか」回（十湖のnote記事より）
+# ------------------------------------------------------------
+people_seoritsu:
+  - name: 本居宣長
+    variants: [宣長]
+    note: 『古事記伝』で瀬織津比咩を禍津日神と同体とし、「瀬降（セオリ）」の意と注した。『倭姫命世記』は偽書と判断しつつ、荒魂説に「由あり」とした。
+    confidence: fact
+    source: 古事記伝 六之巻
+  - name: 上田賢治
+    note: 神学者。「禍津日神考　本居宣長の神学」で、宣長の同体説は伝承の個性を消すと批判。
+    confidence: fact
+    source: 神道神学論考（1991）
+
+deities_seoritsu:
+  - name: 瀬織津比売
+    variants: [瀬織津比咩, 瀬織津比咩神, 瀨織津比咩神]
+    note: 大祓詞の祓戸四神の一。速川の瀬で罪穢れを大海原へ持ち出す。記紀には見えない。
+    confidence: fact
+    source: 大祓詞
+  - name: 速開都比売
+    variants: [速秋津比売, 速秋津比売神]
+    note: 祓戸四神の一。潮の八百会で呑み込む。古事記の水戸神・速秋津比売神と同じ神と考えられる。
+    confidence: scholarly
+  - name: 気吹戸主
+    note: 祓戸四神の一。気吹戸から根の国・底の国へ吹き放つ。記紀には見えない。
+    confidence: fact
+  - name: 速佐須良比売
+    note: 祓戸四神の一。根の国・底の国で持ちさすらい失わせる。記紀には見えない。
+    confidence: fact
+  - name: 禍津日神
+    variants: [八十禍津日神, 大禍津日神, 八十枉津日神, 枉津日神]
+    note: 古事記の禊で、黄泉の穢れから生まれる神。
+    confidence: fact
+    source: 古事記
+  - name: 神直毘神
+    variants: [神直日神, 大直毘神]
+    note: 禍津日神の後に、その禍を直すために生まれる神。
+    confidence: fact
+    source: 古事記
+  - name: 伊豆能売
+    confidence: fact
+    source: 古事記
+  - name: 須勢理毘売
+    variants: [須勢理毘売命]
+    note: スサノオの娘。宣長は速佐須良比売に当てた。
+    confidence: fact
+  - name: 大屋毘古神
+    confidence: fact
+  - name: 五十猛神
+    confidence: fact
+
+places_seoritsu:
+  - name: 瀬織津姫神社
+    location: 石川県金沢市別所町
+    note: 祭神名を大禍津日神（別称・瀬織津比咩神）とすると紹介されている。
+    confidence: disputed
+    caution: 祭神名の出典と、いつ・どういう経緯でこの名になったかは未確認。「紹介されている」で語る。
+  - name: 金沢市
+    variants: [別所町, 石川県]
+    confidence: fact
+
+terms_seoritsu:
+  - name: 倭姫命世記
+    note: 鎌倉時代成立とされる伊勢神道の書（神道五部書）。荒祭宮の祭神を天照大神の荒魂・八十枉津日神・瀬織津比咩とする。
+    confidence: fact
+    caution: 成立は「とされる」。中世の同体説を古代からの伝承と言わない。宣長は偽書と判断。
+  - name: 中臣祓訓解
+    note: 中世の祓の注釈書。瀬織津比咩を枉津日神・天照大神の荒魂とし、「悪事を除く神」と説く。
+    confidence: fact
+  - name: 古事記伝
+    confidence: fact
+  - name: 大祓詞後釈
+    note: 本居宣長、寛政八年（1796）。
+    confidence: fact
+  - name: 年越の大祓
+    variants: [大祓, 祓戸]
+    confidence: fact
+  - name: 伊勢神道
+    confidence: fact

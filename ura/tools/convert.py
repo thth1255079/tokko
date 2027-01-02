@@ -24,6 +24,7 @@ EPISODES = [
     ("inoue",     "biwa"),
     ("ane",       "bikuni"),
     ("magata",    "gozu"),
+    ("seoritsu",  "bikuni"),
 ]
 
 # 各回の冒頭に足すカトウさんの決まり文句（台本には無い演出。add=True で印を付ける）
@@ -38,7 +39,7 @@ KUMAGUSU = {
 SECOND = {
     "bukkyo": "sensei", "tsukuyomi": "sensei", "tenki": "sensei", "fuin": "sensei", "ise": "sensei",
     "sado": "fujiwara", "inoue": "fujiwara", "shinno": "fujiwara",
-    "ane": "jinja", "hoshi": "jinja", "magata": "jinja", "tsurugi": "jinja",
+    "ane": "jinja", "hoshi": "jinja", "magata": "jinja", "tsurugi": "jinja", "seoritsu": "sensei",
 }
 
 PRONOUN = {"kato": "僕", "gozu": "俺", "bikuni": "わたし", "biwa": "私", "kitsune": "わらわ"}
